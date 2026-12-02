@@ -1,0 +1,7 @@
+# Store text files with LF line endings in Git, so Windows and Linux (Docker, CI) agree.
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.pdf binary
+*.xlsx binary
+*.png binary

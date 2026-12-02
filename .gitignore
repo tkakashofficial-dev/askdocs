@@ -1,0 +1,42 @@
+# --- Private (never commit) ---
+.env
+.env.*
+!.env.example
+PROJECT_BRIEF.txt
+LEARNING.md
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# --- Node / Next.js ---
+node_modules/
+.next/
+out/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+
+# --- Data and uploads (local only) ---
+data/uploads/
+*.duckdb
+*.duckdb.wal
+
+# --- Eval output ---
+eval/results/raw/
+
+# --- OS / editors ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
