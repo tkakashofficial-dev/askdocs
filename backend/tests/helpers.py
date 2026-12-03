@@ -36,3 +36,20 @@ class FakeEmbedder:
 
     def count_tokens(self, text: str) -> int:
         return len(text.split())
+
+
+def one_hot(index: int, dim: int = 384, value: float = 1.0) -> list[float]:
+    """A vector with `value` at one position and 0 elsewhere."""
+    vector = [0.0] * dim
+    vector[index] = value
+    return vector
+
+
+class StubEmbedder(FakeEmbedder):
+    """Returns a fixed query vector, so tests control the vector ranking exactly."""
+
+    def __init__(self, query_vector: list[float]) -> None:
+        self.query_vector = query_vector
+
+    def embed_query(self, text: str) -> list[float]:
+        return self.query_vector
