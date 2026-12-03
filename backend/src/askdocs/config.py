@@ -31,6 +31,8 @@ class Settings(BaseSettings):
 
     # Embeddings
     embedding_provider: Literal["fastembed", "gemini"] = "fastembed"
+    # Where downloaded embedding models are kept (default: backend/.cache/models).
+    models_cache_dir: Path = _BACKEND_DIR / ".cache" / "models"
 
     # Database. asyncpg is the async Postgres driver.
     database_url: str = "postgresql+asyncpg://askdocs:askdocs@localhost:5432/askdocs"

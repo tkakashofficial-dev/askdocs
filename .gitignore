@@ -30,6 +30,7 @@ next-env.d.ts
 data/uploads/
 *.duckdb
 *.duckdb.wal
+.cache/
 
 # --- Eval output ---
 eval/results/raw/
