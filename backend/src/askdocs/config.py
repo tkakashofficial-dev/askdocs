@@ -1,0 +1,47 @@
+"""App settings, loaded from environment variables and the repo's .env file.
+
+C# comparison: this is like binding appsettings.json to a typed options class with IOptions<T>.
+Pydantic validates every value when the app starts, so a bad setting fails fast.
+"""
+
+from functools import lru_cache
+from pathlib import Path
+from typing import Literal
+
+from pydantic import SecretStr
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+# src/askdocs/config.py -> parents[2] is backend/, parents[3] is the repo root.
+_BACKEND_DIR = Path(__file__).resolve().parents[2]
+_REPO_ROOT = _BACKEND_DIR.parent
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        # Later files win. Missing files are ignored (e.g. in Docker, where real env vars are used).
+        env_file=(_REPO_ROOT / ".env", _BACKEND_DIR / ".env"),
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    # LLM (free tiers)
+    llm_provider: Literal["gemini", "groq"] = "gemini"
+    gemini_api_key: SecretStr | None = None
+    groq_api_key: SecretStr | None = None
+
+    # Embeddings
+    embedding_provider: Literal["fastembed", "gemini"] = "fastembed"
+
+    # Database. asyncpg is the async Postgres driver.
+    database_url: str = "postgresql+asyncpg://askdocs:askdocs@localhost:5432/askdocs"
+
+    # Tracing
+    langfuse_public_key: SecretStr | None = None
+    langfuse_secret_key: SecretStr | None = None
+    langfuse_host: str = "https://cloud.langfuse.com"
+
+
+@lru_cache
+def get_settings() -> Settings:
+    """One shared Settings object (like a singleton registered in DI)."""
+    return Settings()
