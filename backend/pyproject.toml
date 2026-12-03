@@ -8,11 +8,18 @@ requires-python = ">=3.12,<3.13"
 dependencies = [
     "alembic>=1.20.1",
     "asyncpg>=0.32.0",
+    "fastapi>=0.165.1",
     "fastembed>=0.9.1",
+    "langchain-core>=1.8.5",
+    "langchain-google-genai>=4.5.4",
+    "langchain-groq>=1.2.1",
+    "langgraph>=1.2.25",
     "pgvector>=0.5.1",
     "pydantic-settings>=2.16.4",
     "pymupdf4llm>=2.2",
+    "python-multipart>=0.0.34",
     "sqlalchemy[asyncio]>=2.1.9",
+    "uvicorn[standard]>=0.55.0",
 ]
 
 [build-system]
@@ -22,6 +29,7 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     "asyncpg-stubs>=0.32.0",
+    "httpx>=0.29.0",
     "mypy>=2.4.1",
     "pre-commit>=4.7.0",
     "pytest>=9.2.0",

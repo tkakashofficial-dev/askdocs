@@ -24,10 +24,12 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    # LLM (free tiers)
+    # LLM (free tiers). The other provider is used as a fallback when the first one fails.
     llm_provider: Literal["gemini", "groq"] = "gemini"
     gemini_api_key: SecretStr | None = None
+    gemini_model: str = "gemini-3.8-flash"
     groq_api_key: SecretStr | None = None
+    groq_model: str = "openai/gpt-oss-120b"
 
     # Embeddings
     embedding_provider: Literal["fastembed", "gemini"] = "fastembed"
@@ -36,6 +38,18 @@ class Settings(BaseSettings):
 
     # Database. asyncpg is the async Postgres driver.
     database_url: str = "postgresql+asyncpg://askdocs:askdocs@localhost:5432/askdocs"
+
+    # Uploads and limits
+    upload_dir: Path = _BACKEND_DIR / ".data" / "uploads"
+    max_upload_mb: int = 10
+    max_pdf_pages: int = 300
+
+    # Retrieval and chat
+    retrieval_k: int = 5
+    chat_history_messages: int = 6
+
+    # API
+    cors_origins: list[str] = ["http://localhost:3000"]
 
     # Tracing
     langfuse_public_key: SecretStr | None = None

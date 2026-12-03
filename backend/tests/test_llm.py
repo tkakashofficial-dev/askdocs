@@ -1,0 +1,45 @@
+import pytest
+from pydantic import SecretStr
+
+from askdocs.config import Settings
+from askdocs.llm import (
+    RATE_LIMIT_MESSAGE,
+    LLMNotConfiguredError,
+    build_chat_model,
+    is_rate_limit_error,
+    user_facing_error,
+)
+
+
+def settings(**values: object) -> Settings:
+    return Settings(_env_file=None, **values)  # type: ignore[call-arg, arg-type]
+
+
+def test_no_api_key_raises_a_clear_error() -> None:
+    with pytest.raises(LLMNotConfiguredError, match="GEMINI_API_KEY"):
+        build_chat_model(settings())
+
+
+def test_primary_model_gets_the_other_provider_as_fallback() -> None:
+    model = build_chat_model(
+        settings(gemini_api_key=SecretStr("g-key"), groq_api_key=SecretStr("q-key"))
+    )
+    assert type(model).__name__ == "RunnableWithFallbacks"
+
+
+def test_single_provider_has_no_fallback() -> None:
+    model = build_chat_model(settings(llm_provider="groq", groq_api_key=SecretStr("q-key")))
+    assert type(model).__name__ == "ChatGroq"
+
+
+class FakeApiError(Exception):
+    def __init__(self, message: str, status_code: int | None = None) -> None:
+        super().__init__(message)
+        self.status_code = status_code
+
+
+def test_rate_limit_errors_are_recognised() -> None:
+    assert is_rate_limit_error(FakeApiError("Too Many Requests", status_code=429))
+    assert is_rate_limit_error(Exception("429 RESOURCE_EXHAUSTED: quota exceeded"))
+    assert not is_rate_limit_error(Exception("500 internal error"))
+    assert user_facing_error(FakeApiError("x", 429)) == RATE_LIMIT_MESSAGE
