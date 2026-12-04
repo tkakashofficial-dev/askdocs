@@ -37,7 +37,7 @@ class Settings(BaseSettings):
     models_cache_dir: Path = _BACKEND_DIR / ".cache" / "models"
 
     # Database. asyncpg is the async Postgres driver.
-    database_url: str = "postgresql+asyncpg://askdocs:askdocs@localhost:5432/askdocs"
+    database_url: str = "postgresql+asyncpg://askdocs:askdocs@127.0.0.1:5432/askdocs"
 
     # Uploads and limits
     upload_dir: Path = _BACKEND_DIR / ".data" / "uploads"

@@ -20,7 +20,8 @@ Event = dict[str, Any]
 
 
 def _status(step: str, label: str) -> Event:
-    return {"type": "data-status", "data": {"step": step, "label": label}}
+    # transient: the UI shows it live (onData) but does not save it in the message history.
+    return {"type": "data-status", "data": {"step": step, "label": label}, "transient": True}
 
 
 def _sources_event(results: Sequence[SearchResult]) -> Event:
