@@ -18,6 +18,7 @@ ChatModel = Runnable[LanguageModelInput, Any]
 RATE_LIMIT_MESSAGE = (
     "The free AI quota is used up for the moment. Please wait a minute and try again."
 )
+OVERLOADED_MESSAGE = "The AI service is very busy right now. Please try again in a moment."
 GENERIC_LLM_ERROR = "The AI model could not answer right now. Please try again."
 
 
@@ -30,7 +31,10 @@ def _gemini(settings: Settings) -> BaseChatModel | None:
         return None
     # No temperature: Gemini 3.x Flash models use fixed sampling settings.
     return ChatGoogleGenerativeAI(
-        model=settings.gemini_model, api_key=settings.gemini_api_key, max_retries=2
+        model=settings.gemini_model,
+        api_key=settings.gemini_api_key,
+        thinking_level=settings.gemini_thinking_level,
+        max_retries=2,
     )
 
 
@@ -61,5 +65,18 @@ def is_rate_limit_error(exc: BaseException) -> bool:
     return "429" in text or "resource_exhausted" in text or "rate limit" in text
 
 
+def is_overloaded_error(exc: BaseException) -> bool:
+    """True for 503 "model is experiencing high demand" (seen on the Gemini free tier)."""
+    for attr in ("status_code", "code", "status"):
+        if getattr(exc, attr, None) in (503, "503", "UNAVAILABLE"):
+            return True
+    text = str(exc).lower()
+    return "503" in text or "unavailable" in text or "high demand" in text
+
+
 def user_facing_error(exc: BaseException) -> str:
-    return RATE_LIMIT_MESSAGE if is_rate_limit_error(exc) else GENERIC_LLM_ERROR
+    if is_rate_limit_error(exc):
+        return RATE_LIMIT_MESSAGE
+    if is_overloaded_error(exc):
+        return OVERLOADED_MESSAGE
+    return GENERIC_LLM_ERROR

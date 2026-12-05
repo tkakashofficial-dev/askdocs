@@ -43,3 +43,12 @@ def test_rate_limit_errors_are_recognised() -> None:
     assert is_rate_limit_error(Exception("429 RESOURCE_EXHAUSTED: quota exceeded"))
     assert not is_rate_limit_error(Exception("500 internal error"))
     assert user_facing_error(FakeApiError("x", 429)) == RATE_LIMIT_MESSAGE
+
+
+def test_overloaded_errors_get_their_own_message() -> None:
+    from askdocs.llm import OVERLOADED_MESSAGE, is_overloaded_error
+
+    error = Exception("503 UNAVAILABLE: This model is currently experiencing high demand")
+    assert is_overloaded_error(error)
+    assert user_facing_error(error) == OVERLOADED_MESSAGE
+    assert user_facing_error(Exception("something else")) != OVERLOADED_MESSAGE

@@ -28,6 +28,8 @@ class Settings(BaseSettings):
     llm_provider: Literal["gemini", "groq"] = "gemini"
     gemini_api_key: SecretStr | None = None
     gemini_model: str = "gemini-3.8-flash"
+    # "low" = no hidden reasoning tokens: much faster answers for simple grounded Q&A.
+    gemini_thinking_level: Literal["low", "medium", "high"] = "low"
     groq_api_key: SecretStr | None = None
     groq_model: str = "openai/gpt-oss-120b"
 
