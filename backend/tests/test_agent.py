@@ -4,9 +4,10 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from langchain_core.messages import AIMessage, ToolMessage
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from askdocs.agent.graph import AgentContext, agent_events
+from askdocs.agent.graph import MAX_AGENT_STEPS, AgentContext, agent_events
 from askdocs.agent.schemas import GroundingVerdict, RouteDecision, SqlQuery, StandaloneQuestion
 from askdocs.ingestion.pipeline import ingest_pdf
 from askdocs.llm import RATE_LIMIT_MESSAGE
@@ -225,3 +226,136 @@ async def test_helper_steps_use_the_fast_model(db_session: AsyncSession, tmp_pat
     # The quota-limited main model only wrote the answer; rewrite + grounding used the fast one.
     assert [kind for kind, _ in main.calls] == ["stream"]
     assert [kind for kind, _ in fast.calls] == ["StandaloneQuestion", "GroundingVerdict"]
+
+
+# ----------------------------------------------------------------------------- multi-step agent
+
+
+def leave_db(tmp_path: Path) -> Path:
+    csv = tmp_path / "leave.csv"
+    csv.write_text("employee,days_taken\nAna,32\nBo,20\nCy,31\n", encoding="utf-8")
+    db_path = tmp_path / "s1.duckdb"
+    import_table(db_path, "leave", csv, max_rows=1000)
+    return db_path
+
+
+def tool_call(name: str, call_id: str, **args: str) -> AIMessage:
+    return AIMessage("", tool_calls=[{"name": name, "args": args, "id": call_id}])
+
+
+def route_both() -> RouteDecision:
+    return RouteDecision(route="both", reason="Needs a rule from the PDF and the table rows.")
+
+
+OVER_LIMIT_SQL = 'SELECT "employee", "days_taken" FROM leave WHERE "days_taken" > 30'
+
+
+async def both_context(db: AsyncSession, llm: FakeLLM, tmp_path: Path) -> AgentContext:
+    await add_pdf(db, tmp_path)
+    db_path = leave_db(tmp_path)
+    return context(db, llm, tmp_path, tables=describe_tables(db_path, {"leave"}), tables_db=db_path)
+
+
+def steps_of(events: list[Any]) -> list[str]:
+    return [e["data"]["step"] for e in events if e["type"] == "data-status"]
+
+
+def tool_results(llm: FakeLLM, turn: int) -> list[str]:
+    """The ToolMessages the model saw on a given call_tools turn (0-based)."""
+    messages = [m for kind, m in llm.calls if kind == "tools"][turn]
+    return [str(m.content) for m in messages if isinstance(m, ToolMessage)]  # type: ignore[attr-defined]
+
+
+async def test_combined_question_reads_the_rule_then_queries_the_table(
+    db_session: AsyncSession, tmp_path: Path
+) -> None:
+    llm = FakeLLM(
+        outputs=[route_both(), GroundingVerdict(supported=True)],
+        tool_turns=[
+            tool_call("search_documents", "c1", query="annual leave days"),
+            tool_call("query_tables", "c2", sql=OVER_LIMIT_SQL),
+            AIMessage("READY"),
+        ],
+        answers=["Annual leave is 30 days [1]. The table shows Ana (32) and Cy (31) above it."],
+    )
+    ctx = await both_context(db_session, llm, tmp_path)
+
+    events = await run("Who took more leave than allowed?", ctx)
+
+    # The loop is visible in the live steps: plan -> tool -> plan -> tool -> plan -> answer.
+    assert steps_of(events) == [
+        "routing",
+        "planning",
+        "searching",
+        "planning",
+        "running_sql",
+        "planning",
+        "answering",
+        "checking",
+    ]
+    # The model saw the passage before it wrote the SQL, and the rows after.
+    assert any("Annual leave is 30 days" in r for r in tool_results(llm, 1))
+    assert any("Ana | 32" in r for r in tool_results(llm, 2))
+    assert find(events, "data-sql")["rows"] == [["Ana", 32], ["Cy", 31]]
+    assert find(events, "data-citations") == {"cited": [1], "invalid": [], "refused": False}
+    # The grounding check gets the query results as evidence, not only the passages.
+    grounding_prompt = next(m for kind, m in llm.calls if kind == "GroundingVerdict")
+    assert "QUERY RESULTS" in str(grounding_prompt[-1].content)  # type: ignore[index]
+    assert find(events, "data-grounding")["supported"] is True
+
+
+async def test_a_failed_tool_query_goes_back_to_the_model(
+    db_session: AsyncSession, tmp_path: Path
+) -> None:
+    llm = FakeLLM(
+        outputs=[route_both(), GroundingVerdict(supported=True)],
+        tool_turns=[
+            tool_call("query_tables", "c1", sql="DROP TABLE leave"),
+            tool_call("query_tables", "c2", sql=OVER_LIMIT_SQL),
+            AIMessage("READY"),
+        ],
+        answers=["Ana and Cy took more than 30 days."],
+    )
+    ctx = await both_context(db_session, llm, tmp_path)
+
+    events = await run("Who took more than 30 days?", ctx)
+
+    assert "Only SELECT queries are allowed" in tool_results(llm, 1)[0]
+    sql_events = [e for e in events if e["type"] == "data-sql"]
+    assert len(sql_events) == 1  # only the query that ran is shown
+    assert sql_events[0]["data"]["rows"] == [["Ana", 32], ["Cy", 31]]
+
+
+async def test_the_tool_loop_stops_at_the_step_limit(
+    db_session: AsyncSession, tmp_path: Path
+) -> None:
+    endless = [tool_call("search_documents", f"c{i}", query="leave") for i in range(10)]
+    llm = FakeLLM(
+        outputs=[route_both(), GroundingVerdict(supported=True)],
+        tool_turns=endless,
+        answers=["Annual leave is 30 days [1]."],
+    )
+    ctx = await both_context(db_session, llm, tmp_path)
+
+    events = await run("Who took more leave than allowed?", ctx)
+
+    assert llm.called("tools") == MAX_AGENT_STEPS
+    assert text_of(events) == "Annual leave is 30 days [1]."
+    # Repeated searches find the same passages: they keep their numbers, no duplicates.
+    sources = [e for e in events if e["type"] == "data-sources"][-1]["data"]["sources"]
+    assert len({s["chunkId"] for s in sources}) == len(sources)
+
+
+async def test_combined_path_with_nothing_found_refuses_without_writing(
+    db_session: AsyncSession, tmp_path: Path
+) -> None:
+    llm = FakeLLM(
+        outputs=[route_both()],
+        tool_turns=[AIMessage("READY")],
+    )
+    ctx = await both_context(db_session, llm, tmp_path)
+
+    events = await run("Who took more leave than allowed?", ctx)
+
+    assert find(events, "data-citations")["refused"] is True
+    assert llm.called("stream") == 0

@@ -6,9 +6,10 @@ from pydantic import BaseModel, Field
 
 
 class RouteDecision(BaseModel):
-    route: Literal["documents", "data"] = Field(
+    route: Literal["documents", "data", "both"] = Field(
         description='"data" if the question needs numbers computed from a table '
-        '(count, sum, average, top, filter, compare); "documents" for anything else.'
+        '(count, sum, average, top, filter, compare); "both" if it needs a rule or limit from '
+        'the documents applied to the table rows; "documents" for anything else.'
     )
     reason: str = Field(description="One short sentence.")
 

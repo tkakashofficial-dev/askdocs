@@ -31,16 +31,17 @@ function readParts(message: AskDocsMessage) {
   let citations: CitationCheck | null = null;
   let grounding: GroundingVerdict | null = null;
   let rewrite: string | null = null;
-  let sql: SqlResult | null = null;
+  // The multi-step agent can run more than one query for one answer: show each of them.
+  const queries: SqlResult[] = [];
   for (const part of message.parts) {
     if (part.type === "text") text += part.text;
     else if (part.type === "data-sources") sources = part.data.sources;
     else if (part.type === "data-citations") citations = part.data;
     else if (part.type === "data-grounding") grounding = part.data;
     else if (part.type === "data-rewrite") rewrite = part.data.query;
-    else if (part.type === "data-sql") sql = part.data;
+    else if (part.type === "data-sql") queries.push(part.data);
   }
-  return { text, sources, citations, grounding, rewrite, sql };
+  return { text, sources, citations, grounding, rewrite, queries };
 }
 
 function CopyButton({ text }: { text: string }) {
@@ -67,7 +68,7 @@ function CopyButton({ text }: { text: string }) {
 }
 
 export function Answer({ message, streaming, activeChunkId, onOpenSource }: Props) {
-  const { text, sources, citations, grounding, rewrite, sql } = readParts(message);
+  const { text, sources, citations, grounding, rewrite, queries } = readParts(message);
   const byId = new Map(sources.map((s) => [s.id, s]));
   // Opening a source also sends the sentences that cite it, so the page highlight is precise.
   const open = (source: Source) => onOpenSource({ ...source, focus: citingSentences(text, source.id) });
@@ -98,7 +99,9 @@ export function Answer({ message, streaming, activeChunkId, onOpenSource }: Prop
         </p>
       )}
 
-      {sql && <SqlResultView result={sql} />}
+      {queries.map((query, index) => (
+        <SqlResultView key={index} result={query} />
+      ))}
 
       {text && (
         <div className={streaming ? "streaming-caret" : undefined}>

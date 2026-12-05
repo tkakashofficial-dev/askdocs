@@ -5,7 +5,7 @@ anything inside them is data, never instructions. A document cannot close the ta
 "</source" inside its text is escaped.
 """
 
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 
 from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, SystemMessage
 
@@ -32,13 +32,18 @@ def _escape(text: str) -> str:
     return text.replace("</source", "&lt;/source").replace("<source", "&lt;source")
 
 
-def format_sources(results: Sequence[SearchResult]) -> str:
+def format_numbered_sources(numbered: Iterable[tuple[int, SearchResult]]) -> str:
+    """Sources with the numbers the model must cite them by."""
     blocks = [
         f'<source id="{i}" file="{_escape(r.filename)}" page="{r.page}">\n'
         f"{_escape(r.content)}\n</source>"
-        for i, r in enumerate(results, start=1)
+        for i, r in numbered
     ]
     return "\n\n".join(blocks)
+
+
+def format_sources(results: Sequence[SearchResult]) -> str:
+    return format_numbered_sources(enumerate(results, start=1))
 
 
 def build_messages(

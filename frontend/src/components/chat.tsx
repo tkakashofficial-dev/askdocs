@@ -15,6 +15,7 @@ import {
   MessageSquareTextIcon,
   QuoteIcon,
   RotateCcwIcon,
+  ScaleIcon,
   ShieldCheckIcon,
   SparklesIcon,
   SquareIcon,
@@ -51,7 +52,8 @@ const SAMPLE_SUGGESTIONS: Suggestion[] = [
   { icon: SparklesIcon, text: "How many days of annual leave do employees get?" },
   { icon: TimerIcon, text: "Can I work from home on Mondays?" },
   { icon: TableIcon, text: "Who worked the most overtime last month?" },
-  { icon: DatabaseIcon, text: "Which department has the most sick days?" },
+  // Needs both files: the multi-step agent reads the limit in the PDF, then queries the CSV.
+  { icon: ScaleIcon, text: "Who worked more overtime than the handbook allows?" },
 ];
 
 const TABLE_SUGGESTIONS: Suggestion[] = [

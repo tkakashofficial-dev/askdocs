@@ -1,17 +1,25 @@
 """The AskDocs agent as a LangGraph state graph.
 
-                 ┌─ documents ─► rewrite ─► retrieve ─► answer ─► check_grounding ─► END
-    START ─► route
+                 ┌─ documents ─► rewrite ─► retrieve ─► answer ──────────┐
+                 │                                                       ├─► check_grounding ─► END
+    START ─► route ─ both ───► plan ⇄ use_tools ─► answer_combined ───┘
+                 │
                  └─ data ──────► write_sql ─► answer_from_data ─► END
 
-- route: picks documents or tables (asks the model only when the session has both)
+- route: picks documents, tables or both (asks the model only when the session has both)
 - rewrite: turns a follow-up ("and for part-time staff?") into a standalone search query
 - retrieve: hybrid search (vector + keyword, RRF), only this session's chunks
 - answer: streams a grounded answer with [n] citations, then checks every citation
 - check_grounding: the model verifies the answer against the sources (typed verdict)
 - write_sql: the model writes SQL, sqlglot validates it, DuckDB runs it read-only (one retry)
 - answer_from_data: explains the result table in words; the database did the maths
+- plan ⇄ use_tools: the multi-step path. The model picks a tool (search the documents or query
+  the tables), sees the result and decides the next step, until it has what it needs or hits
+  MAX_AGENT_STEPS. Example: "Who worked more overtime than the handbook allows?" needs the limit
+  from the PDF first, then a SQL query that uses it.
+- answer_combined: one cited answer from the passages and the query results
 
+The fixed paths are fast and predictable; only questions that need several steps get the loop.
 Every node pushes UI events (status, sources, text, SQL...) through runtime.stream_writer, and
 the API forwards them to the browser as they happen.
 """
@@ -24,23 +32,33 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Literal, TypedDict
 
-from langchain_core.messages import AIMessage, HumanMessage
+from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, ToolMessage
 from langgraph.graph import END, START, StateGraph
 from langgraph.runtime import Runtime
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from askdocs.agent.prompts import (
+    agent_messages,
+    combined_answer_messages,
     data_answer_messages,
+    format_result_table,
     grounding_messages,
     rewrite_messages,
     router_messages,
     sql_messages,
 )
 from askdocs.agent.schemas import GroundingVerdict, RouteDecision, SqlQuery, StandaloneQuestion
+from askdocs.agent.tools import (
+    AGENT_TOOLS,
+    QUERY_TABLES,
+    SEARCH_DOCUMENTS,
+    ExecutedQuery,
+    merge_sources,
+)
 from askdocs.embeddings import Embedder
 from askdocs.llm import LLM, user_facing_error
-from askdocs.rag.citations import check_citations
-from askdocs.rag.prompting import REFUSAL, build_messages
+from askdocs.rag.citations import CitationCheck, check_citations
+from askdocs.rag.prompting import REFUSAL, build_messages, format_numbered_sources
 from askdocs.retrieval.search import SearchResult, search
 from askdocs.tables.sql_guard import UnsafeSQLError, validate_sql
 from askdocs.tables.store import QueryResult, TableError, TableInfo, run_query
@@ -49,6 +67,9 @@ logger = logging.getLogger(__name__)
 
 Event = dict[str, Any]
 History = list[tuple[str, str]]
+
+# Model turns in the tool loop. Stops a confused model from looping forever (cost, free quota).
+MAX_AGENT_STEPS = 5
 
 
 @dataclass
@@ -77,7 +98,7 @@ class AgentContext:
 class AgentState(TypedDict, total=False):
     question: str
     history: History
-    route: Literal["documents", "data"]
+    route: Literal["documents", "data", "both"]
     search_query: str
     sources: list[SearchResult]
     answer: str
@@ -85,6 +106,11 @@ class AgentState(TypedDict, total=False):
     sql: str
     result: QueryResult
     sql_error: str
+    # Multi-step path: the conversation with the model (tool calls + results), its turns so far,
+    # and the queries that ran successfully.
+    agent_messages: list[BaseMessage]
+    agent_steps: int
+    queries: list[ExecutedQuery]
 
 
 def _status(step: str, label: str) -> Event:
@@ -99,6 +125,54 @@ def _text(text: str) -> list[Event]:
         {"type": "text-delta", "id": text_id, "delta": text},
         {"type": "text-end", "id": text_id},
     ]
+
+
+def _sources_event(results: Sequence[SearchResult]) -> Event:
+    # A fixed id: when the agent searches again, the UI replaces the list instead of adding one.
+    return {
+        "type": "data-sources",
+        "id": "sources",
+        "data": {
+            "sources": [
+                {
+                    "id": i,
+                    "chunkId": str(r.chunk_id),
+                    "documentId": str(r.document_id),
+                    "filename": r.filename,
+                    "page": r.page,
+                    "content": r.content,
+                }
+                for i, r in enumerate(results, start=1)
+            ]
+        },
+    }
+
+
+def _sql_event(sql: str, result: QueryResult) -> Event:
+    return {
+        "type": "data-sql",
+        "data": {
+            "sql": sql,
+            "columns": result.columns,
+            "rows": result.rows,
+            "truncated": result.truncated,
+        },
+    }
+
+
+def _citations_event(check: CitationCheck) -> Event:
+    return {
+        "type": "data-citations",
+        "data": {"cited": check.cited, "invalid": check.invalid, "refused": check.refused},
+    }
+
+
+def _refuse(runtime: Runtime[AgentContext]) -> AgentState:
+    """Nothing found: refuse without calling the model (saves quota, cannot hallucinate)."""
+    for event in _text(REFUSAL):
+        runtime.stream_writer(event)
+    runtime.stream_writer(_citations_event(CitationCheck(cited=[], invalid=[], refused=True)))
+    return {"answer": REFUSAL, "refused": True}
 
 
 # Some models write citations with other brackets: OpenAI's gpt-oss (on Groq) uses 【1】
@@ -162,59 +236,32 @@ async def retrieve(state: AgentState, runtime: Runtime[AgentContext]) -> AgentSt
         embedder=ctx.embedder,
         k=ctx.k,
     )
-    runtime.stream_writer(
-        {
-            "type": "data-sources",
-            "data": {
-                "sources": [
-                    {
-                        "id": i,
-                        "chunkId": str(r.chunk_id),
-                        "documentId": str(r.document_id),
-                        "filename": r.filename,
-                        "page": r.page,
-                        "content": r.content,
-                    }
-                    for i, r in enumerate(results, start=1)
-                ]
-            },
-        }
-    )
+    runtime.stream_writer(_sources_event(results))
     return {"sources": results}
 
 
 async def answer(state: AgentState, runtime: Runtime[AgentContext]) -> AgentState:
     sources = state.get("sources", [])
-    write = runtime.stream_writer
     if not sources:
-        # Nothing retrieved: refuse without calling the model (saves quota, cannot hallucinate).
-        for event in _text(REFUSAL):
-            write(event)
-        write({"type": "data-citations", "data": {"cited": [], "invalid": [], "refused": True}})
-        return {"answer": REFUSAL, "refused": True}
-
-    write(_status("answering", "Writing the answer..."))
+        return _refuse(runtime)
+    runtime.stream_writer(_status("answering", "Writing the answer..."))
     text = await _stream_answer(
         runtime, build_messages(state["search_query"], sources, state.get("history", []))
     )
     check = check_citations(text, len(sources))
-    write(
-        {
-            "type": "data-citations",
-            "data": {"cited": check.cited, "invalid": check.invalid, "refused": check.refused},
-        }
-    )
+    runtime.stream_writer(_citations_event(check))
     return {"answer": text, "refused": check.refused}
 
 
 async def check_grounding(state: AgentState, runtime: Runtime[AgentContext]) -> AgentState:
     ctx = runtime.context
-    if not ctx.grounding_check or state.get("refused") or not state.get("sources"):
+    sources, queries = state.get("sources", []), state.get("queries", [])
+    if not ctx.grounding_check or state.get("refused") or not (sources or queries):
         return {}
     runtime.stream_writer(_status("checking", "Checking the answer against the sources..."))
     try:
         verdict = await ctx.helper_llm.structured(
-            grounding_messages(state["answer"], state["sources"]), GroundingVerdict
+            grounding_messages(state["answer"], sources, queries), GroundingVerdict
         )
     except Exception:
         # The answer is already shown; a failed check (e.g. quota) should not turn it into an error.
@@ -255,17 +302,7 @@ async def write_sql(state: AgentState, runtime: Runtime[AgentContext]) -> AgentS
                 HumanMessage(f"That query failed: {error}\nWrite a corrected query."),
             ]
             continue
-        write(
-            {
-                "type": "data-sql",
-                "data": {
-                    "sql": safe_sql,
-                    "columns": result.columns,
-                    "rows": result.rows,
-                    "truncated": result.truncated,
-                },
-            }
-        )
+        write(_sql_event(safe_sql, result))
         return {"sql": safe_sql, "result": result}
     write({"type": "data-sql", "data": {"sql": sql, "error": error}})
     return {"sql": sql, "sql_error": error}
@@ -284,6 +321,83 @@ async def answer_from_data(state: AgentState, runtime: Runtime[AgentContext]) ->
     return {"answer": text, "refused": False}
 
 
+# ------------------------------------------------------------------- multi-step path (route both)
+
+
+def _tool_calls(message: BaseMessage) -> list[Any]:
+    return list(getattr(message, "tool_calls", None) or [])
+
+
+async def plan(state: AgentState, runtime: Runtime[AgentContext]) -> AgentState:
+    """One model turn: it either asks for tools or says it has enough (no tool calls)."""
+    ctx = runtime.context
+    messages = state.get("agent_messages") or agent_messages(
+        state["question"], state.get("history", []), ctx.tables
+    )
+    runtime.stream_writer(_status("planning", "Planning the next step..."))
+    reply = await ctx.llm.call_tools(messages, AGENT_TOOLS)
+    return {"agent_messages": [*messages, reply], "agent_steps": state.get("agent_steps", 0) + 1}
+
+
+async def use_tools(state: AgentState, runtime: Runtime[AgentContext]) -> AgentState:
+    """Run the tools the model asked for and give it the results (errors included)."""
+    ctx = runtime.context
+    write = runtime.stream_writer
+    messages = state["agent_messages"]
+    sources = state.get("sources", [])
+    queries = state.get("queries", [])
+    results: list[BaseMessage] = []
+    for call in _tool_calls(messages[-1]):
+        args = call.get("args") or {}
+        if call["name"] == SEARCH_DOCUMENTS:
+            query = str(args.get("query", "")).strip()
+            write(_status("searching", f"Searching your documents for “{query}”..."))
+            found = (
+                await search(
+                    ctx.db, query=query, session_id=ctx.session_id, embedder=ctx.embedder, k=ctx.k
+                )
+                if query
+                else []
+            )
+            sources, numbered = merge_sources(sources, found)
+            write(_sources_event(sources))
+            content = format_numbered_sources(numbered) if numbered else "No matching passages."
+        elif call["name"] == QUERY_TABLES:
+            write(_status("running_sql", "Running SQL on your tables..."))
+            try:
+                safe_sql = validate_sql(
+                    str(args.get("sql", "")), {t.name for t in ctx.tables}, ctx.sql_max_rows
+                )
+                result = await asyncio.to_thread(
+                    run_query, ctx.tables_db, safe_sql, ctx.sql_timeout_seconds, ctx.sql_max_rows
+                )
+            except (UnsafeSQLError, TableError) as exc:
+                # The error goes back to the model, which can fix the query on its next turn.
+                content = f"The query failed: {exc}\nFix it and try again."
+            else:
+                queries = [*queries, ExecutedQuery(safe_sql, result)]
+                write(_sql_event(safe_sql, result))
+                content = f"SQL that ran:\n{safe_sql}\n\nResult:\n{format_result_table(result)}"
+        else:
+            content = f"Unknown tool: {call['name']}. Use {SEARCH_DOCUMENTS} or {QUERY_TABLES}."
+        results.append(ToolMessage(content, tool_call_id=call["id"]))
+    return {"agent_messages": [*messages, *results], "sources": sources, "queries": queries}
+
+
+async def answer_combined(state: AgentState, runtime: Runtime[AgentContext]) -> AgentState:
+    sources, queries = state.get("sources", []), state.get("queries", [])
+    if not sources and not queries:
+        return _refuse(runtime)
+    runtime.stream_writer(_status("answering", "Writing the answer..."))
+    text = await _stream_answer(
+        runtime,
+        combined_answer_messages(state["question"], state.get("history", []), sources, queries),
+    )
+    check = check_citations(text, len(sources))
+    runtime.stream_writer(_citations_event(check))
+    return {"answer": text, "refused": check.refused}
+
+
 # ----------------------------------------------------------------------------- graph
 
 
@@ -291,13 +405,33 @@ def _choose_path(state: AgentState) -> str:
     return state["route"]
 
 
+def _after_plan(state: AgentState) -> str:
+    """Loop while the model asks for tools, up to MAX_AGENT_STEPS turns."""
+    wants_tools = bool(_tool_calls(state["agent_messages"][-1]))
+    if wants_tools and state.get("agent_steps", 0) < MAX_AGENT_STEPS:
+        return "use_tools"
+    return "answer_combined"
+
+
 def build_graph() -> Any:
     builder = StateGraph(AgentState, context_schema=AgentContext)
-    for node in (route, rewrite, retrieve, answer, check_grounding, write_sql, answer_from_data):
+    nodes = (
+        route,
+        rewrite,
+        retrieve,
+        answer,
+        check_grounding,
+        write_sql,
+        answer_from_data,
+        plan,
+        use_tools,
+        answer_combined,
+    )
+    for node in nodes:
         builder.add_node(node.__name__, node)
     builder.add_edge(START, "route")
     builder.add_conditional_edges(
-        "route", _choose_path, {"documents": "rewrite", "data": "write_sql"}
+        "route", _choose_path, {"documents": "rewrite", "data": "write_sql", "both": "plan"}
     )
     builder.add_edge("rewrite", "retrieve")
     builder.add_edge("retrieve", "answer")
@@ -305,6 +439,12 @@ def build_graph() -> Any:
     builder.add_edge("check_grounding", END)
     builder.add_edge("write_sql", "answer_from_data")
     builder.add_edge("answer_from_data", END)
+    # The loop: plan -> use_tools -> plan ... until the model stops asking for tools.
+    builder.add_conditional_edges(
+        "plan", _after_plan, {"use_tools": "use_tools", "answer_combined": "answer_combined"}
+    )
+    builder.add_edge("use_tools", "plan")
+    builder.add_edge("answer_combined", "check_grounding")
     return builder.compile()
 
 

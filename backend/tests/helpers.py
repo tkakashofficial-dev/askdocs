@@ -3,9 +3,10 @@
 import hashlib
 from collections.abc import AsyncIterator, Sequence
 from pathlib import Path
-from typing import TypeVar
+from typing import Any, TypeVar
 
 import pymupdf
+from langchain_core.messages import AIMessage, BaseMessage
 from pydantic import BaseModel
 
 T = TypeVar("T", bound=BaseModel)
@@ -60,12 +61,28 @@ class StubEmbedder(FakeEmbedder):
 
 
 class FakeLLM:
-    """Scripted LLM: `answers` are streamed in order; `outputs` are returned by structured()."""
+    """Scripted LLM: `answers` are streamed in order; `outputs` are returned by structured();
+    `tool_turns` are the agent's replies to call_tools(), in order."""
 
-    def __init__(self, answers: Sequence[str] = (), outputs: Sequence[object] = ()) -> None:
+    def __init__(
+        self,
+        answers: Sequence[str] = (),
+        outputs: Sequence[object] = (),
+        tool_turns: Sequence[AIMessage] = (),
+    ) -> None:
         self.answers = list(answers)
         self.outputs = list(outputs)
-        self.calls: list[tuple[str, object]] = []  # ("stream", messages) / (schema name, messages)
+        self.tool_turns = list(tool_turns)
+        # ("stream", messages) / (schema name, messages) / ("tools", messages)
+        self.calls: list[tuple[str, object]] = []
+
+    async def call_tools(
+        self, messages: Sequence[BaseMessage], tools: Sequence[dict[str, Any]]
+    ) -> AIMessage:
+        self.calls.append(("tools", list(messages)))
+        if not self.tool_turns:
+            raise AssertionError("FakeLLM has no tool turn left")
+        return self.tool_turns.pop(0)
 
     async def stream_text(self, messages: Sequence[object]) -> AsyncIterator[str]:
         self.calls.append(("stream", messages))

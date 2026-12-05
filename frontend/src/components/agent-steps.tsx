@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  BrainIcon,
   DatabaseIcon,
   GitBranchIcon,
   PenLineIcon,
@@ -18,6 +19,7 @@ import { cn } from "@/lib/utils";
 // The agent's graph nodes, as named in the backend's "data-status" events (agent/graph.py).
 const NODES: Record<string, { label: string; icon: LucideIcon }> = {
   routing: { label: "Route", icon: GitBranchIcon },
+  planning: { label: "Plan", icon: BrainIcon }, // multi-step agent: the model picks the next tool
   rewriting: { label: "Rewrite", icon: PenLineIcon },
   searching: { label: "Search", icon: SearchIcon },
   answering: { label: "Write", icon: SparklesIcon },

@@ -3,7 +3,8 @@
 The rest of the app talks to the small `LLM` interface below, not to LangChain directly:
 - stream_text(): stream an answer token by token
 - structured(): get a validated Pydantic object back (router decision, grounding verdict, SQL)
-Tests plug in a fake LLM with the same two methods.
+- call_tools(): one agent turn: the model may ask for tool calls (AIMessage.tool_calls)
+Tests plug in a fake LLM with the same three methods.
 
 Failover: LangChain's `with_fallbacks` sends the same request to the next model if the first
 raises (for example 429 quota exceeded or 503 high demand).
@@ -13,7 +14,7 @@ from collections.abc import AsyncIterator, Sequence
 from typing import Any, Protocol, TypeVar, cast
 
 from langchain_core.language_models import BaseChatModel
-from langchain_core.messages import BaseMessage
+from langchain_core.messages import AIMessage, BaseMessage
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_groq import ChatGroq
 from pydantic import BaseModel
@@ -38,6 +39,10 @@ class LLM(Protocol):
 
     async def structured(self, messages: Sequence[BaseMessage], schema: type[T]) -> T: ...
 
+    async def call_tools(
+        self, messages: Sequence[BaseMessage], tools: Sequence[dict[str, Any]]
+    ) -> AIMessage: ...
+
 
 class LangChainLLM:
     """LLM backed by one or more LangChain chat models, tried in order."""
@@ -61,6 +66,15 @@ class LangChainLLM:
         )
         runnable = primary.with_fallbacks(backups) if backups else primary
         return cast(T, await runnable.ainvoke(list(messages)))
+
+    async def call_tools(
+        self, messages: Sequence[BaseMessage], tools: Sequence[dict[str, Any]]
+    ) -> AIMessage:
+        # bind_tools sends the tool schemas with the request; the model decides whether to call
+        # one (tool_choice "auto"). Each provider gets its own binding, so failover still works.
+        primary, *backups = (m.bind_tools(list(tools)) for m in self.models)
+        runnable = primary.with_fallbacks(backups) if backups else primary
+        return await runnable.ainvoke(list(messages))
 
 
 def structured_options(model: BaseChatModel) -> dict[str, Any]:
