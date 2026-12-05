@@ -1,16 +1,27 @@
 "use client";
 
-import { CheckIcon, CopyIcon, SearchIcon, SearchXIcon, ShieldAlertIcon, ShieldCheckIcon } from "lucide-react";
+import {
+  ArrowUpRightIcon,
+  CheckIcon,
+  CopyIcon,
+  SearchIcon,
+  SearchXIcon,
+  ShieldAlertIcon,
+  ShieldCheckIcon,
+} from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
 import { AnswerMarkdown } from "@/components/markdown";
 import { SqlResultView } from "@/components/sql-result";
 import type { AskDocsMessage, CitationCheck, GroundingVerdict, Source, SqlResult } from "@/lib/types";
+import { citingSentences, plainText } from "@/lib/text";
+import { cn } from "@/lib/utils";
 
 interface Props {
   message: AskDocsMessage;
   streaming: boolean;
+  activeChunkId?: string | null;
   onOpenSource: (source: Source) => void;
 }
 
@@ -55,9 +66,11 @@ function CopyButton({ text }: { text: string }) {
   );
 }
 
-export function Answer({ message, streaming, onOpenSource }: Props) {
+export function Answer({ message, streaming, activeChunkId, onOpenSource }: Props) {
   const { text, sources, citations, grounding, rewrite, sql } = readParts(message);
   const byId = new Map(sources.map((s) => [s.id, s]));
+  // Opening a source also sends the sentences that cite it, so the page highlight is precise.
+  const open = (source: Source) => onOpenSource({ ...source, focus: citingSentences(text, source.id) });
   const cited =
     citations && !citations.refused
       ? citations.cited.map((id) => byId.get(id)).filter((s) => s !== undefined)
@@ -89,7 +102,7 @@ export function Answer({ message, streaming, onOpenSource }: Props) {
 
       {text && (
         <div className={streaming ? "streaming-caret" : undefined}>
-          <AnswerMarkdown text={text} sources={byId} onOpenSource={onOpenSource} />
+          <AnswerMarkdown text={text} sources={byId} onOpenSource={open} />
         </div>
       )}
 
@@ -101,8 +114,11 @@ export function Answer({ message, streaming, onOpenSource }: Props) {
               <button
                 key={source.id}
                 type="button"
-                onClick={() => onOpenSource(source)}
-                className="group rounded-xl border bg-card p-3 text-left shadow-xs transition hover:-translate-y-px hover:border-primary/40 hover:shadow-md"
+                onClick={() => open(source)}
+                className={cn(
+                  "group rounded-xl border bg-card p-3 text-left shadow-xs transition hover:-translate-y-px hover:border-primary/40 hover:shadow-md",
+                  activeChunkId === source.chunkId && "border-primary/50 ring-2 ring-primary/15",
+                )}
               >
                 <div className="flex items-center gap-2">
                   <span className="flex size-5 shrink-0 items-center justify-center rounded-md bg-primary/10 text-[11px] font-semibold text-primary ring-1 ring-primary/20 group-hover:bg-primary group-hover:text-primary-foreground">
@@ -113,7 +129,10 @@ export function Answer({ message, streaming, onOpenSource }: Props) {
                     p. {source.page}
                   </span>
                 </div>
-                <p className="mt-2 line-clamp-2 text-xs leading-5 text-muted-foreground">{source.content}</p>
+                <p className="mt-2 line-clamp-2 text-xs leading-5 text-muted-foreground">{plainText(source.content)}</p>
+                <p className="mt-2 flex items-center gap-1 text-[11px] font-medium text-primary opacity-70 transition group-hover:opacity-100">
+                  View highlighted page <ArrowUpRightIcon className="size-3" />
+                </p>
               </button>
             ))}
           </div>

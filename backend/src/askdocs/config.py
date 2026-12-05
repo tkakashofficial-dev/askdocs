@@ -50,6 +50,10 @@ class Settings(BaseSettings):
 
     # Uploads and limits
     upload_dir: Path = _BACKEND_DIR / ".data" / "uploads"
+    # Original PDFs, kept for the retention period so the viewer can show the real page.
+    pdf_dir: Path = _BACKEND_DIR / ".data" / "pdfs"
+    # Sample files for the "Try sample files" button (fictional company, committed to the repo).
+    demo_dir: Path = _BACKEND_DIR / "demo"
     max_upload_mb: int = 10
     max_pdf_pages: int = 300
     max_table_rows: int = 200_000

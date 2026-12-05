@@ -13,7 +13,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from askdocs import __version__
-from askdocs.api.routes import chat, documents, health
+from askdocs.api.routes import chat, demo, documents, health
 from askdocs.cleanup import cleanup_loop
 from askdocs.config import Settings, get_settings
 from askdocs.db.session import create_engine, create_session_factory
@@ -53,7 +53,12 @@ def create_app(
         cleanup = None
         if run_cleanup and settings.retention_hours > 0:
             cleanup = asyncio.create_task(
-                cleanup_loop(session_factory, settings.retention_hours, settings.tables_dir)
+                cleanup_loop(
+                    session_factory,
+                    settings.retention_hours,
+                    settings.tables_dir,
+                    settings.pdf_dir,
+                )
             )
         yield
         if cleanup:
@@ -69,7 +74,7 @@ def create_app(
         allow_methods=["GET", "POST", "DELETE"],
         allow_headers=["*"],
     )
-    for router in (health.router, documents.router, chat.router):
+    for router in (health.router, documents.router, demo.router, chat.router):
         app.include_router(router, prefix="/api")
     return app
 

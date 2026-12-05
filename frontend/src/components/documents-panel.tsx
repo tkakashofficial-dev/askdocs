@@ -1,6 +1,15 @@
 "use client";
 
-import { CloudUploadIcon, FileTextIcon, Loader2Icon, SheetIcon, ShieldIcon, Trash2Icon, TriangleAlertIcon } from "lucide-react";
+import {
+  CloudUploadIcon,
+  FileTextIcon,
+  FlaskConicalIcon,
+  Loader2Icon,
+  SheetIcon,
+  ShieldIcon,
+  Trash2Icon,
+  TriangleAlertIcon,
+} from "lucide-react";
 import { useRef, useState, type DragEvent } from "react";
 import { toast } from "sonner";
 
@@ -19,7 +28,9 @@ interface Upload {
 interface Props {
   documents: DocumentInfo[];
   loadError: string | null;
+  loadingSamples: boolean;
   onChanged: () => void;
+  onLoadSamples: () => void;
 }
 
 function FileTile({ kind }: { kind: DocumentInfo["kind"] }) {
@@ -39,7 +50,7 @@ function describe(document: DocumentInfo): string {
   return `${document.page_count} ${document.page_count === 1 ? "page" : "pages"} · PDF`;
 }
 
-export function DocumentsPanel({ documents, loadError, onChanged }: Props) {
+export function DocumentsPanel({ documents, loadError, loadingSamples, onChanged, onLoadSamples }: Props) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [uploads, setUploads] = useState<Upload[]>([]);
   const [dragging, setDragging] = useState(false);
@@ -178,9 +189,25 @@ export function DocumentsPanel({ documents, loadError, onChanged }: Props) {
         ))}
 
         {documents.length === 0 && uploads.length === 0 && (
-          <p className="px-1 pt-2 text-xs leading-5 text-muted-foreground">
-            Your files appear here. Each browser has its own private space.
-          </p>
+          <div className="space-y-3 px-1 pt-2">
+            <p className="text-xs leading-5 text-muted-foreground">
+              Your files appear here. Each browser has its own private space.
+            </p>
+            <button
+              type="button"
+              disabled={loadingSamples}
+              onClick={onLoadSamples}
+              className="flex w-full items-center gap-3 rounded-xl border border-primary/20 bg-primary/5 p-3 text-left transition hover:border-primary/40 hover:bg-primary/10 disabled:opacity-60"
+            >
+              <span className="bg-brand flex size-8 shrink-0 items-center justify-center rounded-lg text-white">
+                {loadingSamples ? <Loader2Icon className="size-4 animate-spin" /> : <FlaskConicalIcon className="size-4" />}
+              </span>
+              <span>
+                <span className="block text-sm font-medium">Try sample files</span>
+                <span className="block text-xs text-muted-foreground">Handbook PDF + leave spreadsheet</span>
+              </span>
+            </button>
+          </div>
         )}
       </div>
 

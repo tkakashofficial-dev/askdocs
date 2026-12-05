@@ -1,4 +1,4 @@
-import type { DocumentInfo } from "./types";
+import type { DocumentInfo, Highlights } from "./types";
 import { getSessionId } from "./session";
 
 export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000").replace(/\/$/, "");
@@ -59,4 +59,32 @@ export function uploadDocument(file: File, onProgress: (percent: number) => void
     form.append("file", file);
     xhr.send(form);
   });
+}
+
+/** Add the fictional sample files (handbook PDF + leave spreadsheet) to this session. */
+export async function loadSampleFiles(): Promise<DocumentInfo[]> {
+  const response = await fetch(`${API_URL}/api/demo`, { method: "POST", headers: sessionHeaders() });
+  if (!response.ok) throw new Error(await errorMessage(response));
+  return (await response.json()) as DocumentInfo[];
+}
+
+/**
+ * One PDF page as an image. An <img> tag cannot send the session header, so the image is
+ * fetched here and shown through a temporary object URL (revoke it when done).
+ */
+export async function fetchPageImage(documentId: string, page: number): Promise<string> {
+  const response = await fetch(`${API_URL}/api/documents/${documentId}/pages/${page}`, {
+    headers: sessionHeaders(),
+  });
+  if (!response.ok) throw new Error(await errorMessage(response));
+  return URL.createObjectURL(await response.blob());
+}
+
+export async function fetchHighlights(documentId: string, chunkId: string, focus?: string): Promise<Highlights> {
+  const params = new URLSearchParams({ chunk_id: chunkId });
+  if (focus) params.set("focus", focus);
+  const url = `${API_URL}/api/documents/${documentId}/highlights?${params}`;
+  const response = await fetch(url, { headers: sessionHeaders() });
+  if (!response.ok) throw new Error(await errorMessage(response));
+  return (await response.json()) as Highlights;
 }

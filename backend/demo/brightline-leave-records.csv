@@ -1,0 +1,16 @@
+employee,department,contract,annual_leave_taken,carried_over_days,sick_days,remote_days_per_week,overtime_hours_last_month
+Amira Haddad,Design,full-time,18,2,3,2,6
+Ben Carter,Engineering,full-time,27,5,1,2,24
+Chloe Martin,Engineering,full-time,22,0,12,1,10
+Daniel Okafor,Sales,full-time,25,3,4,0,18
+Elena Rossi,Design,part-time,12,1,2,1,0
+Farid Nasser,Engineering,full-time,20,4,0,3,22
+Grace Lee,Marketing,full-time,15,0,5,2,4
+Hugo Silva,Sales,full-time,29,5,2,1,8
+Isha Patel,Engineering,full-time,24,2,6,2,15
+Jonas Weber,Operations,full-time,10,0,1,0,12
+Kara Nguyen,Marketing,part-time,9,0,0,1,0
+Liam Brooks,Operations,full-time,21,1,8,2,19
+Maya Cohen,Design,full-time,23,5,3,2,9
+Noah Fischer,Engineering,full-time,19,0,11,2,26
+Olivia Grant,Sales,full-time,16,2,2,1,14

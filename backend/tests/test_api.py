@@ -36,6 +36,7 @@ def make_client(migrated_database_url: str, tmp_path: Path) -> Iterator[ClientFa
             _env_file=None,  # type: ignore[call-arg]
             database_url=migrated_database_url,
             upload_dir=tmp_path / "uploads",
+            pdf_dir=tmp_path / "pdfs",
             tables_dir=tmp_path / "tables",
             **overrides,
         )
@@ -107,9 +108,12 @@ def test_upload_is_processed_in_background_and_isolated_per_session(
     assert client.get(f"/api/documents/{created['id']}", headers=S2).status_code == 404
     assert client.delete(f"/api/documents/{created['id']}", headers=S2).status_code == 404
 
+    # The original PDF is kept for the page viewer, and deleted together with the document.
+    stored = tmp_path / "pdfs" / f"{created['id']}.pdf"
+    assert stored.exists()
     assert client.delete(f"/api/documents/{created['id']}", headers=S1).status_code == 204
     assert client.get("/api/documents", headers=S1).json() == []
-    assert not any((tmp_path / "uploads").iterdir())  # uploaded file was deleted after processing
+    assert not stored.exists()
 
 
 def test_upload_rejects_bad_files(make_client: ClientFactory) -> None:
@@ -124,7 +128,9 @@ def test_upload_rejects_bad_files(make_client: ClientFactory) -> None:
     assert post("big.pdf", b"%PDF-1.7" + b"0" * (2 * 2**20)) == 413
 
 
-def test_broken_pdf_is_marked_failed_with_a_clear_message(make_client: ClientFactory) -> None:
+def test_broken_pdf_is_marked_failed_with_a_clear_message(
+    make_client: ClientFactory, tmp_path: Path
+) -> None:
     client = make_client()
     files = {"file": ("broken.pdf", b"%PDF-1.4 not really a pdf", "application/pdf")}
     created = client.post("/api/documents", files=files, headers=S1).json()
@@ -132,6 +138,7 @@ def test_broken_pdf_is_marked_failed_with_a_clear_message(make_client: ClientFac
     document = client.get(f"/api/documents/{created['id']}", headers=S1).json()
     assert document["status"] == "failed"
     assert document["error"] == "This file is not a valid PDF."
+    assert not (tmp_path / "pdfs" / f"{created['id']}.pdf").exists()  # failed files are not kept
 
 
 def test_chat_streams_answer_with_sources_and_checked_citations(
@@ -238,3 +245,47 @@ def test_tables_are_isolated_per_session(make_client: ClientFactory) -> None:
 def test_fake_xlsx_is_rejected(make_client: ClientFactory) -> None:
     files = {"file": ("report.xlsx", b"not a zip file", "application/octet-stream")}
     assert make_client().post("/api/documents", files=files, headers=S1).status_code == 415
+
+
+def test_page_preview_and_highlight_of_a_cited_passage(
+    make_client: ClientFactory, tmp_path: Path
+) -> None:
+    client = make_client(llm=fake_llm("Annual leave is 30 days [1]."))
+    created = upload(client, tmp_path, S1)
+    doc_id = created["id"]
+
+    page = client.get(f"/api/documents/{doc_id}/pages/1", headers=S1)
+    assert page.status_code == 200
+    assert page.headers["content-type"] == "image/png"
+    assert page.content.startswith(bytes.fromhex("89504e47"))  # PNG signature
+
+    # A source from the chat answer carries chunkId: the viewer asks where it is on the page.
+    events = chat_events(client, "How long is annual leave?", S1)
+    source = next(e for e in events if e["type"] == "data-sources")["data"]["sources"][0]
+    url = f"/api/documents/{doc_id}/highlights?chunk_id={source['chunkId']}"
+    highlights = client.get(url, headers=S1).json()
+    assert highlights["page"] == source["page"]
+    assert highlights["page_count"] == 2
+    assert highlights["boxes"], "the cited sentence should be found on its page"
+    assert all(0 <= v <= 1 for box in highlights["boxes"] for v in box)
+
+    # Other sessions and pages that don't exist get 404.
+    assert client.get(f"/api/documents/{doc_id}/pages/1", headers=S2).status_code == 404
+    assert client.get(url, headers=S2).status_code == 404
+    assert client.get(f"/api/documents/{doc_id}/pages/3", headers=S1).status_code == 404
+
+
+def test_sample_files_load_once_per_session(make_client: ClientFactory) -> None:
+    client = make_client()
+    created = client.post("/api/demo", headers=S1)
+    assert created.status_code == 202
+    assert sorted(d["filename"] for d in created.json()) == [
+        "brightline-handbook.pdf",
+        "brightline-leave-records.csv",
+    ]
+    documents = client.get("/api/documents", headers=S1).json()
+    assert {d["status"] for d in documents} == {"ready"}
+
+    # Clicking again does not add duplicates; other sessions are not affected.
+    assert client.post("/api/demo", headers=S1).json() == []
+    assert client.get("/api/documents", headers=S2).json() == []

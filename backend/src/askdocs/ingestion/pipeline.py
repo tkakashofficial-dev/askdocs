@@ -127,16 +127,23 @@ async def run_ingestion_job(
     path: Path,
     max_pages: int,
 ) -> None:
-    """Background job: process an uploaded file, then delete it (only the chunks are kept)."""
+    """Background job: process an uploaded PDF.
+
+    On success the file is kept (the viewer shows its pages until the retention cleanup deletes it).
+    On failure it is deleted at once.
+    """
+    processed = False
     try:
         async with session_factory() as db:
             document = await db.get(Document, document_id)
             if document is None:
                 return
             await process_document(db, document, path, embedder, max_pages=max_pages)
+            processed = True
     except IngestionError as exc:
         logger.info("Ingestion rejected document %s: %s", document_id, exc)
     except Exception:
         logger.exception("Ingestion failed for document %s", document_id)
     finally:
-        await asyncio.to_thread(path.unlink, missing_ok=True)
+        if not processed:
+            await asyncio.to_thread(path.unlink, missing_ok=True)

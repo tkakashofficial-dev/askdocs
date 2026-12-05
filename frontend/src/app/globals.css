@@ -194,3 +194,23 @@
     to { visibility: hidden; }
   }
 }
+
+@layer utilities {
+  /* Highlighter-pen effect on the cited lines of a PDF page: sweeps in from the left. */
+  .highlight-box {
+    background: oklch(0.9 0.16 95 / 0.5);
+    mix-blend-mode: multiply;
+    box-shadow: 0 0 0 1px oklch(0.82 0.16 85 / 0.55), 0 0 18px oklch(0.88 0.17 90 / 0.55);
+    transform-origin: left center;
+    animation: highlight-sweep 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes highlight-sweep {
+    from { opacity: 0; transform: scaleX(0.15); }
+    to { opacity: 1; transform: scaleX(1); }
+  }
+  /* Line between finished agent steps. */
+  .connector-done {
+    background-image: linear-gradient(90deg, var(--brand-from), var(--brand-to));
+    opacity: 0.45;
+  }
+}

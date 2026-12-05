@@ -21,6 +21,14 @@ class DocumentOut(BaseModel):
     created_at: datetime
 
 
+class HighlightsOut(BaseModel):
+    """Where a cited chunk sits on its page: boxes are (x0, y0, x1, y1) fractions of the page."""
+
+    page: int
+    page_count: int
+    boxes: list[tuple[float, float, float, float]]
+
+
 class UIMessagePart(BaseModel):
     model_config = ConfigDict(extra="allow")  # parts carry other fields we don't need
 

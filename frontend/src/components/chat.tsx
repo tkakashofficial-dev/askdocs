@@ -8,7 +8,9 @@ import {
   CloudUploadIcon,
   DatabaseIcon,
   FileTextIcon,
+  FlaskConicalIcon,
   HashIcon,
+  Loader2Icon,
   ListChecksIcon,
   MessageSquareTextIcon,
   QuoteIcon,
@@ -23,14 +25,13 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 
-import { LiveSteps, StepsSummary } from "@/components/agent-steps";
+import { LiveTrace, TraceSummary } from "@/components/agent-steps";
 import { Answer } from "@/components/answer";
 import { LogoMark } from "@/components/logo";
-import { SourceSheet } from "@/components/source-sheet";
 import { Button } from "@/components/ui/button";
 import { API_URL } from "@/lib/api";
 import { getSessionId } from "@/lib/session";
-import type { AskDocsMessage, Source, StatusUpdate } from "@/lib/types";
+import type { AgentRun, AskDocsMessage, Source, TimedStep } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 interface Suggestion {
@@ -43,6 +44,14 @@ const PDF_SUGGESTIONS: Suggestion[] = [
   { icon: TimerIcon, text: "What deadlines or time limits are mentioned?" },
   { icon: ListChecksIcon, text: "List the main rules and requirements" },
   { icon: HashIcon, text: "Which amounts or numbers are mentioned?" },
+];
+
+// Questions that work well on the sample files (handbook PDF + leave records CSV).
+const SAMPLE_SUGGESTIONS: Suggestion[] = [
+  { icon: SparklesIcon, text: "How many days of annual leave do employees get?" },
+  { icon: TimerIcon, text: "Can I work from home on Mondays?" },
+  { icon: TableIcon, text: "Who worked the most overtime last month?" },
+  { icon: DatabaseIcon, text: "Which department has the most sick days?" },
 ];
 
 const TABLE_SUGGESTIONS: Suggestion[] = [
@@ -65,27 +74,28 @@ const HOW_IT_WORKS: (Suggestion & { title: string })[] = [
 // Read the clock outside the component: only event handlers call this, never render.
 const now = () => performance.now();
 
-interface Run {
-  steps: StatusUpdate[];
-  ms: number;
-}
-
 interface Props {
   chatKey: number;
   readyCount: number;
   hasPdf: boolean;
   hasTable: boolean;
+  hasSamples: boolean;
+  hasAnyFiles: boolean;
+  loadingSamples: boolean;
+  activeChunkId: string | null;
   onOpenFiles: () => void;
+  onOpenSource: (source: Source) => void;
+  onLoadSamples: () => void;
 }
 
-export function Chat({ chatKey, readyCount, hasPdf, hasTable, onOpenFiles }: Props) {
+export function Chat(props: Props) {
+  const { chatKey, readyCount, hasPdf, hasTable, hasSamples, onOpenFiles, onOpenSource } = props;
   const [input, setInput] = useState("");
-  const [steps, setSteps] = useState<StatusUpdate[]>([]);
-  const [runs, setRuns] = useState<Record<string, Run>>({});
-  const [openSource, setOpenSource] = useState<Source | null>(null);
+  const [steps, setSteps] = useState<TimedStep[]>([]);
+  const [runs, setRuns] = useState<Record<string, AgentRun>>({});
   const scrollRef = useRef<HTMLDivElement>(null);
   const stickToBottom = useRef(true);
-  const liveSteps = useRef<StatusUpdate[]>([]);
+  const liveSteps = useRef<TimedStep[]>([]);
   const startedAt = useRef(0);
 
   // One transport per chat. The session header is read at request time (a function), in the browser.
@@ -104,11 +114,11 @@ export function Chat({ chatKey, readyCount, hasPdf, hasTable, onOpenFiles }: Pro
       if (part.type !== "data-status") return;
       const last = liveSteps.current.at(-1);
       if (last?.step === part.data.step) return;
-      liveSteps.current = [...liveSteps.current, part.data];
+      liveSteps.current = [...liveSteps.current, { ...part.data, at: now() }];
       setSteps(liveSteps.current);
     },
     onFinish: ({ message }) => {
-      const run = { steps: liveSteps.current, ms: now() - startedAt.current };
+      const run = { steps: liveSteps.current, startedAt: startedAt.current, endedAt: now() };
       setRuns((current) => ({ ...current, [message.id]: run }));
       resetSteps();
     },
@@ -155,7 +165,9 @@ export function Chat({ chatKey, readyCount, hasPdf, hasTable, onOpenFiles }: Pro
     }
   }
 
-  const suggestions = hasTable
+  const suggestions = hasSamples
+    ? SAMPLE_SUGGESTIONS
+    : hasTable
     ? hasPdf
       ? [...PDF_SUGGESTIONS.slice(0, 2), ...TABLE_SUGGESTIONS]
       : TABLE_SUGGESTIONS
@@ -215,7 +227,23 @@ export function Chat({ chatKey, readyCount, hasPdf, hasTable, onOpenFiles }: Pro
                 </div>
               ) : (
                 <>
-                  <div className="mt-10 grid w-full max-w-2xl gap-2.5 sm:grid-cols-3">
+                  {!props.hasAnyFiles && (
+                    <div className="mt-8 flex flex-col items-center gap-2">
+                      <Button
+                        size="lg"
+                        disabled={props.loadingSamples}
+                        onClick={props.onLoadSamples}
+                        className="bg-brand h-10 rounded-full px-5 text-white shadow-lg shadow-primary/25 transition hover:brightness-110"
+                      >
+                        {props.loadingSamples ? <Loader2Icon className="animate-spin" /> : <FlaskConicalIcon />}
+                        Try with sample files
+                      </Button>
+                      <p className="text-xs text-muted-foreground">
+                        A fictional employee handbook (PDF) and leave records (CSV). Or upload your own.
+                      </p>
+                    </div>
+                  )}
+                  <div className="mt-8 grid w-full max-w-2xl gap-2.5 sm:grid-cols-3">
                     {HOW_IT_WORKS.map(({ icon: Icon, title, text }, index) => (
                       <div key={title} className="rounded-xl border bg-card/70 p-4 text-left shadow-xs backdrop-blur">
                         <div className="flex items-center justify-between">
@@ -253,9 +281,14 @@ export function Chat({ chatKey, readyCount, hasPdf, hasTable, onOpenFiles }: Pro
               <div key={message.id} className="flex gap-3.5">
                 <LogoMark className="mt-0.5 size-7 rounded-lg" />
                 <div className="min-w-0 flex-1 space-y-3">
-                  {isLive && <LiveSteps steps={steps} />}
-                  {!isLive && run && <StepsSummary steps={run.steps} ms={run.ms} />}
-                  <Answer message={message} streaming={isLive} onOpenSource={setOpenSource} />
+                  {isLive && <LiveTrace steps={steps} />}
+                  <Answer
+                    message={message}
+                    streaming={isLive}
+                    activeChunkId={props.activeChunkId}
+                    onOpenSource={onOpenSource}
+                  />
+                  {!isLive && run && <TraceSummary run={run} />}
                 </div>
               </div>
             );
@@ -265,7 +298,7 @@ export function Chat({ chatKey, readyCount, hasPdf, hasTable, onOpenFiles }: Pro
             <div className="flex gap-3.5">
               <LogoMark className="mt-0.5 size-7 animate-pulse rounded-lg" />
               <div className="min-w-0 flex-1">
-                <LiveSteps steps={steps} />
+                <LiveTrace steps={steps} />
               </div>
             </div>
           )}
@@ -345,7 +378,6 @@ export function Chat({ chatKey, readyCount, hasPdf, hasTable, onOpenFiles }: Pro
         </form>
       </div>
 
-      <SourceSheet source={openSource} onClose={() => setOpenSource(null)} />
     </div>
   );
 }
