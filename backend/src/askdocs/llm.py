@@ -1,4 +1,4 @@
-"""Chat models: Gemini (default) and Groq (backup), both free tiers.
+"""Chat models: Groq (default) and Gemini (backup), both free tiers. LLM_PROVIDER picks the order.
 
 The rest of the app talks to the small `LLM` interface below, not to LangChain directly:
 - stream_text(): stream an answer token by token

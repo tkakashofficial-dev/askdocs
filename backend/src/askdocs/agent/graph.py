@@ -101,12 +101,22 @@ def _text(text: str) -> list[Event]:
     ]
 
 
+# Some models write citations with other brackets: OpenAI's gpt-oss (on Groq) uses 【1】
+# (U+3010/U+3011); full-width [ ] (U+FF3B/U+FF3D) are mapped too.
+# The UI and the citation check expect [1], so every streamed piece is normalised.
+# Each bracket is one character, so mapping piece by piece is safe while streaming.
+_CITATION_BRACKETS = str.maketrans(
+    {chr(0x3010): "[", chr(0x3011): "]", chr(0xFF3B): "[", chr(0xFF3D): "]"}
+)
+
+
 async def _stream_answer(runtime: Runtime[AgentContext], messages: Any) -> str:
     text_id = f"text-{uuid.uuid4().hex[:8]}"
     write = runtime.stream_writer
     write({"type": "text-start", "id": text_id})
     answer = ""
-    async for delta in runtime.context.llm.stream_text(messages):
+    async for piece in runtime.context.llm.stream_text(messages):
+        delta = piece.translate(_CITATION_BRACKETS)
         answer += delta
         write({"type": "text-delta", "id": text_id, "delta": delta})
     write({"type": "text-end", "id": text_id})

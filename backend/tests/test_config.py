@@ -6,12 +6,12 @@ from askdocs.config import Settings
 
 
 def test_env_vars_override_defaults(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("LLM_PROVIDER", "groq")
+    monkeypatch.setenv("LLM_PROVIDER", "gemini")
     monkeypatch.setenv("DATABASE_URL", "postgresql+asyncpg://u:p@db:5432/x")
 
     settings = Settings(_env_file=None)  # type: ignore[call-arg]
 
-    assert settings.llm_provider == "groq"
+    assert settings.llm_provider == "gemini"
     assert settings.database_url == "postgresql+asyncpg://u:p@db:5432/x"
 
 

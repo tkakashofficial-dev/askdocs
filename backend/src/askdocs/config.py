@@ -25,7 +25,9 @@ class Settings(BaseSettings):
     )
 
     # LLM (free tiers). The other provider is used as a fallback when the first one fails.
-    llm_provider: Literal["gemini", "groq"] = "gemini"
+    # Default Groq: measured Dec 2026, Groq (gpt-oss-120b) answered in ~0.8 s, Gemini
+    # Flash-Lite took 4-26 s on the free tier. Answer quality is compared in the evaluation.
+    llm_provider: Literal["gemini", "groq"] = "groq"
     gemini_api_key: SecretStr | None = None
     # Free-tier limits are per model and per project. Measured from 429 responses (Dec 2026):
     # gemini-3.8-flash allows only 5 requests/minute and 20 requests/day, too few for a public

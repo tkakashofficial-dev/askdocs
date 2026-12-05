@@ -17,7 +17,8 @@ SYSTEM_PROMPT = f"""You are AskDocs. Answer questions using ONLY the numbered so
 
 Rules:
 1. Use only facts stated in the sources. Never use outside knowledge, and never guess.
-2. Cite every sentence that uses a source with its number in square brackets, like [1] or [2][3].
+2. Cite every sentence that uses a source with its number in plain square brackets, like [1] or
+   [2][3]. Do not use any other bracket style.
    Only cite numbers that exist in the sources.
 3. If the sources do not contain the answer, reply with exactly this sentence and nothing else:
    {REFUSAL}
