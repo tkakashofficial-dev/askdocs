@@ -1,19 +1,20 @@
 "use client";
 
-import { FileTextIcon, SearchIcon, ShieldAlertIcon, ShieldCheckIcon } from "lucide-react";
-import { Fragment } from "react";
+import { CheckIcon, CopyIcon, SearchIcon, SearchXIcon, ShieldAlertIcon, ShieldCheckIcon } from "lucide-react";
+import { useState } from "react";
+import { toast } from "sonner";
 
+import { AnswerMarkdown } from "@/components/markdown";
 import { SqlResultView } from "@/components/sql-result";
 import type { AskDocsMessage, CitationCheck, GroundingVerdict, Source, SqlResult } from "@/lib/types";
 
 interface Props {
   message: AskDocsMessage;
+  streaming: boolean;
   onOpenSource: (source: Source) => void;
 }
 
-const CITATION = /(\[\d{1,3}\])/g;
-
-export function Answer({ message, onOpenSource }: Props) {
+function readParts(message: AskDocsMessage) {
   let text = "";
   let sources: Source[] = [];
   let citations: CitationCheck | null = null;
@@ -28,82 +29,118 @@ export function Answer({ message, onOpenSource }: Props) {
     else if (part.type === "data-rewrite") rewrite = part.data.query;
     else if (part.type === "data-sql") sql = part.data;
   }
+  return { text, sources, citations, grounding, rewrite, sql };
+}
+
+function CopyButton({ text }: { text: string }) {
+  const [copied, setCopied] = useState(false);
+  return (
+    <button
+      type="button"
+      aria-label="Copy answer"
+      onClick={() => {
+        void navigator.clipboard.writeText(text).then(
+          () => {
+            setCopied(true);
+            setTimeout(() => setCopied(false), 1500);
+          },
+          () => toast.error("Could not copy"),
+        );
+      }}
+      className="inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-xs text-muted-foreground transition hover:bg-muted hover:text-foreground"
+    >
+      {copied ? <CheckIcon className="size-3.5 text-emerald-600" /> : <CopyIcon className="size-3.5" />}
+      {copied ? "Copied" : "Copy"}
+    </button>
+  );
+}
+
+export function Answer({ message, streaming, onOpenSource }: Props) {
+  const { text, sources, citations, grounding, rewrite, sql } = readParts(message);
   const byId = new Map(sources.map((s) => [s.id, s]));
   const cited =
     citations && !citations.refused
       ? citations.cited.map((id) => byId.get(id)).filter((s) => s !== undefined)
       : [];
 
+  if (citations?.refused) {
+    return (
+      <div className="flex items-start gap-3 rounded-xl border border-dashed bg-muted/30 p-4">
+        <SearchXIcon className="mt-0.5 size-5 shrink-0 text-muted-foreground" />
+        <div>
+          <p className="font-medium">{text}</p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Try different words, or upload the document that covers this topic.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       {rewrite && (
-        <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <SearchIcon className="size-3" /> Searched for: “{rewrite}”
+        <p className="inline-flex items-center gap-1.5 rounded-full border bg-card px-2.5 py-1 text-xs text-muted-foreground">
+          <SearchIcon className="size-3" /> Searched for “{rewrite}”
         </p>
       )}
 
       {sql && <SqlResultView result={sql} />}
 
-      <p className="whitespace-pre-wrap leading-relaxed">
-        {text.split(CITATION).map((piece, i) => {
-          const match = /^\[(\d{1,3})\]$/.exec(piece);
-          if (!match || sources.length === 0) return <Fragment key={i}>{piece}</Fragment>;
-          const source = byId.get(Number(match[1]));
-          if (!source) {
-            // The model cited a number that matches no retrieved source: show it, but not as a link.
-            return (
-              <span key={i} className="text-muted-foreground line-through" title="This citation matches no source">
-                {piece}
-              </span>
-            );
-          }
-          return (
-            <button
-              key={i}
-              type="button"
-              onClick={() => onOpenSource(source)}
-              title={`${source.filename}, page ${source.page}`}
-              className="mx-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-md bg-primary/10 px-1 align-baseline text-xs font-medium text-primary hover:bg-primary/20"
-            >
-              {source.id}
-            </button>
-          );
-        })}
-      </p>
-
-      {cited.length > 0 && (
-        <div className="flex flex-wrap gap-2">
-          {cited.map((source) => (
-            <button
-              key={source.id}
-              type="button"
-              onClick={() => onOpenSource(source)}
-              className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs hover:bg-muted"
-            >
-              <FileTextIcon className="size-3" />
-              <span className="font-medium">[{source.id}]</span>
-              <span className="max-w-48 truncate">{source.filename}</span>
-              <span className="text-muted-foreground">p. {source.page}</span>
-            </button>
-          ))}
+      {text && (
+        <div className={streaming ? "streaming-caret" : undefined}>
+          <AnswerMarkdown text={text} sources={byId} onOpenSource={onOpenSource} />
         </div>
       )}
 
-      {grounding?.supported && (
-        <p className="flex items-center gap-1.5 text-xs text-emerald-700 dark:text-emerald-400">
-          <ShieldCheckIcon className="size-3.5" /> Checked: every claim is supported by the sources.
-        </p>
+      {cited.length > 0 && (
+        <div>
+          <p className="mb-2 text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">Sources</p>
+          <div className="grid gap-2 sm:grid-cols-2">
+            {cited.map((source) => (
+              <button
+                key={source.id}
+                type="button"
+                onClick={() => onOpenSource(source)}
+                className="group rounded-xl border bg-card p-3 text-left shadow-xs transition hover:-translate-y-px hover:border-primary/40 hover:shadow-md"
+              >
+                <div className="flex items-center gap-2">
+                  <span className="flex size-5 shrink-0 items-center justify-center rounded-md bg-primary/10 text-[11px] font-semibold text-primary ring-1 ring-primary/20 group-hover:bg-primary group-hover:text-primary-foreground">
+                    {source.id}
+                  </span>
+                  <span className="truncate text-xs font-medium">{source.filename}</span>
+                  <span className="ml-auto shrink-0 rounded bg-muted px-1.5 py-px text-[11px] text-muted-foreground">
+                    p. {source.page}
+                  </span>
+                </div>
+                <p className="mt-2 line-clamp-2 text-xs leading-5 text-muted-foreground">{source.content}</p>
+              </button>
+            ))}
+          </div>
+        </div>
       )}
+
       {grounding && !grounding.supported && (
-        <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-2 text-xs text-amber-800 dark:text-amber-300">
+        <div className="rounded-xl border border-amber-500/30 bg-amber-500/8 p-3 text-xs text-amber-800 dark:text-amber-300">
           <p className="flex items-center gap-1.5 font-medium">
             <ShieldAlertIcon className="size-3.5" /> Some parts may not be supported by your files:
           </p>
-          <ul className="mt-1 list-disc pl-5">
+          <ul className="mt-1.5 list-disc space-y-0.5 pl-5">
             {grounding.unsupportedClaims.map((claim) => (
               <li key={claim}>{claim}</li>
             ))}
           </ul>
+        </div>
+      )}
+
+      {!streaming && text && (
+        <div className="flex flex-wrap items-center gap-2">
+          {grounding?.supported && (
+            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-emerald-500/20 dark:text-emerald-400">
+              <ShieldCheckIcon className="size-3.5" /> Verified against sources
+            </span>
+          )}
+          <CopyButton text={text} />
         </div>
       )}
     </div>

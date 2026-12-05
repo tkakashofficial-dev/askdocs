@@ -1,10 +1,9 @@
 "use client";
 
-import { FileTextIcon, Loader2Icon, SheetIcon, Trash2Icon, UploadIcon } from "lucide-react";
+import { CloudUploadIcon, FileTextIcon, Loader2Icon, SheetIcon, ShieldIcon, Trash2Icon, TriangleAlertIcon } from "lucide-react";
 import { useRef, useState, type DragEvent } from "react";
 import { toast } from "sonner";
 
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { deleteDocument, uploadDocument } from "@/lib/api";
@@ -21,6 +20,23 @@ interface Props {
   documents: DocumentInfo[];
   loadError: string | null;
   onChanged: () => void;
+}
+
+function FileTile({ kind }: { kind: DocumentInfo["kind"] }) {
+  return kind === "table" ? (
+    <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 ring-1 ring-emerald-500/20 dark:text-emerald-400">
+      <SheetIcon className="size-4" />
+    </div>
+  ) : (
+    <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-rose-500/10 text-rose-600 ring-1 ring-rose-500/20 dark:text-rose-400">
+      <FileTextIcon className="size-4" />
+    </div>
+  );
+}
+
+function describe(document: DocumentInfo): string {
+  if (document.kind === "table") return `${document.row_count?.toLocaleString()} rows · table ${document.table_name}`;
+  return `${document.page_count} ${document.page_count === 1 ? "page" : "pages"} · PDF`;
 }
 
 export function DocumentsPanel({ documents, loadError, onChanged }: Props) {
@@ -49,6 +65,7 @@ export function DocumentsPanel({ documents, loadError, onChanged }: Props) {
     try {
       await deleteDocument(document.id);
       onChanged();
+      toast.success(`Removed ${document.filename}`);
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Delete failed");
     }
@@ -61,10 +78,14 @@ export function DocumentsPanel({ documents, loadError, onChanged }: Props) {
   }
 
   return (
-    <div className="flex h-full flex-col gap-4 p-4">
-      <div>
-        <h2 className="text-sm font-semibold">Your files</h2>
-        <p className="text-xs text-muted-foreground">PDF, CSV or Excel, up to 10 MB. Deleted after 24 hours.</p>
+    <div className="flex min-h-0 flex-1 flex-col">
+      <div className="flex items-center justify-between px-1 pb-2">
+        <h2 className="text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">Knowledge base</h2>
+        {documents.length > 0 && (
+          <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
+            {documents.length}
+          </span>
+        )}
       </div>
 
       <div
@@ -79,14 +100,17 @@ export function DocumentsPanel({ documents, loadError, onChanged }: Props) {
         onDragLeave={() => setDragging(false)}
         onDrop={onDrop}
         className={cn(
-          "flex cursor-pointer flex-col items-center gap-2 rounded-lg border border-dashed p-5 text-center text-sm transition-colors hover:bg-muted/50",
-          dragging && "border-primary bg-muted",
+          "group flex cursor-pointer flex-col items-center gap-2 rounded-xl border border-dashed border-border bg-background/60 px-4 py-5 text-center transition-all hover:border-primary/50 hover:bg-accent/40",
+          dragging && "scale-[1.01] border-primary bg-accent/60",
         )}
       >
-        <UploadIcon className="size-5 text-muted-foreground" />
-        <span>
-          <span className="font-medium">Click to upload</span> or drag files here
-        </span>
+        <div className="flex size-10 items-center justify-center rounded-full bg-primary/10 text-primary ring-1 ring-primary/15 transition group-hover:scale-105">
+          <CloudUploadIcon className="size-5" />
+        </div>
+        <div>
+          <p className="text-sm font-medium">Drop files or click to upload</p>
+          <p className="mt-0.5 text-xs text-muted-foreground">PDF, CSV or Excel · up to 10 MB</p>
+        </div>
         <input
           ref={inputRef}
           type="file"
@@ -100,46 +124,45 @@ export function DocumentsPanel({ documents, loadError, onChanged }: Props) {
         />
       </div>
 
-      {uploads.map((upload) => (
-        <div key={upload.key} className="space-y-1">
-          <p className="truncate text-xs">Uploading {upload.name}</p>
-          <Progress value={upload.percent} />
-        </div>
-      ))}
+      <div className="mt-3 min-h-0 flex-1 space-y-1.5 overflow-y-auto pr-1">
+        {uploads.map((upload) => (
+          <div key={upload.key} className="rounded-xl border bg-card p-3 shadow-xs">
+            <div className="mb-2 flex items-center gap-2 text-sm">
+              <Loader2Icon className="size-3.5 animate-spin text-primary" />
+              <span className="truncate">{upload.name}</span>
+              <span className="ml-auto text-xs text-muted-foreground tabular-nums">{upload.percent}%</span>
+            </div>
+            <Progress value={upload.percent} />
+          </div>
+        ))}
 
-      {loadError && <p className="text-xs text-destructive">{loadError}</p>}
+        {loadError && (
+          <p className="flex items-center gap-1.5 rounded-lg bg-destructive/10 px-3 py-2 text-xs text-destructive">
+            <TriangleAlertIcon className="size-3.5" /> {loadError}
+          </p>
+        )}
 
-      <ul className="flex flex-col gap-2 overflow-y-auto">
         {documents.map((document) => (
-          <li key={document.id} className="flex items-start gap-2 rounded-lg border p-2">
-            {document.kind === "table" ? (
-              <SheetIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-            ) : (
-              <FileTextIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-            )}
+          <div
+            key={document.id}
+            className="group relative flex items-center gap-3 rounded-xl border border-transparent p-2 transition hover:border-border hover:bg-card hover:shadow-xs"
+          >
+            <FileTile kind={document.kind} />
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm" title={document.filename}>
+              <p className="truncate text-sm font-medium" title={document.filename}>
                 {document.filename}
               </p>
+              {document.status === "ready" && <p className="truncate text-xs text-muted-foreground">{describe(document)}</p>}
               {document.status === "processing" && (
-                <Badge variant="secondary" className="mt-1">
-                  <Loader2Icon className="animate-spin" /> Processing
-                </Badge>
-              )}
-              {document.status === "ready" && (
-                <Badge variant="outline" className="mt-1">
-                  {document.kind === "table"
-                    ? `Table ${document.table_name} · ${document.row_count?.toLocaleString()} rows`
-                    : `Ready · ${document.page_count} ${document.page_count === 1 ? "page" : "pages"}`}
-                </Badge>
+                <div className="mt-1.5 space-y-1">
+                  <p className="text-xs text-muted-foreground">Reading and indexing…</p>
+                  <div className="progress-indeterminate h-1 rounded-full bg-muted" />
+                </div>
               )}
               {document.status === "failed" && (
-                <>
-                  <Badge variant="destructive" className="mt-1">
-                    Failed
-                  </Badge>
-                  <p className="mt-1 text-xs text-destructive">{document.error}</p>
-                </>
+                <p className="text-xs text-destructive" title={document.error ?? undefined}>
+                  {document.error ?? "Failed"}
+                </p>
               )}
             </div>
             <Button
@@ -147,15 +170,26 @@ export function DocumentsPanel({ documents, loadError, onChanged }: Props) {
               size="icon-sm"
               aria-label={`Delete ${document.filename}`}
               onClick={() => void handleDelete(document)}
+              className="text-muted-foreground opacity-0 transition group-hover:opacity-100 hover:text-destructive focus-visible:opacity-100 max-md:opacity-100"
             >
               <Trash2Icon />
             </Button>
-          </li>
+          </div>
         ))}
+
         {documents.length === 0 && uploads.length === 0 && (
-          <li className="text-xs text-muted-foreground">No files yet.</li>
+          <p className="px-1 pt-2 text-xs leading-5 text-muted-foreground">
+            Your files appear here. Each browser has its own private space.
+          </p>
         )}
-      </ul>
+      </div>
+
+      <div className="mt-3 flex gap-2 rounded-xl border bg-card/60 p-3 text-[11px] leading-4 text-muted-foreground">
+        <ShieldIcon className="mt-px size-3.5 shrink-0 text-primary" />
+        <p>
+          Files are deleted after 24 hours. Don&apos;t upload private documents: free AI services may use the data.
+        </p>
+      </div>
     </div>
   );
 }
