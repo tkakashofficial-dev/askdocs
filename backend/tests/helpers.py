@@ -1,10 +1,14 @@
 """Test helpers: tiny PDFs and a fake embedder (fast, no model download)."""
 
 import hashlib
-from collections.abc import Sequence
+from collections.abc import AsyncIterator, Sequence
 from pathlib import Path
+from typing import TypeVar
 
 import pymupdf
+from pydantic import BaseModel
+
+T = TypeVar("T", bound=BaseModel)
 
 
 def make_pdf(path: Path, pages: Sequence[str]) -> Path:
@@ -53,3 +57,40 @@ class StubEmbedder(FakeEmbedder):
 
     def embed_query(self, text: str) -> list[float]:
         return self.query_vector
+
+
+class FakeLLM:
+    """Scripted LLM: `answers` are streamed in order; `outputs` are returned by structured()."""
+
+    def __init__(self, answers: Sequence[str] = (), outputs: Sequence[object] = ()) -> None:
+        self.answers = list(answers)
+        self.outputs = list(outputs)
+        self.calls: list[tuple[str, object]] = []  # ("stream", messages) / (schema name, messages)
+
+    async def stream_text(self, messages: Sequence[object]) -> AsyncIterator[str]:
+        self.calls.append(("stream", messages))
+        text = self.answers.pop(0)
+        for i, word in enumerate(text.split(" ")):
+            yield word if i == 0 else " " + word
+
+    async def structured(self, messages: Sequence[object], schema: type[T]) -> T:
+        self.calls.append((schema.__name__, messages))
+        for i, item in enumerate(self.outputs):
+            if isinstance(item, schema):
+                self.outputs.pop(i)
+                return item
+        raise AssertionError(f"FakeLLM has no {schema.__name__} output left")
+
+    def called(self, name: str) -> int:
+        return sum(1 for kind, _ in self.calls if kind == name)
+
+
+class FailingLLM(FakeLLM):
+    """Fails like a provider that is out of free quota."""
+
+    async def stream_text(self, messages: Sequence[object]) -> AsyncIterator[str]:
+        raise RuntimeError("429 RESOURCE_EXHAUSTED: quota exceeded")
+        yield ""  # pragma: no cover  (makes this an async generator)
+
+    async def structured(self, messages: Sequence[object], schema: type[T]) -> T:
+        raise RuntimeError("429 RESOURCE_EXHAUSTED: quota exceeded")

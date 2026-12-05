@@ -9,12 +9,15 @@ from sqlalchemy import select
 
 from askdocs.api.deps import AppSettings, DbSession, EmbedderDep, SessionFactory, SessionId
 from askdocs.api.schemas import DocumentOut
-from askdocs.db.models import Document
+from askdocs.db.models import Document, DocumentKind
 from askdocs.ingestion.pipeline import create_document, run_ingestion_job
+from askdocs.ingestion.tables import run_table_job
+from askdocs.tables.store import database_path, drop_table
 
 router = APIRouter(prefix="/documents", tags=["documents"])
 
 _READ_CHUNK = 1024 * 1024
+SUPPORTED = ".pdf, .csv, .xlsx"
 
 
 def _save(path: Path, data: bytes) -> None:
@@ -34,6 +37,20 @@ async def _read_limited(file: UploadFile, max_bytes: int) -> bytes:
     return bytes(data)
 
 
+def _check_signature(suffix: str, data: bytes) -> None:
+    """Check the real file content, not just the name."""
+    ok = {
+        ".pdf": data.startswith(b"%PDF-"),
+        ".xlsx": data.startswith(b"PK\x03\x04"),  # XLSX files are ZIP archives
+        ".csv": b"\x00" not in data[:8192],  # text, not binary
+    }[suffix]
+    if not ok:
+        raise HTTPException(
+            status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
+            f"This file is not a valid {suffix[1:].upper()}.",
+        )
+
+
 @router.post("", status_code=status.HTTP_202_ACCEPTED)
 async def upload_document(
     file: UploadFile,
@@ -45,21 +62,35 @@ async def upload_document(
     embedder: EmbedderDep,
 ) -> DocumentOut:
     filename = (file.filename or "").strip()
-    if not filename.lower().endswith(".pdf"):
-        raise HTTPException(status.HTTP_415_UNSUPPORTED_MEDIA_TYPE, "Only PDF files are supported.")
+    suffix = Path(filename).suffix.lower()
+    if suffix not in (".pdf", ".csv", ".xlsx"):
+        raise HTTPException(
+            status.HTTP_415_UNSUPPORTED_MEDIA_TYPE, f"Supported file types: {SUPPORTED}."
+        )
     data = await _read_limited(file, settings.max_upload_mb * 2**20)
-    if not data.startswith(b"%PDF-"):  # check the real file signature, not just the name
-        raise HTTPException(status.HTTP_415_UNSUPPORTED_MEDIA_TYPE, "This file is not a valid PDF.")
+    _check_signature(suffix, data)
 
     document = await create_document(db, session_id=session_id, filename=filename[:255])
-
-    path = settings.upload_dir / f"{document.id}.pdf"
+    if suffix != ".pdf":
+        document.kind = DocumentKind.TABLE
+        await db.commit()
+    path = settings.upload_dir / f"{document.id}{suffix}"
     await asyncio.to_thread(_save, path, data)
 
     # 202 Accepted: the work continues after the response. The client polls GET /documents/{id}.
-    background.add_task(
-        run_ingestion_job, session_factory, embedder, document.id, path, settings.max_pdf_pages
-    )
+    if suffix == ".pdf":
+        background.add_task(
+            run_ingestion_job, session_factory, embedder, document.id, path, settings.max_pdf_pages
+        )
+    else:
+        background.add_task(
+            run_table_job,
+            session_factory,
+            document.id,
+            path,
+            settings.tables_dir,
+            settings.max_table_rows,
+        )
     return DocumentOut.model_validate(document)
 
 
@@ -87,6 +118,12 @@ async def get_document(document_id: uuid.UUID, session_id: SessionId, db: DbSess
 
 
 @router.delete("/{document_id}", status_code=status.HTTP_204_NO_CONTENT)
-async def delete_document(document_id: uuid.UUID, session_id: SessionId, db: DbSession) -> None:
-    await db.delete(await _get_owned(db, session_id, document_id))
+async def delete_document(
+    document_id: uuid.UUID, session_id: SessionId, db: DbSession, settings: AppSettings
+) -> None:
+    document = await _get_owned(db, session_id, document_id)
+    if document.kind == DocumentKind.TABLE and document.table_name:
+        db_path = database_path(settings.tables_dir, session_id)
+        await asyncio.to_thread(drop_table, db_path, document.table_name)
+    await db.delete(document)
     await db.commit()

@@ -14,7 +14,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from askdocs.config import Settings
 from askdocs.embeddings import Embedder
-from askdocs.llm import ChatModel
+from askdocs.llm import LLM
 
 _SESSION_ID = re.compile(r"^[A-Za-z0-9_-]{8,64}$")
 
@@ -39,8 +39,13 @@ def get_embedder(request: Request) -> Embedder:
     return embedder
 
 
-def get_llm(request: Request) -> ChatModel | None:
-    llm: ChatModel | None = request.app.state.llm
+def get_llm(request: Request) -> LLM | None:
+    llm: LLM | None = request.app.state.llm
+    return llm
+
+
+def get_fast_llm(request: Request) -> LLM | None:
+    llm: LLM | None = request.app.state.fast_llm
     return llm
 
 
@@ -55,5 +60,6 @@ AppSettings = Annotated[Settings, Depends(get_app_settings)]
 DbSession = Annotated[AsyncSession, Depends(get_db)]
 SessionFactory = Annotated[async_sessionmaker[AsyncSession], Depends(get_session_factory)]
 EmbedderDep = Annotated[Embedder, Depends(get_embedder)]
-LlmDep = Annotated[ChatModel | None, Depends(get_llm)]
+LlmDep = Annotated[LLM | None, Depends(get_llm)]
+FastLlmDep = Annotated[LLM | None, Depends(get_fast_llm)]
 SessionId = Annotated[str, Depends(get_session_id)]

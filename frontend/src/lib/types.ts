@@ -5,8 +5,11 @@ export type DocumentStatus = "processing" | "ready" | "failed";
 export interface DocumentInfo {
   id: string;
   filename: string;
+  kind: "pdf" | "table";
   status: DocumentStatus;
   page_count: number | null;
+  table_name: string | null;
+  row_count: number | null;
   error: string | null;
   created_at: string;
 }
@@ -26,6 +29,19 @@ export interface CitationCheck {
   refused: boolean;
 }
 
+export interface GroundingVerdict {
+  supported: boolean;
+  unsupportedClaims: string[];
+}
+
+export interface SqlResult {
+  sql: string;
+  columns?: string[];
+  rows?: unknown[][];
+  truncated?: boolean;
+  error?: string;
+}
+
 export interface StatusUpdate {
   step: string;
   label: string;
@@ -35,6 +51,9 @@ export interface StatusUpdate {
 export type AskDocsDataParts = {
   sources: { sources: Source[] };
   citations: CitationCheck;
+  grounding: GroundingVerdict;
+  rewrite: { query: string };
+  sql: SqlResult;
   status: StatusUpdate;
 };
 

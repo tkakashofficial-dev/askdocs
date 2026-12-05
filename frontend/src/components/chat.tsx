@@ -84,7 +84,7 @@ export function Chat({ hasReadyDocuments, chatKey }: Props) {
               <p className="max-w-md text-sm text-muted-foreground">
                 {hasReadyDocuments
                   ? "Answers come only from your documents, with page citations you can click."
-                  : "Upload a PDF first. Then ask anything about it."}
+                  : "Upload a PDF, CSV or Excel file first. Then ask anything about it."}
               </p>
               {hasReadyDocuments && (
                 <div className="flex flex-wrap justify-center gap-2">

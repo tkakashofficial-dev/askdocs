@@ -1,19 +1,26 @@
-"""Chat model setup: Gemini (default) and Groq (backup), both free tiers.
+"""Chat models: Gemini (default) and Groq (backup), both free tiers.
 
-`primary.with_fallbacks([backup])` is LangChain's built-in failover: if the first model raises
-(for example a 429 "quota exceeded"), the same request is sent to the next one.
+The rest of the app talks to the small `LLM` interface below, not to LangChain directly:
+- stream_text(): stream an answer token by token
+- structured(): get a validated Pydantic object back (router decision, grounding verdict, SQL)
+Tests plug in a fake LLM with the same two methods.
+
+Failover: LangChain's `with_fallbacks` sends the same request to the next model if the first
+raises (for example 429 quota exceeded or 503 high demand).
 """
 
-from typing import Any
+from collections.abc import AsyncIterator, Sequence
+from typing import Any, Protocol, TypeVar, cast
 
-from langchain_core.language_models import BaseChatModel, LanguageModelInput
-from langchain_core.runnables import Runnable
+from langchain_core.language_models import BaseChatModel
+from langchain_core.messages import BaseMessage
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_groq import ChatGroq
+from pydantic import BaseModel
 
 from askdocs.config import Settings
 
-ChatModel = Runnable[LanguageModelInput, Any]
+T = TypeVar("T", bound=BaseModel)
 
 RATE_LIMIT_MESSAGE = (
     "The free AI quota is used up for the moment. Please wait a minute and try again."
@@ -26,50 +33,83 @@ class LLMNotConfiguredError(RuntimeError):
     pass
 
 
-def _gemini(settings: Settings) -> BaseChatModel | None:
+class LLM(Protocol):
+    def stream_text(self, messages: Sequence[BaseMessage]) -> AsyncIterator[str]: ...
+
+    async def structured(self, messages: Sequence[BaseMessage], schema: type[T]) -> T: ...
+
+
+class LangChainLLM:
+    """LLM backed by one or more LangChain chat models, tried in order."""
+
+    def __init__(self, models: Sequence[BaseChatModel]) -> None:
+        if not models:
+            raise LLMNotConfiguredError("At least one chat model is required")
+        self.models = list(models)
+        primary, *backups = self.models
+        self._chat: Any = primary.with_fallbacks(backups) if backups else primary
+
+    async def stream_text(self, messages: Sequence[BaseMessage]) -> AsyncIterator[str]:
+        async for chunk in self._chat.astream(list(messages)):
+            text = str(chunk.text)
+            if text:
+                yield text
+
+    async def structured(self, messages: Sequence[BaseMessage], schema: type[T]) -> T:
+        primary, *backups = (m.with_structured_output(schema) for m in self.models)
+        runnable = primary.with_fallbacks(backups) if backups else primary
+        return cast(T, await runnable.ainvoke(list(messages)))
+
+
+def _gemini(settings: Settings, fast: bool) -> BaseChatModel | None:
     if not settings.gemini_api_key or not settings.gemini_api_key.get_secret_value():
         return None
     # No temperature: Gemini 3.x Flash models use fixed sampling settings.
+    if fast:
+        return ChatGoogleGenerativeAI(
+            model=settings.gemini_fast_model, api_key=settings.gemini_api_key, max_retries=1
+        )
     return ChatGoogleGenerativeAI(
         model=settings.gemini_model,
         api_key=settings.gemini_api_key,
         thinking_level=settings.gemini_thinking_level,
-        max_retries=2,
+        max_retries=1,
     )
 
 
-def _groq(settings: Settings) -> BaseChatModel | None:
+def _groq(settings: Settings, fast: bool) -> BaseChatModel | None:
     if not settings.groq_api_key or not settings.groq_api_key.get_secret_value():
         return None
-    return ChatGroq(
-        model=settings.groq_model, api_key=settings.groq_api_key, temperature=0, max_retries=1
-    )
+    model = settings.groq_fast_model if fast else settings.groq_model
+    return ChatGroq(model=model, api_key=settings.groq_api_key, temperature=0, max_retries=1)
 
 
-def build_chat_model(settings: Settings) -> ChatModel:
+def build_llm(settings: Settings, *, fast: bool = False) -> LangChainLLM:
+    """fast=True builds the lighter helper model (routing, rewriting, grounding checks)."""
     builders = {"gemini": _gemini, "groq": _groq}
     order = [settings.llm_provider, *(name for name in builders if name != settings.llm_provider)]
-    models = [model for name in order if (model := builders[name](settings)) is not None]
+    models = [m for name in order if (m := builders[name](settings, fast)) is not None]
     if not models:
         raise LLMNotConfiguredError("Set GEMINI_API_KEY or GROQ_API_KEY in .env")
-    primary, *backups = models
-    return primary.with_fallbacks(backups) if backups else primary
+    return LangChainLLM(models)
+
+
+def _status_matches(exc: BaseException, values: tuple[object, ...]) -> bool:
+    return any(getattr(exc, attr, None) in values for attr in ("status_code", "code", "status"))
 
 
 def is_rate_limit_error(exc: BaseException) -> bool:
     """True for 429 / quota errors from any provider (they use different exception classes)."""
-    for attr in ("status_code", "code", "status"):
-        if getattr(exc, attr, None) in (429, "429", "RESOURCE_EXHAUSTED"):
-            return True
+    if _status_matches(exc, (429, "429", "RESOURCE_EXHAUSTED")):
+        return True
     text = str(exc).lower()
     return "429" in text or "resource_exhausted" in text or "rate limit" in text
 
 
 def is_overloaded_error(exc: BaseException) -> bool:
     """True for 503 "model is experiencing high demand" (seen on the Gemini free tier)."""
-    for attr in ("status_code", "code", "status"):
-        if getattr(exc, attr, None) in (503, "503", "UNAVAILABLE"):
-            return True
+    if _status_matches(exc, (503, "503", "UNAVAILABLE")):
+        return True
     text = str(exc).lower()
     return "503" in text or "unavailable" in text or "high demand" in text
 

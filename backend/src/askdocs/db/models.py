@@ -26,6 +26,11 @@ class DocumentStatus(StrEnum):
     FAILED = "failed"
 
 
+class DocumentKind(StrEnum):
+    PDF = "pdf"
+    TABLE = "table"  # CSV or Excel, stored in DuckDB
+
+
 class Document(Base):
     """One uploaded file."""
 
@@ -37,10 +42,16 @@ class Document(Base):
     # Every query filters by session_id, so one browser session never sees another's files.
     session_id: Mapped[str] = mapped_column(String(64), index=True)
     filename: Mapped[str] = mapped_column(String(255))
+    kind: Mapped[str] = mapped_column(String(8), default=DocumentKind.PDF, server_default="pdf")
+    table_name: Mapped[str | None] = mapped_column(String(64))  # only for kind = table
+    row_count: Mapped[int | None]  # only for kind = table
     status: Mapped[str] = mapped_column(String(16), default=DocumentStatus.PROCESSING)
     page_count: Mapped[int | None]
     error: Mapped[str | None] = mapped_column(Text)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    # Indexed: the 24-hour cleanup job finds old documents by created_at.
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), index=True
+    )
 
     chunks: Mapped[list["Chunk"]] = relationship(
         back_populates="document", cascade="all, delete-orphan", passive_deletes=True

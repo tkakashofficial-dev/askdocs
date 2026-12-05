@@ -7,17 +7,13 @@ from typing import Any
 
 import pytest
 from fastapi.testclient import TestClient
-from langchain_core.callbacks import CallbackManagerForLLMRun
-from langchain_core.language_models import BaseChatModel
-from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
-from langchain_core.messages import AIMessage, BaseMessage
-from langchain_core.outputs import ChatResult
 
+from askdocs.agent.schemas import GroundingVerdict
 from askdocs.api.app import create_app
 from askdocs.config import Settings
-from askdocs.llm import RATE_LIMIT_MESSAGE, ChatModel
+from askdocs.llm import LLM, RATE_LIMIT_MESSAGE
 from askdocs.rag.prompting import REFUSAL
-from tests.helpers import FakeEmbedder, make_pdf
+from tests.helpers import FailingLLM, FakeEmbedder, FakeLLM, make_pdf
 
 pytestmark = pytest.mark.integration
 
@@ -27,39 +23,25 @@ S2 = {"X-Session-ID": "session-two-5678"}
 ClientFactory = Callable[..., TestClient]
 
 
-class FailingChatModel(BaseChatModel):
-    """Raises like a provider that is out of free quota."""
-
-    @property
-    def _llm_type(self) -> str:
-        return "failing"
-
-    def _generate(
-        self,
-        messages: list[BaseMessage],
-        stop: list[str] | None = None,
-        run_manager: CallbackManagerForLLMRun | None = None,
-        **kwargs: Any,
-    ) -> ChatResult:
-        raise RuntimeError("429 RESOURCE_EXHAUSTED: quota exceeded")
-
-
-def fake_llm(answer: str) -> ChatModel:
-    return GenericFakeChatModel(messages=iter([AIMessage(answer)]))
+def fake_llm(answer: str) -> FakeLLM:
+    return FakeLLM(answers=[answer], outputs=[GroundingVerdict(supported=True)])
 
 
 @pytest.fixture
 def make_client(migrated_database_url: str, tmp_path: Path) -> Iterator[ClientFactory]:
     clients: list[TestClient] = []
 
-    def _make(llm: ChatModel | None = None, **overrides: Any) -> TestClient:
+    def _make(llm: LLM | None = None, **overrides: Any) -> TestClient:
         settings = Settings(
             _env_file=None,  # type: ignore[call-arg]
             database_url=migrated_database_url,
             upload_dir=tmp_path / "uploads",
+            tables_dir=tmp_path / "tables",
             **overrides,
         )
-        client = TestClient(create_app(settings, embedder=FakeEmbedder(), llm=llm))
+        client = TestClient(
+            create_app(settings, embedder=FakeEmbedder(), llm=llm, run_cleanup=False)
+        )
         client.__enter__()  # runs the app's startup (lifespan)
         clients.append(client)
         return client
@@ -175,7 +157,7 @@ def test_chat_streams_answer_with_sources_and_checked_citations(
 def test_chat_refuses_without_calling_the_llm_when_nothing_is_found(
     make_client: ClientFactory,
 ) -> None:
-    client = make_client(llm=FailingChatModel())  # would produce an error event if it were called
+    client = make_client(llm=FailingLLM())  # would produce an error event if it were called
 
     events = chat_events(client, "How long is annual leave?", S1)
 
@@ -188,7 +170,7 @@ def test_chat_refuses_without_calling_the_llm_when_nothing_is_found(
 def test_chat_shows_a_friendly_message_when_quota_is_used_up(
     make_client: ClientFactory, tmp_path: Path
 ) -> None:
-    client = make_client(llm=FailingChatModel())
+    client = make_client(llm=FailingLLM())
     upload(client, tmp_path, S1)
 
     events = chat_events(client, "How long is annual leave?", S1)
@@ -202,3 +184,57 @@ def test_chat_rejects_a_request_without_a_user_question(make_client: ClientFacto
         "messages": [{"id": "m1", "role": "assistant", "parts": [{"type": "text", "text": "Hi"}]}]
     }
     assert client.post("/api/chat", json=body, headers=S1).status_code == 400
+
+
+def upload_csv(client: TestClient, headers: dict[str, str]) -> dict[str, Any]:
+    csv = b"region,amount\nNorth,100\nSouth,80\nNorth,120\n"
+    response = client.post(
+        "/api/documents", files={"file": ("Sales 2024.csv", csv, "text/csv")}, headers=headers
+    )
+    assert response.status_code == 202, response.text
+    body: dict[str, Any] = response.json()
+    return body
+
+
+def test_csv_upload_becomes_a_queryable_table(make_client: ClientFactory) -> None:
+    from askdocs.agent.schemas import SqlQuery
+
+    llm = FakeLLM(
+        answers=["North sold 220 in total."],
+        outputs=[
+            SqlQuery(sql="SELECT region, SUM(amount) AS total FROM sales_2024 GROUP BY region")
+        ],
+    )
+    client = make_client(llm=llm)
+    created = upload_csv(client, S1)
+    assert created["kind"] == "table"
+
+    document = client.get(f"/api/documents/{created['id']}", headers=S1).json()
+    assert (document["status"], document["table_name"], document["row_count"]) == (
+        "ready",
+        "sales_2024",
+        3,
+    )
+
+    events = chat_events(client, "Total sales per region?", S1)
+    sql = next(e for e in events if e["type"] == "data-sql")["data"]
+    assert sorted(sql["rows"]) == [["North", 220], ["South", 80]]
+
+    # Deleting the document drops the DuckDB table too.
+    assert client.delete(f"/api/documents/{created['id']}", headers=S1).status_code == 204
+    assert client.get("/api/documents", headers=S1).json() == []
+
+
+def test_tables_are_isolated_per_session(make_client: ClientFactory) -> None:
+    client = make_client(llm=FakeLLM())
+    upload_csv(client, S1)
+
+    # Session 2 has no documents and no tables: it gets the refusal, never session 1's data.
+    events = chat_events(client, "Total sales per region?", S2)
+    assert "data-sql" not in [e["type"] for e in events]
+    assert "".join(e["delta"] for e in events if e["type"] == "text-delta") == REFUSAL
+
+
+def test_fake_xlsx_is_rejected(make_client: ClientFactory) -> None:
+    files = {"file": ("report.xlsx", b"not a zip file", "application/octet-stream")}
+    assert make_client().post("/api/documents", files=files, headers=S1).status_code == 415

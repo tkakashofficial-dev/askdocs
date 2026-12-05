@@ -1,6 +1,6 @@
 "use client";
 
-import { FileTextIcon, Loader2Icon, Trash2Icon, UploadIcon } from "lucide-react";
+import { FileTextIcon, Loader2Icon, SheetIcon, Trash2Icon, UploadIcon } from "lucide-react";
 import { useRef, useState, type DragEvent } from "react";
 import { toast } from "sonner";
 
@@ -64,7 +64,7 @@ export function DocumentsPanel({ documents, loadError, onChanged }: Props) {
     <div className="flex h-full flex-col gap-4 p-4">
       <div>
         <h2 className="text-sm font-semibold">Your files</h2>
-        <p className="text-xs text-muted-foreground">PDF, up to 10 MB. Deleted after 24 hours.</p>
+        <p className="text-xs text-muted-foreground">PDF, CSV or Excel, up to 10 MB. Deleted after 24 hours.</p>
       </div>
 
       <div
@@ -85,12 +85,12 @@ export function DocumentsPanel({ documents, loadError, onChanged }: Props) {
       >
         <UploadIcon className="size-5 text-muted-foreground" />
         <span>
-          <span className="font-medium">Click to upload</span> or drag PDFs here
+          <span className="font-medium">Click to upload</span> or drag files here
         </span>
         <input
           ref={inputRef}
           type="file"
-          accept=".pdf,application/pdf"
+          accept=".pdf,.csv,.xlsx"
           multiple
           className="hidden"
           onChange={(e) => {
@@ -112,7 +112,11 @@ export function DocumentsPanel({ documents, loadError, onChanged }: Props) {
       <ul className="flex flex-col gap-2 overflow-y-auto">
         {documents.map((document) => (
           <li key={document.id} className="flex items-start gap-2 rounded-lg border p-2">
-            <FileTextIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+            {document.kind === "table" ? (
+              <SheetIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+            ) : (
+              <FileTextIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+            )}
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm" title={document.filename}>
                 {document.filename}
@@ -124,7 +128,9 @@ export function DocumentsPanel({ documents, loadError, onChanged }: Props) {
               )}
               {document.status === "ready" && (
                 <Badge variant="outline" className="mt-1">
-                  Ready · {document.page_count} {document.page_count === 1 ? "page" : "pages"}
+                  {document.kind === "table"
+                    ? `Table ${document.table_name} · ${document.row_count?.toLocaleString()} rows`
+                    : `Ready · ${document.page_count} ${document.page_count === 1 ? "page" : "pages"}`}
                 </Badge>
               )}
               {document.status === "failed" && (

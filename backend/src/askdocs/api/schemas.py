@@ -12,8 +12,11 @@ class DocumentOut(BaseModel):
 
     id: uuid.UUID
     filename: str
+    kind: str  # "pdf" or "table"
     status: str
     page_count: int | None
+    table_name: str | None
+    row_count: int | None
     error: str | None
     created_at: datetime
 

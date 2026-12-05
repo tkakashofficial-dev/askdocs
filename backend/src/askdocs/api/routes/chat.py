@@ -1,14 +1,25 @@
-"""POST /api/chat: streams the answer as Server-Sent Events in the AI SDK UI message format."""
+"""POST /api/chat: runs the agent and streams Server-Sent Events in the AI SDK UI message format."""
 
+import asyncio
 import json
 from collections.abc import AsyncIterator
 
 from fastapi import APIRouter, HTTPException, status
 from fastapi.responses import StreamingResponse
+from sqlalchemy import select
 
-from askdocs.api.deps import AppSettings, EmbedderDep, LlmDep, SessionFactory, SessionId
+from askdocs.agent.graph import AgentContext, Event, agent_events
+from askdocs.api.deps import (
+    AppSettings,
+    EmbedderDep,
+    FastLlmDep,
+    LlmDep,
+    SessionFactory,
+    SessionId,
+)
 from askdocs.api.schemas import ChatRequest
-from askdocs.rag.chat import Event, answer_events
+from askdocs.db.models import Document, DocumentKind, DocumentStatus
+from askdocs.tables.store import database_path, describe_tables
 
 router = APIRouter(tags=["chat"])
 
@@ -27,8 +38,11 @@ async def chat(
     session_factory: SessionFactory,
     embedder: EmbedderDep,
     llm: LlmDep,
+    fast_llm: FastLlmDep,
 ) -> StreamingResponse:
-    turns = [(m.role, m.text()) for m in body.messages if m.role in ("user", "assistant")]
+    turns: list[tuple[str, str]] = [
+        (m.role, m.text()) for m in body.messages if m.role in ("user", "assistant")
+    ]
     if not turns or turns[-1][0] != "user" or not turns[-1][1]:
         raise HTTPException(
             status.HTTP_400_BAD_REQUEST, "The last message must be a user question."
@@ -41,15 +55,40 @@ async def chat(
     async def stream() -> AsyncIterator[str]:
         # The stream outlives this function, so it opens its own DB session.
         async with session_factory() as db:
-            async for event in answer_events(
-                question=question,
-                history=history,
+            ready = (
+                await db.scalars(
+                    select(Document).where(
+                        Document.session_id == session_id,
+                        Document.status == DocumentStatus.READY,
+                    )
+                )
+            ).all()
+            if llm is None:
+                yield _sse(
+                    {"type": "error", "errorText": "No AI model is configured on the server."}
+                )
+                yield "data: [DONE]\n\n"
+                return
+            table_names = {
+                d.table_name for d in ready if d.kind == DocumentKind.TABLE and d.table_name
+            }
+            tables_db = database_path(settings.tables_dir, session_id)
+            tables = await asyncio.to_thread(describe_tables, tables_db, table_names)
+            ctx = AgentContext(
                 db=db,
                 session_id=session_id,
                 embedder=embedder,
                 llm=llm,
+                fast_llm=fast_llm,
+                tables=tables,
+                tables_db=tables_db,
+                has_documents=any(d.kind == DocumentKind.PDF for d in ready),
                 k=settings.retrieval_k,
-            ):
+                grounding_check=settings.grounding_check,
+                sql_timeout_seconds=settings.sql_timeout_seconds,
+                sql_max_rows=settings.sql_max_rows,
+            )
+            async for event in agent_events(question, history, ctx):
                 yield _sse(event)
         yield "data: [DONE]\n\n"
 
