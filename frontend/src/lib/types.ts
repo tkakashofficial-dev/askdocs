@@ -58,3 +58,9 @@ export type AskDocsDataParts = {
 };
 
 export type AskDocsMessage = UIMessage<never, AskDocsDataParts>;
+
+/** What the agent did for one answer, measured in the browser (steps + total time). */
+export interface AgentRun {
+  steps: StatusUpdate[];
+  ms: number;
+}
