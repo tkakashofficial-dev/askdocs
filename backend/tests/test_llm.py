@@ -9,6 +9,7 @@ from askdocs.llm import (
     build_llm,
     is_overloaded_error,
     is_rate_limit_error,
+    structured_options,
     user_facing_error,
 )
 
@@ -37,6 +38,13 @@ def test_primary_provider_comes_first_with_the_other_as_fallback() -> None:
 def test_single_provider_has_no_fallback() -> None:
     llm = build_llm(settings(llm_provider="groq", groq_api_key=SecretStr("q-key")))
     assert [type(m).__name__ for m in llm.models] == ["ChatGroq"]
+
+
+def test_groq_uses_json_schema_for_typed_output_and_gemini_the_default() -> None:
+    keys = {"gemini_api_key": SecretStr("g-key"), "groq_api_key": SecretStr("q-key")}
+    gemini, groq = build_llm(settings(**keys)).models
+    assert structured_options(gemini) == {}
+    assert structured_options(groq) == {"method": "json_schema"}
 
 
 class FakeApiError(Exception):

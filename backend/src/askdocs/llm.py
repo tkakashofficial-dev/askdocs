@@ -56,9 +56,23 @@ class LangChainLLM:
                 yield text
 
     async def structured(self, messages: Sequence[BaseMessage], schema: type[T]) -> T:
-        primary, *backups = (m.with_structured_output(schema) for m in self.models)
+        primary, *backups = (
+            m.with_structured_output(schema, **structured_options(m)) for m in self.models
+        )
         runnable = primary.with_fallbacks(backups) if backups else primary
         return cast(T, await runnable.ainvoke(list(messages)))
+
+
+def structured_options(model: BaseChatModel) -> dict[str, Any]:
+    """How each provider returns typed output.
+
+    Groq: JSON-schema mode. The default (a forced tool call) sometimes fails with gpt-oss models:
+    the model answers in plain text and Groq returns 400 "tool_use_failed" (seen in testing).
+    Gemini: the default works.
+    """
+    if isinstance(model, ChatGroq):
+        return {"method": "json_schema"}
+    return {}
 
 
 def _gemini(settings: Settings, fast: bool) -> BaseChatModel | None:
