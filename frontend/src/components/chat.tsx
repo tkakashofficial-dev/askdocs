@@ -47,10 +47,12 @@ const PDF_SUGGESTIONS: Suggestion[] = [
   { icon: HashIcon, text: "Which amounts or numbers are mentioned?" },
 ];
 
-// Questions that work well on the sample files (handbook PDF + leave records CSV).
+// Questions that work well on the sample files (UAE Labour Law PDF, handbook PDF, leave records CSV).
 const SAMPLE_SUGGESTIONS: Suggestion[] = [
-  { icon: SparklesIcon, text: "How many days of annual leave do employees get?" },
+  { icon: SparklesIcon, text: "What does the UAE Labour Law say about annual leave?" },
+  { icon: HashIcon, text: "How is end-of-service gratuity calculated?" },
   { icon: TimerIcon, text: "Can I work from home on Mondays?" },
+  { icon: ListChecksIcon, text: "Does the handbook give less annual leave than UAE law?" },
   { icon: TableIcon, text: "Who worked the most overtime last month?" },
   // Needs both files: the multi-step agent reads the limit in the PDF, then queries the CSV.
   { icon: ScaleIcon, text: "Who worked more overtime than the handbook allows?" },
@@ -241,7 +243,7 @@ export function Chat(props: Props) {
                         Try with sample files
                       </Button>
                       <p className="text-xs text-muted-foreground">
-                        A fictional employee handbook (PDF) and leave records (CSV). Or upload your own.
+                        The public UAE Labour Law, plus a fictional company handbook and leave records. Independent demo, not a government service.
                       </p>
                     </div>
                   )}

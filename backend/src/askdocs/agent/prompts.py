@@ -6,7 +6,7 @@ from collections.abc import Sequence
 from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, SystemMessage
 
 from askdocs.agent.tools import QUERY_TABLES, SEARCH_DOCUMENTS, ExecutedQuery
-from askdocs.rag.prompting import REFUSAL, format_sources
+from askdocs.rag.prompting import REFUSAL, format_sources, sources_range
 from askdocs.retrieval.search import SearchResult
 from askdocs.tables.store import QueryResult, TableInfo
 
@@ -184,7 +184,8 @@ def combined_answer_messages(
         messages.append(HumanMessage(text) if role == "user" else AIMessage(text))
     messages.append(
         HumanMessage(
-            f"Sources:\n{format_sources(sources) or '(none)'}\n\n"
+            f"Sources ({sources_range(len(sources)) if sources else 'none'}):\n"
+            f"{format_sources(sources) or '(none)'}\n\n"
             f"Query results:\n{_queries_text(queries) or '(no queries were run)'}\n\n"
             f"Question: {question}"
         )

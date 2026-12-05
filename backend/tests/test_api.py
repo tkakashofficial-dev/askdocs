@@ -8,7 +8,7 @@ from typing import Any
 import pytest
 from fastapi.testclient import TestClient
 
-from askdocs.agent.schemas import GroundingVerdict
+from askdocs.agent.schemas import GroundingVerdict, RouteDecision
 from askdocs.api.app import create_app
 from askdocs.config import Settings
 from askdocs.llm import LLM, RATE_LIMIT_MESSAGE
@@ -41,7 +41,7 @@ def make_client(migrated_database_url: str, tmp_path: Path) -> Iterator[ClientFa
             **overrides,
         )
         client = TestClient(
-            create_app(settings, embedder=FakeEmbedder(), llm=llm, run_cleanup=False)
+            create_app(settings, embedder=FakeEmbedder(), llm=llm, background_jobs=False)
         )
         client.__enter__()  # runs the app's startup (lifespan)
         clients.append(client)
@@ -275,13 +275,23 @@ def test_page_preview_and_highlight_of_a_cited_passage(
     assert client.get(f"/api/documents/{doc_id}/pages/3", headers=S1).status_code == 404
 
 
-def test_sample_files_load_once_per_session(make_client: ClientFactory) -> None:
-    client = make_client()
+def small_sample_files(folder: Path) -> Path:
+    """Stand-ins for the sample files (the real law PDF has 38 pages: slow for unit tests)."""
+    folder.mkdir()
+    make_pdf(folder / "uae-labour-law.pdf", ["Article 29. Annual leave is 30 days.", "Gratuity."])
+    make_pdf(folder / "brightline-handbook.pdf", ["Annual leave is 25 days."])
+    (folder / "brightline-leave-records.csv").write_text("employee,days\nAna,3\n", encoding="utf-8")
+    return folder
+
+
+def test_sample_files_load_once_per_session(make_client: ClientFactory, tmp_path: Path) -> None:
+    client = make_client(demo_dir=small_sample_files(tmp_path / "samples"))
     created = client.post("/api/demo", headers=S1)
     assert created.status_code == 202
     assert sorted(d["filename"] for d in created.json()) == [
         "brightline-handbook.pdf",
         "brightline-leave-records.csv",
+        "uae-labour-law.pdf",
     ]
     documents = client.get("/api/documents", headers=S1).json()
     assert {d["status"] for d in documents} == {"ready"}
@@ -289,3 +299,29 @@ def test_sample_files_load_once_per_session(make_client: ClientFactory) -> None:
     # Clicking again does not add duplicates; other sessions are not affected.
     assert client.post("/api/demo", headers=S1).json() == []
     assert client.get("/api/documents", headers=S2).json() == []
+
+
+def test_sample_pdfs_are_copied_ready_from_a_template(
+    make_client: ClientFactory, tmp_path: Path
+) -> None:
+    llm = FakeLLM(
+        answers=["Annual leave is 30 days [1]."],
+        outputs=[RouteDecision(route="documents", reason="."), GroundingVerdict(supported=True)],
+    )
+    client = make_client(llm, demo_dir=small_sample_files(tmp_path / "samples"))
+    client.post("/api/demo", headers=S1)  # the first visitor also builds the templates
+
+    second = client.post("/api/demo", headers=S2).json()
+
+    pdfs = {d["filename"]: d for d in second if d["kind"] == "pdf"}
+    assert {d["status"] for d in pdfs.values()} == {"ready"}  # copied: ready in the response
+    law = pdfs["uae-labour-law.pdf"]
+    assert law["page_count"] == 2
+    assert client.get(f"/api/documents/{law['id']}/pages/1", headers=S2).status_code == 200
+    # The copy is searchable in the new session (its chunks were copied with their embeddings).
+    events = chat_events(client, "How long is annual leave?", S2)
+    sources = next(e for e in events if e["type"] == "data-sources")
+    assert any("30 days" in s["content"] for s in sources["data"]["sources"])
+    # Nobody can open the template session: its id is not a valid browser session id.
+    templates = client.get("/api/documents", headers={"X-Session-ID": "askdocs:samples"})
+    assert templates.status_code == 400

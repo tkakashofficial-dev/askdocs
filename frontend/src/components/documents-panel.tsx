@@ -204,7 +204,7 @@ export function DocumentsPanel({ documents, loadError, loadingSamples, onChanged
               </span>
               <span>
                 <span className="block text-sm font-medium">Try sample files</span>
-                <span className="block text-xs text-muted-foreground">Handbook PDF + leave spreadsheet</span>
+                <span className="block text-xs text-muted-foreground">UAE Labour Law, handbook, leave CSV</span>
               </span>
             </button>
           </div>

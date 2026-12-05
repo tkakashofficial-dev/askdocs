@@ -19,6 +19,7 @@ from askdocs.config import Settings, get_settings
 from askdocs.db.session import create_engine, create_session_factory
 from askdocs.embeddings import Embedder, FastEmbedEmbedder
 from askdocs.llm import LLM, LLMNotConfiguredError, build_llm
+from askdocs.samples import warm_templates
 
 logger = logging.getLogger(__name__)
 
@@ -29,8 +30,9 @@ def create_app(
     embedder: Embedder | None = None,
     llm: LLM | None = None,
     fast_llm: LLM | None = None,
-    run_cleanup: bool = True,
+    background_jobs: bool = True,
 ) -> FastAPI:
+    """background_jobs: the cleanup loop and the sample-file warm-up (tests turn them off)."""
     settings = settings or get_settings()
 
     @asynccontextmanager
@@ -50,21 +52,36 @@ def create_app(
             logger.warning("No LLM API key set: chat answers are disabled until one is added.")
             app.state.llm = None
             app.state.fast_llm = None
-        cleanup = None
-        if run_cleanup and settings.retention_hours > 0:
-            cleanup = asyncio.create_task(
-                cleanup_loop(
-                    session_factory,
-                    settings.retention_hours,
-                    settings.tables_dir,
-                    settings.pdf_dir,
+        jobs: list[asyncio.Task[None]] = []
+        if background_jobs:
+            # Process the sample PDFs once, so "Try sample files" is instant for every visitor.
+            jobs.append(
+                asyncio.create_task(
+                    warm_templates(
+                        session_factory,
+                        app.state.embedder,
+                        settings.demo_dir,
+                        settings.pdf_dir,
+                        settings.max_pdf_pages,
+                    )
                 )
             )
+            if settings.retention_hours > 0:
+                jobs.append(
+                    asyncio.create_task(
+                        cleanup_loop(
+                            session_factory,
+                            settings.retention_hours,
+                            settings.tables_dir,
+                            settings.pdf_dir,
+                        )
+                    )
+                )
         yield
-        if cleanup:
-            cleanup.cancel()
+        for job in jobs:
+            job.cancel()
             with contextlib.suppress(asyncio.CancelledError):
-                await cleanup
+                await job
         await engine.dispose()
 
     app = FastAPI(title="AskDocs API", version=__version__, lifespan=lifespan)

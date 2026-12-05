@@ -61,7 +61,7 @@ export function uploadDocument(file: File, onProgress: (percent: number) => void
   });
 }
 
-/** Add the fictional sample files (handbook PDF + leave spreadsheet) to this session. */
+/** Add the sample files (UAE Labour Law PDF, fictional handbook PDF + leave CSV) to this session. */
 export async function loadSampleFiles(): Promise<DocumentInfo[]> {
   const response = await fetch(`${API_URL}/api/demo`, { method: "POST", headers: sessionHeaders() });
   if (!response.ok) throw new Error(await errorMessage(response));

@@ -17,7 +17,7 @@ import { loadSampleFiles } from "@/lib/api";
 import type { Source } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-const SAMPLE_FILES = ["brightline-handbook.pdf", "brightline-leave-records.csv"];
+const SAMPLE_FILES = ["uae-labour-law.pdf", "brightline-handbook.pdf", "brightline-leave-records.csv"];
 
 export function AppShell() {
   const { documents, loadError, refresh } = useDocuments();
@@ -42,7 +42,7 @@ export function AppShell() {
       await loadSampleFiles();
       await refresh();
       setFilesOpen(false);
-      toast.success("Sample files added. They are ready in a few seconds.");
+      toast.success("Sample files added.");
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Could not load the sample files.");
     } finally {

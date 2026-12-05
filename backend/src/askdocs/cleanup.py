@@ -12,12 +12,14 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from askdocs.db.models import Document, DocumentKind
+from askdocs.samples import TEMPLATE_SESSION_ID
 from askdocs.tables.store import database_path, drop_table
 from askdocs.viewer import delete_stored_pdf
 
 logger = logging.getLogger(__name__)
 
-DEMO_SESSION_ID = "askdocs-demo-pack"
+# The sample-file templates (askdocs/samples.py) are kept: visitors get copies of them.
+DEMO_SESSION_ID = TEMPLATE_SESSION_ID
 CHECK_EVERY_SECONDS = 30 * 60
 
 

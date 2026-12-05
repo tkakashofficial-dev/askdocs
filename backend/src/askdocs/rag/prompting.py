@@ -55,5 +55,18 @@ def build_messages(
     messages: list[BaseMessage] = [SystemMessage(SYSTEM_PROMPT)]
     for role, text in history:
         messages.append(HumanMessage(text) if role == "user" else AIMessage(text))
-    messages.append(HumanMessage(f"Sources:\n{format_sources(results)}\n\nQuestion: {question}"))
+    # Saying the valid range out loud: in testing, the model sometimes cited article numbers
+    # from the text ("[19]") as if they were source numbers.
+    messages.append(
+        HumanMessage(
+            f"Sources ({sources_range(len(results))}):\n{format_sources(results)}\n\n"
+            f"Question: {question}"
+        )
+    )
     return messages
+
+
+def sources_range(count: int) -> str:
+    if count == 1:
+        return "1 source, cite it as [1]"
+    return f"{count} sources, numbered 1 to {count}; cite only these numbers"
