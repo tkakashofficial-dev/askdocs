@@ -1,18 +1,16 @@
 "use client";
 
-import { CheckIcon, CopyIcon, FileTextIcon, SearchXIcon, ShieldAlertIcon } from "lucide-react";
+import { CheckIcon, CopyIcon, SearchIcon, SearchXIcon, ShieldAlertIcon, ShieldCheckIcon } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
 import { AnswerMarkdown } from "@/components/markdown";
 import { SqlResultView } from "@/components/sql-result";
-import { StepsToggle } from "@/components/status-line";
-import type { AgentRun, AskDocsMessage, CitationCheck, GroundingVerdict, Source, SqlResult } from "@/lib/types";
+import type { AskDocsMessage, CitationCheck, GroundingVerdict, Source, SqlResult } from "@/lib/types";
 
 interface Props {
   message: AskDocsMessage;
   streaming: boolean;
-  run?: AgentRun;
   onOpenSource: (source: Source) => void;
 }
 
@@ -40,7 +38,6 @@ function CopyButton({ text }: { text: string }) {
     <button
       type="button"
       aria-label="Copy answer"
-      title="Copy"
       onClick={() => {
         void navigator.clipboard.writeText(text).then(
           () => {
@@ -50,14 +47,15 @@ function CopyButton({ text }: { text: string }) {
           () => toast.error("Could not copy"),
         );
       }}
-      className="flex size-7 items-center justify-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-foreground"
+      className="inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-xs text-muted-foreground transition hover:bg-muted hover:text-foreground"
     >
-      {copied ? <CheckIcon className="size-3.5" /> : <CopyIcon className="size-3.5" />}
+      {copied ? <CheckIcon className="size-3.5 text-emerald-600" /> : <CopyIcon className="size-3.5" />}
+      {copied ? "Copied" : "Copy"}
     </button>
   );
 }
 
-export function Answer({ message, streaming, run, onOpenSource }: Props) {
+export function Answer({ message, streaming, onOpenSource }: Props) {
   const { text, sources, citations, grounding, rewrite, sql } = readParts(message);
   const byId = new Map(sources.map((s) => [s.id, s]));
   const cited =
@@ -67,13 +65,13 @@ export function Answer({ message, streaming, run, onOpenSource }: Props) {
 
   if (citations?.refused) {
     return (
-      <div className="flex items-start gap-3.5">
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-muted">
-          <SearchXIcon className="size-4 text-muted-foreground" />
-        </span>
-        <div className="pt-1">
+      <div className="flex items-start gap-3 rounded-xl border border-dashed bg-muted/30 p-4">
+        <SearchXIcon className="mt-0.5 size-5 shrink-0 text-muted-foreground" />
+        <div>
           <p className="font-medium">{text}</p>
-          <p className="mt-1 text-sm text-muted-foreground">Try other words, or add the file that covers this topic.</p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Try different words, or upload the document that covers this topic.
+          </p>
         </div>
       </div>
     );
@@ -81,7 +79,11 @@ export function Answer({ message, streaming, run, onOpenSource }: Props) {
 
   return (
     <div className="space-y-4">
-      {rewrite && <p className="text-xs text-muted-foreground">Searched for “{rewrite}”</p>}
+      {rewrite && (
+        <p className="inline-flex items-center gap-1.5 rounded-full border bg-card px-2.5 py-1 text-xs text-muted-foreground">
+          <SearchIcon className="size-3" /> Searched for “{rewrite}”
+        </p>
+      )}
 
       {sql && <SqlResultView result={sql} />}
 
@@ -92,32 +94,38 @@ export function Answer({ message, streaming, run, onOpenSource }: Props) {
       )}
 
       {cited.length > 0 && (
-        <div className="flex flex-wrap gap-1.5">
-          {cited.map((source) => (
-            <button
-              key={source.id}
-              type="button"
-              onClick={() => onOpenSource(source)}
-              title="See the exact passage"
-              className="inline-flex h-8 max-w-full items-center gap-2 rounded-full border bg-card pr-3 pl-1 text-xs transition hover:border-foreground/25 hover:shadow-sm"
-            >
-              <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-muted text-[10px] font-semibold">
-                {source.id}
-              </span>
-              <FileTextIcon className="size-3.5 shrink-0 text-muted-foreground" />
-              <span className="max-w-48 truncate font-medium">{source.filename}</span>
-              <span className="shrink-0 text-muted-foreground">p. {source.page}</span>
-            </button>
-          ))}
+        <div>
+          <p className="mb-2 text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">Sources</p>
+          <div className="grid gap-2 sm:grid-cols-2">
+            {cited.map((source) => (
+              <button
+                key={source.id}
+                type="button"
+                onClick={() => onOpenSource(source)}
+                className="group rounded-xl border bg-card p-3 text-left shadow-xs transition hover:-translate-y-px hover:border-primary/40 hover:shadow-md"
+              >
+                <div className="flex items-center gap-2">
+                  <span className="flex size-5 shrink-0 items-center justify-center rounded-md bg-primary/10 text-[11px] font-semibold text-primary ring-1 ring-primary/20 group-hover:bg-primary group-hover:text-primary-foreground">
+                    {source.id}
+                  </span>
+                  <span className="truncate text-xs font-medium">{source.filename}</span>
+                  <span className="ml-auto shrink-0 rounded bg-muted px-1.5 py-px text-[11px] text-muted-foreground">
+                    p. {source.page}
+                  </span>
+                </div>
+                <p className="mt-2 line-clamp-2 text-xs leading-5 text-muted-foreground">{source.content}</p>
+              </button>
+            ))}
+          </div>
         </div>
       )}
 
       {grounding && !grounding.supported && (
-        <div className="rounded-2xl bg-amber-500/10 p-4 text-sm text-amber-900 dark:text-amber-200">
-          <p className="flex items-center gap-2 font-medium">
-            <ShieldAlertIcon className="size-4" /> Some parts may not be supported by your files
+        <div className="rounded-xl border border-amber-500/30 bg-amber-500/8 p-3 text-xs text-amber-800 dark:text-amber-300">
+          <p className="flex items-center gap-1.5 font-medium">
+            <ShieldAlertIcon className="size-3.5" /> Some parts may not be supported by your files:
           </p>
-          <ul className="mt-2 list-disc space-y-1 pl-6 text-[13px]">
+          <ul className="mt-1.5 list-disc space-y-0.5 pl-5">
             {grounding.unsupportedClaims.map((claim) => (
               <li key={claim}>{claim}</li>
             ))}
@@ -126,14 +134,13 @@ export function Answer({ message, streaming, run, onOpenSource }: Props) {
       )}
 
       {!streaming && text && (
-        <div className="-ml-1 flex flex-wrap items-center gap-1">
+        <div className="flex flex-wrap items-center gap-2">
           {grounding?.supported && (
-            <span className="inline-flex h-7 items-center gap-1.5 rounded-full px-2 text-xs text-emerald-700 dark:text-emerald-400">
-              <span className="size-1.5 rounded-full bg-emerald-500" /> Checked against your files
+            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-emerald-500/20 dark:text-emerald-400">
+              <ShieldCheckIcon className="size-3.5" /> Verified against sources
             </span>
           )}
           <CopyButton text={text} />
-          {run && <StepsToggle steps={run.steps} ms={run.ms} />}
         </div>
       )}
     </div>

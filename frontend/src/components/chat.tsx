@@ -2,45 +2,86 @@
 
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport } from "ai";
-import { PlusIcon, RotateCcwIcon, SquarePenIcon } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
-import { toast } from "sonner";
+import {
+  ArrowUpIcon,
+  ArrowUpRightIcon,
+  CloudUploadIcon,
+  DatabaseIcon,
+  FileTextIcon,
+  HashIcon,
+  ListChecksIcon,
+  MessageSquareTextIcon,
+  QuoteIcon,
+  RotateCcwIcon,
+  ShieldCheckIcon,
+  SparklesIcon,
+  SquareIcon,
+  TableIcon,
+  TimerIcon,
+  TriangleAlertIcon,
+  type LucideIcon,
+} from "lucide-react";
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 
+import { LiveSteps, StepsSummary } from "@/components/agent-steps";
 import { Answer } from "@/components/answer";
-import { Capsule } from "@/components/capsule";
-import { Logo } from "@/components/logo";
+import { LogoMark } from "@/components/logo";
 import { SourceSheet } from "@/components/source-sheet";
-import { LiveStatus } from "@/components/status-line";
-import { ThemeToggle } from "@/components/theme-toggle";
-import type { Upload } from "@/components/use-uploads";
+import { Button } from "@/components/ui/button";
 import { API_URL } from "@/lib/api";
 import { getSessionId } from "@/lib/session";
-import type { AgentRun, AskDocsMessage, DocumentInfo, Source, StatusUpdate } from "@/lib/types";
+import type { AskDocsMessage, Source, StatusUpdate } from "@/lib/types";
+import { cn } from "@/lib/utils";
 
-const PDF_SUGGESTIONS = [
-  "Summarise the key points",
-  "What deadlines are mentioned?",
-  "List the main rules",
+interface Suggestion {
+  icon: LucideIcon;
+  text: string;
+}
+
+const PDF_SUGGESTIONS: Suggestion[] = [
+  { icon: SparklesIcon, text: "Summarise the key points of my documents" },
+  { icon: TimerIcon, text: "What deadlines or time limits are mentioned?" },
+  { icon: ListChecksIcon, text: "List the main rules and requirements" },
+  { icon: HashIcon, text: "Which amounts or numbers are mentioned?" },
 ];
-const TABLE_SUGGESTIONS = ["Show the first 10 rows", "Which group has the highest total?"];
+
+const TABLE_SUGGESTIONS: Suggestion[] = [
+  { icon: TableIcon, text: "Show the first 10 rows of my table" },
+  { icon: DatabaseIcon, text: "Which group has the highest total?" },
+];
+
+const CAPABILITIES: Suggestion[] = [
+  { icon: QuoteIcon, text: "Page citations" },
+  { icon: ShieldCheckIcon, text: "Grounding check" },
+  { icon: DatabaseIcon, text: "SQL for tables" },
+];
+
+const HOW_IT_WORKS: (Suggestion & { title: string })[] = [
+  { icon: CloudUploadIcon, title: "Upload", text: "Add a PDF, CSV or Excel file" },
+  { icon: MessageSquareTextIcon, title: "Ask", text: "Ask a question in plain English" },
+  { icon: QuoteIcon, title: "Check", text: "Click a citation to see the exact passage" },
+];
 
 // Read the clock outside the component: only event handlers call this, never render.
 const now = () => performance.now();
 
-interface Props {
-  chatKey: number;
-  documents: DocumentInfo[];
-  uploads: Upload[];
-  loadError: string | null;
-  onNewChat: () => void;
-  onAddFiles: () => void;
-  onRemoveFile: (document: DocumentInfo) => void;
+interface Run {
+  steps: StatusUpdate[];
+  ms: number;
 }
 
-export function Chat({ chatKey, documents, uploads, loadError, onNewChat, onAddFiles, onRemoveFile }: Props) {
+interface Props {
+  chatKey: number;
+  readyCount: number;
+  hasPdf: boolean;
+  hasTable: boolean;
+  onOpenFiles: () => void;
+}
+
+export function Chat({ chatKey, readyCount, hasPdf, hasTable, onOpenFiles }: Props) {
   const [input, setInput] = useState("");
   const [steps, setSteps] = useState<StatusUpdate[]>([]);
-  const [runs, setRuns] = useState<Record<string, AgentRun>>({});
+  const [runs, setRuns] = useState<Record<string, Run>>({});
   const [openSource, setOpenSource] = useState<Source | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const stickToBottom = useRef(true);
@@ -61,7 +102,8 @@ export function Chat({ chatKey, documents, uploads, loadError, onNewChat, onAddF
     transport,
     onData: (part) => {
       if (part.type !== "data-status") return;
-      if (liveSteps.current.at(-1)?.step === part.data.step) return;
+      const last = liveSteps.current.at(-1);
+      if (last?.step === part.data.step) return;
       liveSteps.current = [...liveSteps.current, part.data];
       setSteps(liveSteps.current);
     },
@@ -72,24 +114,14 @@ export function Chat({ chatKey, documents, uploads, loadError, onNewChat, onAddF
     },
     onError: () => resetSteps(),
   });
-
   const busy = chat.status === "submitted" || chat.status === "streaming";
-  const empty = chat.messages.length === 0;
-  const ready = documents.filter((d) => d.status === "ready");
-  const hasReady = ready.length > 0;
-  const hasTable = ready.some((d) => d.kind === "table");
-  const hasPdf = ready.some((d) => d.kind === "pdf");
-  const waitingForFirstEvent = busy && chat.messages.at(-1)?.role === "user";
-  const suggestions = hasTable
-    ? hasPdf
-      ? [PDF_SUGGESTIONS[0], ...TABLE_SUGGESTIONS]
-      : TABLE_SUGGESTIONS
-    : PDF_SUGGESTIONS;
+  const lastMessage = chat.messages.at(-1);
+  const waitingForFirstEvent = busy && lastMessage?.role === "user";
 
   useEffect(() => {
     const element = scrollRef.current;
-    // Follow new tokens only while the user is at the bottom.
-    if (element && stickToBottom.current) element.scrollTop = element.scrollHeight;
+    // Follow new tokens only while the user is at the bottom; never scroll the empty-state hero.
+    if (element && stickToBottom.current && chat.messages.length > 0) element.scrollTop = element.scrollHeight;
   }, [chat.messages, steps]);
 
   function resetSteps() {
@@ -106,162 +138,212 @@ export function Chat({ chatKey, documents, uploads, loadError, onNewChat, onAddF
   function send(text: string) {
     const question = text.trim();
     if (!question || busy) return;
-    if (!hasReady) {
-      toast(documents.length || uploads.length ? "Your file is still being read. One moment." : "First add a PDF, CSV or Excel file with +");
-      return;
-    }
     setInput("");
     begin();
     void chat.sendMessage({ text: question });
   }
 
+  function onSubmit(event: FormEvent) {
+    event.preventDefault();
+    send(input);
+  }
+
+  function onKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
+    if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
+      event.preventDefault();
+      send(input);
+    }
+  }
+
+  const suggestions = hasTable
+    ? hasPdf
+      ? [...PDF_SUGGESTIONS.slice(0, 2), ...TABLE_SUGGESTIONS]
+      : TABLE_SUGGESTIONS
+    : PDF_SUGGESTIONS;
+  const hasReady = readyCount > 0;
+
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <header className="flex h-14 shrink-0 items-center justify-between px-4 sm:px-6">
-        <Logo />
-        <div className="flex items-center gap-1">
-          {!empty && (
-            <button
-              type="button"
-              onClick={onNewChat}
-              className="inline-flex h-9 items-center gap-2 rounded-full px-3 text-sm text-muted-foreground transition hover:bg-muted hover:text-foreground"
-            >
-              <SquarePenIcon className="size-4" /> <span className="max-sm:sr-only">New chat</span>
-            </button>
-          )}
-          <ThemeToggle />
-        </div>
-      </header>
-
-      {empty ? (
-        <div className="flex flex-1 flex-col items-center justify-end px-5 pb-8 text-center">
-          <div className="animate-in duration-700 fade-in slide-in-from-bottom-3">
-            <p className="mx-auto mb-6 inline-flex items-center gap-2 rounded-full border bg-card/60 px-3 py-1 text-xs text-muted-foreground">
-              <span className="ai-glow-static size-1.5 rounded-full" /> Answers only from your files, with sources
-            </p>
-            <h1 className="font-serif text-[44px] leading-[1.05] tracking-tight text-balance sm:text-6xl">
-              Ask your files <em className="text-muted-foreground">anything</em>
-            </h1>
-          </div>
-        </div>
-      ) : (
-        <div
-          ref={scrollRef}
-          onScroll={(e) => {
-            const el = e.currentTarget;
-            stickToBottom.current = el.scrollHeight - el.scrollTop - el.clientHeight < 80;
-          }}
-          className="flex-1 overflow-y-auto"
-        >
-          <div className="mx-auto flex max-w-2xl flex-col gap-10 px-5 pt-6 pb-16">
-            {chat.messages.map((message, index) => {
-              if (message.role === "user") {
-                return (
-                  <div
-                    key={message.id}
-                    className="ml-auto max-w-[85%] animate-in rounded-[22px] bg-muted px-4 py-2.5 text-[15.5px] leading-7 whitespace-pre-wrap duration-300 fade-in slide-in-from-bottom-2"
+      <div
+        ref={scrollRef}
+        onScroll={(e) => {
+          const el = e.currentTarget;
+          stickToBottom.current = el.scrollHeight - el.scrollTop - el.clientHeight < 80;
+        }}
+        className="flex-1 overflow-y-auto"
+      >
+        <div className="mx-auto flex max-w-3xl flex-col gap-8 px-4 pt-4 pb-10 md:px-6">
+          {chat.messages.length === 0 && (
+            <div className="flex animate-in flex-col items-center pt-[8vh] text-center duration-500 fade-in slide-in-from-bottom-2">
+              <div className="relative">
+                <div className="bg-brand absolute inset-0 rounded-3xl opacity-40 blur-2xl" />
+                <LogoMark className="relative size-14 rounded-2xl" />
+              </div>
+              <h1 className="mt-6 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+                Ask your documents <span className="text-brand">anything</span>
+              </h1>
+              <p className="mt-3 max-w-md text-[15px] text-balance text-muted-foreground">
+                Answers come only from your files, with page citations you can check in one click.
+              </p>
+              <div className="mt-5 flex flex-wrap justify-center gap-2">
+                {CAPABILITIES.map(({ icon: Icon, text }) => (
+                  <span
+                    key={text}
+                    className="inline-flex items-center gap-1.5 rounded-full border bg-card/70 px-3 py-1 text-xs font-medium text-muted-foreground shadow-xs backdrop-blur"
                   >
+                    <Icon className="size-3.5 text-primary" /> {text}
+                  </span>
+                ))}
+              </div>
+
+              {hasReady ? (
+                <div className="mt-10 grid w-full max-w-2xl gap-2.5 sm:grid-cols-2">
+                  {suggestions.map(({ icon: Icon, text }) => (
+                    <button
+                      key={text}
+                      type="button"
+                      onClick={() => send(text)}
+                      className="group flex items-center gap-3 rounded-xl border bg-card/70 p-3.5 text-left text-sm shadow-xs backdrop-blur transition hover:-translate-y-px hover:border-primary/40 hover:shadow-md"
+                    >
+                      <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary ring-1 ring-primary/15">
+                        <Icon className="size-4" />
+                      </span>
+                      <span className="flex-1">{text}</span>
+                      <ArrowUpRightIcon className="size-4 text-muted-foreground opacity-0 transition group-hover:opacity-100" />
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <>
+                  <div className="mt-10 grid w-full max-w-2xl gap-2.5 sm:grid-cols-3">
+                    {HOW_IT_WORKS.map(({ icon: Icon, title, text }, index) => (
+                      <div key={title} className="rounded-xl border bg-card/70 p-4 text-left shadow-xs backdrop-blur">
+                        <div className="flex items-center justify-between">
+                          <span className="flex size-8 items-center justify-center rounded-lg bg-primary/10 text-primary ring-1 ring-primary/15">
+                            <Icon className="size-4" />
+                          </span>
+                          <span className="text-xs font-semibold text-muted-foreground/60">0{index + 1}</span>
+                        </div>
+                        <p className="mt-3 text-sm font-semibold">{title}</p>
+                        <p className="mt-0.5 text-xs leading-5 text-muted-foreground">{text}</p>
+                      </div>
+                    ))}
+                  </div>
+                  <Button className="bg-brand mt-6 text-white md:hidden" onClick={onOpenFiles}>
+                    <CloudUploadIcon /> Add files
+                  </Button>
+                </>
+              )}
+            </div>
+          )}
+
+          {chat.messages.map((message, index) => {
+            if (message.role === "user") {
+              return (
+                <div key={message.id} className="flex animate-in justify-end duration-300 fade-in slide-in-from-bottom-1">
+                  <div className="max-w-[85%] rounded-2xl rounded-br-md bg-primary/8 px-4 py-2.5 text-[15px] leading-7 whitespace-pre-wrap ring-1 ring-primary/12">
                     {message.parts.map((p) => (p.type === "text" ? p.text : "")).join("")}
                   </div>
-                );
-              }
-              const live = busy && index === chat.messages.length - 1;
-              return (
-                <div key={message.id} className="space-y-3">
-                  {live && <LiveStatus steps={steps} />}
-                  <Answer message={message} streaming={live} run={runs[message.id]} onOpenSource={setOpenSource} />
                 </div>
               );
-            })}
-
-            {waitingForFirstEvent && <LiveStatus steps={steps} />}
-
-            {chat.error && (
-              <div className="flex items-center gap-3 rounded-2xl bg-destructive/8 px-4 py-3 text-sm">
-                <p className="flex-1">{chat.error.message || "Something went wrong."}</p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    begin();
-                    void chat.regenerate();
-                  }}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-full bg-foreground px-3 text-xs font-medium text-background"
-                >
-                  <RotateCcwIcon className="size-3.5" /> Try again
-                </button>
+            }
+            const isLive = busy && index === chat.messages.length - 1;
+            const run = runs[message.id];
+            return (
+              <div key={message.id} className="flex gap-3.5">
+                <LogoMark className="mt-0.5 size-7 rounded-lg" />
+                <div className="min-w-0 flex-1 space-y-3">
+                  {isLive && <LiveSteps steps={steps} />}
+                  {!isLive && run && <StepsSummary steps={run.steps} ms={run.ms} />}
+                  <Answer message={message} streaming={isLive} onOpenSource={setOpenSource} />
+                </div>
               </div>
-            )}
-          </div>
-        </div>
-      )}
+            );
+          })}
 
-      {/* Same position in the tree in both layouts, so the capsule (and its focus) survives the first send. */}
-      <div className="relative px-3 sm:px-5">
-        {!empty && (
-          <div className="pointer-events-none absolute inset-x-0 -top-10 h-10 bg-linear-to-t from-background to-transparent" />
-        )}
-        {loadError && (
-          <p className="mx-auto mb-2 max-w-2xl px-4 text-xs text-destructive">Can&apos;t reach the server: {loadError}</p>
-        )}
-        <Capsule
-          value={input}
-          onChange={setInput}
-          onSend={() => send(input)}
-          onStop={() => void chat.stop()}
-          onAddFiles={onAddFiles}
-          onRemoveFile={onRemoveFile}
-          documents={documents}
-          uploads={uploads}
-          busy={busy}
-          canSend={hasReady && input.trim().length > 0}
-          autoFocus
-        />
-      </div>
-
-      {empty ? (
-        <div className="flex flex-[1.2] flex-col items-center px-5 pt-5">
-          {hasReady ? (
-            <div className="flex animate-in flex-wrap justify-center gap-2 duration-700 fade-in">
-              {suggestions.map((text) => (
-                <button
-                  key={text}
-                  type="button"
-                  onClick={() => send(text)}
-                  className="h-9 rounded-full border bg-card/60 px-4 text-sm text-muted-foreground transition hover:border-foreground/20 hover:bg-card hover:text-foreground"
-                >
-                  {text}
-                </button>
-              ))}
+          {waitingForFirstEvent && (
+            <div className="flex gap-3.5">
+              <LogoMark className="mt-0.5 size-7 animate-pulse rounded-lg" />
+              <div className="min-w-0 flex-1">
+                <LiveSteps steps={steps} />
+              </div>
             </div>
-          ) : (
-            documents.length === 0 &&
-            uploads.length === 0 && (
-              <div className="flex animate-in flex-col items-center gap-3 duration-700 fade-in">
-                <button
-                  type="button"
-                  onClick={onAddFiles}
-                  className="inline-flex h-10 items-center gap-2 rounded-full bg-foreground px-5 text-sm font-medium text-background shadow-capsule transition hover:opacity-90 active:scale-[0.98]"
-                >
-                  <PlusIcon className="size-4" /> Add your first file
-                </button>
-                <p className="text-xs text-muted-foreground">
-                  PDF, CSV or Excel<span className="max-sm:hidden"> · or drop it anywhere on this page</span>
-                </p>
-              </div>
-            )
+          )}
+
+          {chat.error && (
+            <div className="flex items-start gap-3 rounded-xl border border-destructive/30 bg-destructive/5 p-3.5">
+              <TriangleAlertIcon className="mt-0.5 size-4 shrink-0 text-destructive" />
+              <p className="flex-1 text-sm">{chat.error.message || "Something went wrong."}</p>
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => {
+                  begin();
+                  void chat.regenerate();
+                }}
+              >
+                <RotateCcwIcon /> Retry
+              </Button>
+            </div>
           )}
         </div>
-      ) : null}
+      </div>
 
-      <footer className="px-5 pt-2.5 pb-3 text-center text-[11px] leading-4 text-balance text-muted-foreground">
-        Answers come from the uploaded documents. General information only.
-        {empty && (
-          <span className="block sm:inline">
-            {" "}
-            Files are deleted after 24 hours. Don&apos;t upload private documents: free AI services may use the data.
-          </span>
-        )}
-      </footer>
+      <div className="px-3 pb-3 md:px-6 md:pb-5">
+        <form onSubmit={onSubmit} className="mx-auto max-w-3xl">
+          <div className="rounded-2xl border bg-card/90 shadow-xl shadow-primary/5 backdrop-blur transition focus-within:border-primary/40 focus-within:ring-4 focus-within:ring-primary/10">
+            <textarea
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyDown={onKeyDown}
+              placeholder={hasReady ? "Ask anything about your files…" : "Upload a file to start asking…"}
+              rows={1}
+              maxLength={2000}
+              aria-label="Your question"
+              className="field-sizing-content block max-h-48 min-h-14 w-full resize-none bg-transparent px-4 pt-4 pb-1 text-[15px] outline-none placeholder:text-muted-foreground/80"
+            />
+            <div className="flex items-center gap-2 px-3 pb-3">
+              <button
+                type="button"
+                onClick={onOpenFiles}
+                className={cn(
+                  "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs text-muted-foreground transition md:pointer-events-none",
+                  hasReady && "border-primary/20 bg-primary/5 text-primary",
+                )}
+              >
+                <FileTextIcon className="size-3.5" />
+                {hasReady ? `${readyCount} ${readyCount === 1 ? "file" : "files"} ready` : "No files yet"}
+              </button>
+              <span className="ml-auto hidden text-[11px] text-muted-foreground sm:block">
+                <kbd className="font-sans font-medium">Enter</kbd> to send ·{" "}
+                <kbd className="font-sans font-medium">Shift + Enter</kbd> new line
+              </span>
+              {busy ? (
+                <button
+                  type="button"
+                  onClick={() => void chat.stop()}
+                  aria-label="Stop"
+                  className="flex size-8 items-center justify-center rounded-lg bg-foreground text-background transition hover:opacity-80 max-sm:ml-auto"
+                >
+                  <SquareIcon className="size-3.5 fill-current" />
+                </button>
+              ) : (
+                <button
+                  type="submit"
+                  aria-label="Send"
+                  disabled={!input.trim() || !hasReady}
+                  className="bg-brand flex size-8 items-center justify-center rounded-lg text-white shadow-md shadow-primary/30 transition hover:brightness-110 disabled:opacity-35 disabled:shadow-none max-sm:ml-auto"
+                >
+                  <ArrowUpIcon className="size-4" strokeWidth={2.5} />
+                </button>
+              )}
+            </div>
+          </div>
+          <p className="mt-2 text-center text-[11px] text-muted-foreground">
+            Answers come from the uploaded documents. General information only.
+          </p>
+        </form>
+      </div>
 
       <SourceSheet source={openSource} onClose={() => setOpenSource(null)} />
     </div>
