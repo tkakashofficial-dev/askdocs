@@ -214,7 +214,7 @@ export function DocumentsPanel({ documents, loadError, loadingSamples, onChanged
       <div className="mt-3 flex gap-2 rounded-xl border bg-card/60 p-3 text-[11px] leading-4 text-muted-foreground">
         <ShieldIcon className="mt-px size-3.5 shrink-0 text-primary" />
         <p>
-          Files are deleted after 24 hours. Don&apos;t upload private documents: free AI services may use the data.
+          Files are deleted after 24 hours.
         </p>
       </div>
     </div>

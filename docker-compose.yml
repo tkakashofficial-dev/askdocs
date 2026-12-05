@@ -1,4 +1,5 @@
 # Local development services. Start the database with: docker compose up -d db
+# Optional database viewer in the browser: docker compose --profile tools up -d adminer
 services:
   db:
     image: pgvector/pgvector:pg17
@@ -17,6 +18,22 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+    restart: unless-stopped
+
+  # Browse the database at http://localhost:8080
+  # Login: System "PostgreSQL", Server "db", Username/Password/Database "askdocs".
+  # Only starts with the "tools" profile, so a normal "docker compose up" doesn't run it.
+  adminer:
+    image: adminer:5
+    container_name: askdocs-adminer
+    profiles: ["tools"]
+    environment:
+      ADMINER_DEFAULT_SERVER: db
+    ports:
+      - "127.0.0.1:8080:8080"      # reachable only from this PC
+    depends_on:
+      db:
+        condition: service_healthy
     restart: unless-stopped
 
 volumes:
