@@ -36,7 +36,7 @@ jobs:
       HF_HUB_DISABLE_SYMLINKS_WARNING: "1"
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: true
       - name: Install
