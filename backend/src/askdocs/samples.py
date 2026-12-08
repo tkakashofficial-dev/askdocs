@@ -21,12 +21,15 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from askdocs.db.models import Document, DocumentKind, DocumentStatus
 from askdocs.embeddings import Embedder
+from askdocs.ingestion.chunker import CHUNK_TOKENS
 from askdocs.ingestion.pipeline import create_document, run_ingestion_job
 from askdocs.viewer import stored_pdf_path
 
 logger = logging.getLogger(__name__)
 
-TEMPLATE_SESSION_ID = "askdocs:samples"
+# The chunk size is part of the name: after a chunk-size change the templates are rebuilt, and the
+# old ones are removed by the normal 24-hour cleanup.
+TEMPLATE_SESSION_ID = f"askdocs:samples:c{CHUNK_TOKENS}"
 
 # Order matters: the UI lists the newest first.
 SAMPLE_FILES = ("uae-labour-law.pdf", "brightline-handbook.pdf", "brightline-leave-records.csv")
@@ -123,6 +126,8 @@ async def warm_templates(
     max_pages: int,
 ) -> None:
     """At startup: make sure every sample PDF has a template, so the first visitor is fast too."""
+    async with session_factory() as db:
+        await repair_templates(db, demo_dir, pdf_dir)
     for name in SAMPLE_FILES:
         if not name.endswith(".pdf") or not (demo_dir / name).exists():
             continue
@@ -130,3 +135,23 @@ async def warm_templates(
             await build_template(session_factory, embedder, demo_dir / name, pdf_dir, max_pages)
         except Exception:
             logger.warning("Could not prepare the sample file %s", name, exc_info=True)
+
+
+async def repair_templates(db: AsyncSession, demo_dir: Path, pdf_dir: Path) -> None:
+    """Fix templates after a restart (runs before the server takes requests).
+
+    Some hosts (Hugging Face Spaces) start every restart with an empty disk while the database
+    keeps its rows. A template whose PDF file is gone gets the sample file back: same bytes, so
+    its chunks and page numbers still match. A template left in "processing" (the server stopped
+    while building it) is deleted, so it is built again.
+    """
+    templates = await db.scalars(select(Document).where(Document.session_id == TEMPLATE_SESSION_ID))
+    for template in templates:
+        if template.status == DocumentStatus.PROCESSING:
+            await db.delete(template)
+            continue
+        target = stored_pdf_path(pdf_dir, template.id)
+        source = demo_dir / template.filename
+        if template.status == DocumentStatus.READY and not target.exists() and source.exists():
+            await asyncio.to_thread(_copy_file, source, target)
+    await db.commit()

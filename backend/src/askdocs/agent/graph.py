@@ -26,13 +26,16 @@ the API forwards them to the browser as they happen.
 
 import asyncio
 import logging
+import time
 import uuid
 from collections.abc import AsyncIterator, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Literal, TypedDict
 
+from langchain_core.callbacks import get_usage_metadata_callback
 from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, ToolMessage
+from langchain_core.messages.ai import UsageMetadata
 from langgraph.graph import END, START, StateGraph
 from langgraph.runtime import Runtime
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -59,7 +62,8 @@ from askdocs.embeddings import Embedder
 from askdocs.llm import LLM, user_facing_error
 from askdocs.rag.citations import CitationCheck, check_citations
 from askdocs.rag.prompting import REFUSAL, build_messages, format_numbered_sources
-from askdocs.retrieval.search import SearchResult, search
+from askdocs.retrieval.rerank import Reranker, find_passages
+from askdocs.retrieval.search import SearchResult
 from askdocs.tables.sql_guard import UnsafeSQLError, validate_sql
 from askdocs.tables.store import QueryResult, TableError, TableInfo, run_query
 
@@ -89,6 +93,9 @@ class AgentContext:
     sql_max_rows: int = 200
     # Lighter model for helper steps; falls back to `llm` when not set.
     fast_llm: LLM | None = None
+    # Optional cross-encoder: re-orders rerank_candidates search hits and keeps the best k.
+    reranker: Reranker | None = None
+    rerank_candidates: int = 20
 
     @property
     def helper_llm(self) -> LLM:
@@ -197,6 +204,18 @@ async def _stream_answer(runtime: Runtime[AgentContext], messages: Any) -> str:
     return answer
 
 
+async def _find(ctx: AgentContext, query: str) -> list[SearchResult]:
+    return await find_passages(
+        ctx.db,
+        query=query,
+        session_id=ctx.session_id,
+        embedder=ctx.embedder,
+        k=ctx.k,
+        reranker=ctx.reranker,
+        candidates=ctx.rerank_candidates,
+    )
+
+
 # ----------------------------------------------------------------------------- nodes
 
 
@@ -229,13 +248,7 @@ async def rewrite(state: AgentState, runtime: Runtime[AgentContext]) -> AgentSta
 async def retrieve(state: AgentState, runtime: Runtime[AgentContext]) -> AgentState:
     ctx = runtime.context
     runtime.stream_writer(_status("searching", "Searching your files..."))
-    results = await search(
-        ctx.db,
-        query=state["search_query"],
-        session_id=ctx.session_id,
-        embedder=ctx.embedder,
-        k=ctx.k,
-    )
+    results = await _find(ctx, state["search_query"])
     runtime.stream_writer(_sources_event(results))
     return {"sources": results}
 
@@ -352,13 +365,7 @@ async def use_tools(state: AgentState, runtime: Runtime[AgentContext]) -> AgentS
         if call["name"] == SEARCH_DOCUMENTS:
             query = str(args.get("query", "")).strip()
             write(_status("searching", f"Searching your documents for “{query}”..."))
-            found = (
-                await search(
-                    ctx.db, query=query, session_id=ctx.session_id, embedder=ctx.embedder, k=ctx.k
-                )
-                if query
-                else []
-            )
+            found = await _find(ctx, query) if query else []
             sources, numbered = merge_sources(sources, found)
             write(_sources_event(sources))
             content = format_numbered_sources(numbered) if numbered else "No matching passages."
@@ -451,16 +458,35 @@ def build_graph() -> Any:
 GRAPH = build_graph()
 
 
+def _usage_event(usage: dict[str, UsageMetadata], seconds: float) -> Event:
+    """Tokens per model for this answer (evaluation, stats page). Not shown in the chat."""
+    return {
+        "type": "data-usage",
+        "data": {
+            "inputTokens": sum(u.get("input_tokens", 0) for u in usage.values()),
+            "outputTokens": sum(u.get("output_tokens", 0) for u in usage.values()),
+            "totalTokens": sum(u.get("total_tokens", 0) for u in usage.values()),
+            "byModel": {model: u.get("total_tokens", 0) for model, u in usage.items()},
+            "seconds": round(seconds, 3),
+        },
+        "transient": True,
+    }
+
+
 async def agent_events(question: str, history: History, ctx: AgentContext) -> AsyncIterator[Event]:
     """Run the graph and yield UI message stream events (AI SDK protocol)."""
     yield {"type": "start", "messageId": f"msg-{uuid.uuid4().hex}"}
-    try:
-        async for event in GRAPH.astream(
-            {"question": question, "history": history}, context=ctx, stream_mode="custom"
-        ):
-            yield event
-    except Exception as exc:
-        logger.warning("Agent run failed: %s", type(exc).__name__, exc_info=True)
-        yield {"type": "error", "errorText": user_facing_error(exc)}
-        return
+    started = time.perf_counter()
+    # Adds up the token usage of every model call made inside this block (all graph nodes).
+    with get_usage_metadata_callback() as usage:
+        try:
+            async for event in GRAPH.astream(
+                {"question": question, "history": history}, context=ctx, stream_mode="custom"
+            ):
+                yield event
+        except Exception as exc:
+            logger.warning("Agent run failed: %s", type(exc).__name__, exc_info=True)
+            yield {"type": "error", "errorText": user_facing_error(exc)}
+            return
+        yield _usage_event(usage.usage_metadata, time.perf_counter() - started)
     yield {"type": "finish"}

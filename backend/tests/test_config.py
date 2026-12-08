@@ -30,3 +30,17 @@ def test_invalid_provider_fails_fast(monkeypatch: pytest.MonkeyPatch) -> None:
 
     with pytest.raises(ValueError, match="llm_provider"):
         Settings(_env_file=None)  # type: ignore[call-arg]
+
+
+def test_neon_connection_string_is_converted_for_asyncpg() -> None:
+    from askdocs.config import normalise_database_url
+
+    neon = (
+        "postgresql://app:pw@ep-cool-dew-123-pooler.eu-central-1.aws.neon.tech/askdocs"
+        "?sslmode=require&channel_binding=require"
+    )
+    assert normalise_database_url(neon) == (
+        "postgresql+asyncpg://app:pw@ep-cool-dew-123.eu-central-1.aws.neon.tech/askdocs?ssl=require"
+    )
+    local = "postgresql+asyncpg://askdocs:askdocs@127.0.0.1:5432/askdocs"
+    assert normalise_database_url(local) == local

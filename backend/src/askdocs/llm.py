@@ -29,6 +29,10 @@ RATE_LIMIT_MESSAGE = (
 OVERLOADED_MESSAGE = "The AI service is very busy right now. Please try again in a moment."
 GENERIC_LLM_ERROR = "The AI model could not answer right now. Please try again."
 
+# Seconds per model call. Without a limit, a network hang (seen in the evaluation: a DNS lookup
+# that never returned) kept an answer waiting for minutes; with it, the backup model takes over.
+REQUEST_TIMEOUT = 30
+
 
 class LLMNotConfiguredError(RuntimeError):
     pass
@@ -95,13 +99,17 @@ def _gemini(settings: Settings, fast: bool) -> BaseChatModel | None:
     # No temperature: Gemini 3.x Flash models use fixed sampling settings.
     if fast:
         return ChatGoogleGenerativeAI(
-            model=settings.gemini_fast_model, api_key=settings.gemini_api_key, max_retries=1
+            model=settings.gemini_fast_model,
+            api_key=settings.gemini_api_key,
+            max_retries=1,
+            timeout=REQUEST_TIMEOUT,
         )
     return ChatGoogleGenerativeAI(
         model=settings.gemini_model,
         api_key=settings.gemini_api_key,
         thinking_level=settings.gemini_thinking_level,
         max_retries=1,
+        timeout=REQUEST_TIMEOUT,
     )
 
 
@@ -109,7 +117,13 @@ def _groq(settings: Settings, fast: bool) -> BaseChatModel | None:
     if not settings.groq_api_key or not settings.groq_api_key.get_secret_value():
         return None
     model = settings.groq_fast_model if fast else settings.groq_model
-    return ChatGroq(model=model, api_key=settings.groq_api_key, temperature=0, max_retries=1)
+    return ChatGroq(
+        model=model,
+        api_key=settings.groq_api_key,
+        temperature=0,
+        max_retries=1,
+        timeout=REQUEST_TIMEOUT,
+    )
 
 
 def build_llm(settings: Settings, *, fast: bool = False) -> LangChainLLM:

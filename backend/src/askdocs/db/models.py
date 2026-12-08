@@ -93,3 +93,25 @@ class Chunk(Base):
         # GIN: inverted index for full-text search on tsv.
         Index("ix_chunks_tsv_gin", "tsv", postgresql_using="gin"),
     )
+
+
+class ChatEvent(Base):
+    """One answered question, for the stats page and the daily cap.
+
+    Privacy: no question text, no answer, no session id, no IP address. Only numbers.
+    """
+
+    __tablename__ = "chat_events"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), index=True
+    )
+    route: Mapped[str | None] = mapped_column(String(16))  # documents / data / both
+    refused: Mapped[bool] = mapped_column(default=False)
+    grounded: Mapped[bool | None]  # None = no grounding check ran
+    error: Mapped[bool] = mapped_column(default=False)
+    latency_ms: Mapped[int]
+    first_token_ms: Mapped[int | None]
+    input_tokens: Mapped[int] = mapped_column(default=0)
+    output_tokens: Mapped[int] = mapped_column(default=0)

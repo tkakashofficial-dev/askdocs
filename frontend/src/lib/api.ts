@@ -88,3 +88,24 @@ export async function fetchHighlights(documentId: string, chunkId: string, focus
   if (!response.ok) throw new Error(await errorMessage(response));
   return (await response.json()) as Highlights;
 }
+
+export type LiveStats = {
+  questions: number;
+  questionsToday: number;
+  dailyCap: number;
+  latencyP50Ms: number | null;
+  latencyP95Ms: number | null;
+  firstTokenP50Ms: number | null;
+  tokensPerQuestion: number | null;
+  refused: number;
+  errors: number;
+  groundingFlagged: number;
+  routes: Record<string, number>;
+  perDay: { day: string; questions: number }[];
+};
+
+export async function getStats(): Promise<LiveStats> {
+  const response = await fetch(`${API_URL}/api/stats`);
+  if (!response.ok) throw new Error(await errorMessage(response));
+  return (await response.json()) as LiveStats;
+}

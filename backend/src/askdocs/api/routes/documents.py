@@ -5,11 +5,21 @@ import uuid
 from pathlib import Path
 from typing import Annotated
 
-from fastapi import APIRouter, BackgroundTasks, HTTPException, Query, Response, UploadFile, status
+from fastapi import (
+    APIRouter,
+    BackgroundTasks,
+    HTTPException,
+    Query,
+    Request,
+    Response,
+    UploadFile,
+    status,
+)
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from askdocs.api.deps import AppSettings, DbSession, EmbedderDep, SessionFactory, SessionId
+from askdocs.api.limits import limiter, upload_limit
 from askdocs.api.schemas import DocumentOut, HighlightsOut
 from askdocs.config import Settings
 from askdocs.db.models import Chunk, Document, DocumentKind, DocumentStatus
@@ -96,7 +106,9 @@ async def start_processing(
 
 
 @router.post("", status_code=status.HTTP_202_ACCEPTED)
+@limiter.limit(upload_limit)
 async def upload_document(
+    request: Request,  # used by the rate limiter (client IP)
     file: UploadFile,
     background: BackgroundTasks,
     session_id: SessionId,

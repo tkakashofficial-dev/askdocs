@@ -1,6 +1,7 @@
 "use client";
 
-import { MenuIcon, SquarePenIcon } from "lucide-react";
+import { ChartColumnIcon, MenuIcon, SquarePenIcon } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -68,6 +69,14 @@ export function AppShell() {
           onChanged={() => void refresh()}
           onLoadSamples={() => void loadSamples()}
         />
+      </div>
+      <div className="border-t px-3 py-2">
+        <Link
+          href="/stats"
+          className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+        >
+          <ChartColumnIcon className="size-4" /> Stats and evaluation
+        </Link>
       </div>
     </div>
   );

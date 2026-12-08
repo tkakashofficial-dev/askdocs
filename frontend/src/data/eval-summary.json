@@ -1,0 +1,97 @@
+{
+  "generatedAt": "2026-12-08",
+  "answerModel": "openai/gpt-oss-120b",
+  "helperModel": "openai/gpt-oss-20b",
+  "retrieval": [
+    {
+      "setup": "400 tokens, vector only",
+      "chunks": 112,
+      "hitRate": 0.9111111111111111,
+      "mrr": 0.7044444444444444,
+      "searchMs": 21,
+      "isDefault": false
+    },
+    {
+      "setup": "400 tokens, keyword only",
+      "chunks": 112,
+      "hitRate": 0.8,
+      "mrr": 0.5988888888888889,
+      "searchMs": 14,
+      "isDefault": false
+    },
+    {
+      "setup": "400 tokens, hybrid (old default)",
+      "chunks": 112,
+      "hitRate": 0.8444444444444444,
+      "mrr": 0.6907407407407408,
+      "searchMs": 16,
+      "isDefault": false
+    },
+    {
+      "setup": "200 tokens, vector only",
+      "chunks": 203,
+      "hitRate": 0.9555555555555556,
+      "mrr": 0.8025925925925926,
+      "searchMs": 13,
+      "isDefault": false
+    },
+    {
+      "setup": "200 tokens, keyword only",
+      "chunks": 203,
+      "hitRate": 0.8,
+      "mrr": 0.5655555555555556,
+      "searchMs": 16,
+      "isDefault": false
+    },
+    {
+      "setup": "200 tokens, hybrid",
+      "chunks": 203,
+      "hitRate": 0.9777777777777777,
+      "mrr": 0.7277777777777777,
+      "searchMs": 19,
+      "isDefault": false
+    },
+    {
+      "setup": "800 tokens, hybrid",
+      "chunks": 65,
+      "hitRate": 0.8888888888888888,
+      "mrr": 0.6933333333333334,
+      "searchMs": 15,
+      "isDefault": false
+    },
+    {
+      "setup": "400 tokens, hybrid + reranker",
+      "chunks": 112,
+      "hitRate": 1.0,
+      "mrr": 0.862962962962963,
+      "searchMs": 1443,
+      "isDefault": false
+    },
+    {
+      "setup": "200 tokens, hybrid + reranker",
+      "chunks": 203,
+      "hitRate": 1.0,
+      "mrr": 0.9481481481481481,
+      "searchMs": 644,
+      "isDefault": true
+    },
+    {
+      "setup": "Gemini embeddings, 200, vector only",
+      "chunks": 203,
+      "hitRate": 0.9777777777777777,
+      "mrr": 0.8600000000000001,
+      "searchMs": 1140,
+      "isDefault": false
+    },
+    {
+      "setup": "Gemini embeddings, 200, hybrid",
+      "chunks": 203,
+      "hitRate": 0.9777777777777777,
+      "mrr": 0.772962962962963,
+      "searchMs": 26,
+      "isDefault": false
+    }
+  ],
+  "e2e": null,
+  "ragas": null
+}

@@ -16,7 +16,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from askdocs.db.models import Chunk, Document, DocumentStatus
 from askdocs.embeddings import Embedder
-from askdocs.ingestion.chunker import TextChunk, chunk_pages
+from askdocs.ingestion.chunker import CHUNK_TOKENS, OVERLAP_TOKENS, TextChunk, chunk_pages
 from askdocs.ingestion.cleaning import clean_text
 from askdocs.ingestion.pdf_parser import PageText, parse_pdf
 
@@ -63,8 +63,8 @@ async def process_document(
     path: Path,
     embedder: Embedder,
     *,
-    max_tokens: int = 400,
-    overlap_tokens: int = 60,
+    max_tokens: int = CHUNK_TOKENS,
+    overlap_tokens: int = OVERLAP_TOKENS,
     max_pages: int = 300,
 ) -> Document:
     try:
@@ -104,8 +104,8 @@ async def ingest_pdf(
     filename: str,
     path: Path,
     embedder: Embedder,
-    max_tokens: int = 400,
-    overlap_tokens: int = 60,
+    max_tokens: int = CHUNK_TOKENS,
+    overlap_tokens: int = OVERLAP_TOKENS,
     max_pages: int = 300,
 ) -> Document:
     document = await create_document(db, session_id=session_id, filename=filename)

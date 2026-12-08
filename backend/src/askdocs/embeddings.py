@@ -9,7 +9,11 @@ from pathlib import Path
 from typing import Protocol
 
 from fastembed import TextEmbedding
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
+from pydantic import SecretStr
 from tokenizers import Tokenizer
+
+from askdocs.config import Settings
 
 DEFAULT_MODEL = "BAAI/bge-small-en-v1.5"
 # BGE models are trained to match short queries to passages using this instruction.
@@ -44,3 +48,37 @@ class FastEmbedEmbedder:
 
     def count_tokens(self, text: str) -> int:
         return len(self._tokenizer.encode(text, add_special_tokens=False).ids)
+
+
+class GeminiEmbedder:
+    """Google's embedding API (free tier). Used in the evaluation to compare with local vectors.
+
+    output_dimensionality=384: Gemini embeddings are trained so the first N numbers still work on
+    their own (Matryoshka learning), so they fit the same vector(384) column as bge-small.
+    Chunk sizes are still counted with the local bge tokenizer, so both setups get the same chunks.
+    """
+
+    def __init__(self, api_key: SecretStr, model: str = "gemini-embedding-2", dim: int = 384):
+        self._client = GoogleGenerativeAIEmbeddings(
+            model=model, api_key=api_key, output_dimensionality=dim
+        )
+        self._tokenizer = Tokenizer.from_pretrained(DEFAULT_MODEL)
+        self._tokenizer.no_truncation()
+        self.dim = dim
+
+    def embed_documents(self, texts: Sequence[str]) -> list[list[float]]:
+        return self._client.embed_documents(list(texts), task_type="RETRIEVAL_DOCUMENT")
+
+    def embed_query(self, text: str) -> list[float]:
+        return self._client.embed_query(text, task_type="RETRIEVAL_QUERY")
+
+    def count_tokens(self, text: str) -> int:
+        return len(self._tokenizer.encode(text, add_special_tokens=False).ids)
+
+
+def build_embedder(settings: Settings) -> Embedder:
+    if settings.embedding_provider == "gemini":
+        if not settings.gemini_api_key:
+            raise ValueError("EMBEDDING_PROVIDER=gemini needs GEMINI_API_KEY")
+        return GeminiEmbedder(settings.gemini_api_key, settings.gemini_embedding_model)
+    return FastEmbedEmbedder(cache_dir=settings.models_cache_dir)

@@ -52,7 +52,7 @@ def migrated_database_url(test_database_url: str) -> str:
         dsn = make_url(test_database_url).set(drivername="postgresql")
         conn = await asyncpg.connect(dsn.render_as_string(hide_password=False))
         try:
-            await conn.execute("TRUNCATE documents, chunks")
+            await conn.execute("TRUNCATE documents, chunks, chat_events")
         finally:
             await conn.close()
 

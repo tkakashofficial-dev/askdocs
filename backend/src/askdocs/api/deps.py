@@ -15,6 +15,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from askdocs.config import Settings
 from askdocs.embeddings import Embedder
 from askdocs.llm import LLM
+from askdocs.retrieval.rerank import Reranker
 
 _SESSION_ID = re.compile(r"^[A-Za-z0-9_-]{8,64}$")
 
@@ -49,6 +50,11 @@ def get_fast_llm(request: Request) -> LLM | None:
     return llm
 
 
+def get_reranker(request: Request) -> Reranker | None:
+    reranker: Reranker | None = getattr(request.app.state, "reranker", None)
+    return reranker
+
+
 def get_session_id(x_session_id: Annotated[str, Header()]) -> str:
     """Each browser sends its own random id. Every query filters by it (tenant isolation)."""
     if not _SESSION_ID.fullmatch(x_session_id):
@@ -62,4 +68,5 @@ SessionFactory = Annotated[async_sessionmaker[AsyncSession], Depends(get_session
 EmbedderDep = Annotated[Embedder, Depends(get_embedder)]
 LlmDep = Annotated[LLM | None, Depends(get_llm)]
 FastLlmDep = Annotated[LLM | None, Depends(get_fast_llm)]
+RerankerDep = Annotated[Reranker | None, Depends(get_reranker)]
 SessionId = Annotated[str, Depends(get_session_id)]

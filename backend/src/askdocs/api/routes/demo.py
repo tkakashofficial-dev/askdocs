@@ -8,10 +8,11 @@ so they are ready at once; the small CSV goes through the normal table pipeline.
 
 import asyncio
 
-from fastapi import APIRouter, BackgroundTasks, HTTPException, status
+from fastapi import APIRouter, BackgroundTasks, HTTPException, Request, status
 from sqlalchemy import select
 
 from askdocs.api.deps import AppSettings, DbSession, EmbedderDep, SessionFactory, SessionId
+from askdocs.api.limits import limiter, upload_limit
 from askdocs.api.routes.documents import start_processing
 from askdocs.api.schemas import DocumentOut
 from askdocs.db.models import Document, DocumentStatus
@@ -21,7 +22,9 @@ router = APIRouter(prefix="/demo", tags=["demo"])
 
 
 @router.post("", status_code=status.HTTP_202_ACCEPTED)
+@limiter.limit(upload_limit)
 async def load_demo(
+    request: Request,  # used by the rate limiter (client IP)
     background: BackgroundTasks,
     session_id: SessionId,
     db: DbSession,

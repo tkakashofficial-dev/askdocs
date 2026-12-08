@@ -11,14 +11,17 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from slowapi.errors import RateLimitExceeded
 
 from askdocs import __version__
-from askdocs.api.routes import chat, demo, documents, health
+from askdocs.api import limits
+from askdocs.api.routes import chat, demo, documents, health, stats
 from askdocs.cleanup import cleanup_loop
 from askdocs.config import Settings, get_settings
 from askdocs.db.session import create_engine, create_session_factory
-from askdocs.embeddings import Embedder, FastEmbedEmbedder
+from askdocs.embeddings import Embedder, build_embedder
 from askdocs.llm import LLM, LLMNotConfiguredError, build_llm
+from askdocs.retrieval.rerank import CrossEncoderReranker
 from askdocs.samples import warm_templates
 
 logger = logging.getLogger(__name__)
@@ -42,8 +45,13 @@ def create_app(
         session_factory = create_session_factory(engine)
         app.state.settings = settings
         app.state.session_factory = session_factory
-        app.state.embedder = embedder or await asyncio.to_thread(
-            FastEmbedEmbedder, cache_dir=settings.models_cache_dir
+        app.state.embedder = embedder or await asyncio.to_thread(build_embedder, settings)
+        app.state.reranker = (
+            await asyncio.to_thread(
+                CrossEncoderReranker, settings.rerank_model, settings.models_cache_dir
+            )
+            if settings.rerank
+            else None
         )
         try:
             app.state.llm = llm or build_llm(settings)
@@ -85,13 +93,16 @@ def create_app(
         await engine.dispose()
 
     app = FastAPI(title="AskDocs API", version=__version__, lifespan=lifespan)
+    limits.configure(settings)
+    app.state.limiter = limits.limiter
+    app.add_exception_handler(RateLimitExceeded, limits.rate_limit_handler)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origins,
         allow_methods=["GET", "POST", "DELETE"],
         allow_headers=["*"],
     )
-    for router in (health.router, documents.router, demo.router, chat.router):
+    for router in (health.router, documents.router, demo.router, chat.router, stats.router):
         app.include_router(router, prefix="/api")
     return app
 

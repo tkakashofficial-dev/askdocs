@@ -13,6 +13,7 @@ from askdocs.api.app import create_app
 from askdocs.config import Settings
 from askdocs.llm import LLM, RATE_LIMIT_MESSAGE
 from askdocs.rag.prompting import REFUSAL
+from askdocs.samples import TEMPLATE_SESSION_ID
 from tests.helpers import FailingLLM, FakeEmbedder, FakeLLM, make_pdf
 
 pytestmark = pytest.mark.integration
@@ -38,7 +39,7 @@ def make_client(migrated_database_url: str, tmp_path: Path) -> Iterator[ClientFa
             upload_dir=tmp_path / "uploads",
             pdf_dir=tmp_path / "pdfs",
             tables_dir=tmp_path / "tables",
-            **overrides,
+            **{"rerank": False, **overrides},  # no 80 MB model download in unit tests
         )
         client = TestClient(
             create_app(settings, embedder=FakeEmbedder(), llm=llm, background_jobs=False)
@@ -323,5 +324,48 @@ def test_sample_pdfs_are_copied_ready_from_a_template(
     sources = next(e for e in events if e["type"] == "data-sources")
     assert any("30 days" in s["content"] for s in sources["data"]["sources"])
     # Nobody can open the template session: its id is not a valid browser session id.
-    templates = client.get("/api/documents", headers={"X-Session-ID": "askdocs:samples"})
+    templates = client.get("/api/documents", headers={"X-Session-ID": TEMPLATE_SESSION_ID})
     assert templates.status_code == 400
+
+
+# ----------------------------------------------------------------------------- guardrails, stats
+
+
+def _ask(client: TestClient, question: str = "How long is annual leave?") -> Any:
+    message = {"id": "m1", "role": "user", "parts": [{"type": "text", "text": question}]}
+    body = {"messages": [message]}
+    return client.post("/api/chat", json=body, headers=S1)
+
+
+def test_chat_is_counted_in_stats_without_storing_the_question(
+    make_client: ClientFactory,
+) -> None:
+    client = make_client(llm=FailingLLM())  # no documents: refused without an LLM call
+    assert client.get("/api/stats").json()["questions"] == 0
+
+    chat_events(client, "My secret question about Akash", S1)
+
+    stats = client.get("/api/stats").json()
+    assert stats["questions"] == 1
+    assert stats["questionsToday"] == 1
+    assert stats["refused"] == 1
+    assert stats["routes"] == {"documents": 1}
+    assert stats["latencyP50Ms"] is not None
+    assert "secret" not in json.dumps(stats)
+
+
+def test_chat_rate_limit_per_visitor(make_client: ClientFactory) -> None:
+    client = make_client(llm=FailingLLM(), rate_limit_chat="2/minute")
+    assert _ask(client).status_code == 200
+    assert _ask(client).status_code == 200
+    blocked = _ask(client)
+    assert blocked.status_code == 429
+    assert "Too many requests" in blocked.json()["detail"]
+
+
+def test_daily_question_cap_protects_the_free_quota(make_client: ClientFactory) -> None:
+    client = make_client(llm=FailingLLM(), daily_question_cap=1)
+    assert _ask(client).status_code == 200
+    blocked = _ask(client)
+    assert blocked.status_code == 429
+    assert "daily question limit" in blocked.json()["detail"]

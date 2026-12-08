@@ -7,8 +7,9 @@ Pydantic validates every value when the app starts, so a bad setting fails fast.
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
-from pydantic import SecretStr
+from pydantic import SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # src/askdocs/config.py -> parents[2] is backend/, parents[3] is the repo root.
@@ -42,8 +43,10 @@ class Settings(BaseSettings):
     groq_model: str = "openai/gpt-oss-120b"
     groq_fast_model: str = "openai/gpt-oss-20b"
 
-    # Embeddings
+    # Embeddings. "gemini" uses Google's embedding API cut to 384 numbers (same vector column).
+    # Changing the provider needs a fresh database: vectors from two models cannot be compared.
     embedding_provider: Literal["fastembed", "gemini"] = "fastembed"
+    gemini_embedding_model: str = "gemini-embedding-2"
     # Where downloaded embedding models are kept (default: backend/.cache/models).
     models_cache_dir: Path = _BACKEND_DIR / ".cache" / "models"
 
@@ -72,14 +75,51 @@ class Settings(BaseSettings):
     chat_history_messages: int = 6
     # Ask the model to check the answer against the sources (one extra LLM call per answer).
     grounding_check: bool = True
+    # Cross-encoder reranking of the search hits (see retrieval/rerank.py). Measured in
+    # eval/retrieval_eval.py: with 200-token chunks, MRR@5 went from 0.73 to 0.95.
+    rerank: bool = True
+    rerank_model: str = "Xenova/ms-marco-MiniLM-L-6-v2"
+    rerank_candidates: int = 20
 
     # API
     cors_origins: list[str] = ["http://localhost:3000"]
+    # Guardrails for the public demo (per client IP, in memory; see api/limits.py).
+    rate_limit_enabled: bool = True
+    rate_limit_chat: str = "10/minute"
+    rate_limit_upload: str = "30/hour"
+    # All visitors together; protects the free LLM quota (Groq: 1,000 requests/day per model,
+    # and one question makes 2-6 requests). 0 = no cap.
+    daily_question_cap: int = 300
 
     # Tracing
     langfuse_public_key: SecretStr | None = None
     langfuse_secret_key: SecretStr | None = None
     langfuse_host: str = "https://cloud.langfuse.com"
+
+    @field_validator("database_url")
+    @classmethod
+    def _asyncpg_url(cls, value: str) -> str:
+        return normalise_database_url(value)
+
+
+def normalise_database_url(url: str) -> str:
+    """Accept a connection string as the host shows it, e.g. Neon's
+    postgresql://user:pw@ep-x-pooler.region.aws.neon.tech/db?sslmode=require&channel_binding=require
+
+    - asyncpg needs the scheme postgresql+asyncpg, calls sslmode "ssl" and has no channel_binding.
+    - Neon's "-pooler" host runs PgBouncer in transaction mode, which breaks asyncpg's prepared
+      statements. One server process with its own small pool does not need it: use the direct host.
+    """
+    parts = urlsplit(url)
+    scheme = "postgresql+asyncpg" if parts.scheme in ("postgres", "postgresql") else parts.scheme
+    query = [
+        ("ssl" if key == "sslmode" else key, value)
+        for key, value in parse_qsl(parts.query)
+        if key != "channel_binding"
+    ]
+    user, at, host = parts.netloc.rpartition("@")
+    netloc = f"{user}{at}{host.replace('-pooler.', '.')}"
+    return urlunsplit((scheme, netloc, parts.path, urlencode(query), parts.fragment))
 
 
 @lru_cache
