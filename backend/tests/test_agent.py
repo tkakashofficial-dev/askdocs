@@ -7,7 +7,7 @@ import pytest
 from langchain_core.messages import AIMessage, ToolMessage
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from askdocs.agent.graph import MAX_AGENT_STEPS, AgentContext, agent_events
+from askdocs.agent.graph import MAX_AGENT_STEPS, AgentContext, CitationCleaner, agent_events
 from askdocs.agent.schemas import GroundingVerdict, RouteDecision, SqlQuery, StandaloneQuestion
 from askdocs.ingestion.pipeline import ingest_pdf
 from askdocs.llm import RATE_LIMIT_MESSAGE
@@ -92,6 +92,29 @@ async def test_other_citation_brackets_are_normalised(
 
     assert text_of(events) == "Annual leave is 30 days [1]."
     assert find(events, "data-citations") == {"cited": [1], "invalid": [], "refused": False}
+
+
+async def test_citation_line_tails_are_removed(db_session: AsyncSession, tmp_path: Path) -> None:
+    # Seen in the end-to-end eval: gpt-oss wrote [1†L3-L9][2†L1-L3], so the check found nothing.
+    await add_pdf(db_session, tmp_path)
+    llm = FakeLLM(
+        answers=["Annual leave is 30 days 【1†L3-L9】【2†L1-L3】."],
+        outputs=[GroundingVerdict(supported=True)],
+    )
+
+    events = await run("How long is annual leave?", context(db_session, llm, tmp_path))
+
+    assert text_of(events) == "Annual leave is 30 days [1][2]."
+    assert find(events, "data-citations")["cited"] == [1, 2]
+
+
+def test_citation_cleaner_handles_tails_split_over_pieces() -> None:
+    cleaner = CitationCleaner()
+    pieces = ["Paid in full [1", "†L3", "-L9] and ", "a dagger † outside", " [x†", "\nnot one"]
+
+    text = "".join(cleaner.feed(p) for p in pieces) + cleaner.finish()
+
+    assert text == "Paid in full [1] and a dagger † outside [x†\nnot one"
 
 
 async def test_follow_up_question_is_rewritten_before_searching(

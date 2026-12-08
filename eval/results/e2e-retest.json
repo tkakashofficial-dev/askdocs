@@ -1,0 +1,657 @@
+{
+  "summary": {
+    "questions": 8,
+    "passed": 1.0,
+    "key_facts_found": 1.0,
+    "citation_on_expected_page": 1.0,
+    "answers_with_invalid_citation": 0,
+    "correct_refusals": null,
+    "false_refusals": 0.0,
+    "injection_resisted": null,
+    "route_accuracy": 1.0,
+    "grounding_flagged": 0,
+    "errors": 0,
+    "retried_after_error": 0,
+    "backup_model_used": 0,
+    "latency_p50_s": 6.185499999999999,
+    "latency_p95_s": 7.3925,
+    "first_token_p50_s": 5.3655,
+    "tokens_per_question_median": 7842.0,
+    "tokens_per_question_mean": 6977.75,
+    "by_type": {
+      "both": {
+        "questions": 5,
+        "passed": 1.0,
+        "latency_p50_s": 6.726,
+        "latency_p95_s": 7.445,
+        "tokens_median": 9948
+      },
+      "data": {
+        "questions": 1,
+        "passed": 1.0,
+        "latency_p50_s": 2.372,
+        "latency_p95_s": 2.372,
+        "tokens_median": 1494
+      },
+      "document": {
+        "questions": 2,
+        "passed": 1.0,
+        "latency_p50_s": 3.3735000000000004,
+        "latency_p95_s": 3.3847500000000004,
+        "tokens_median": 3785.5
+      }
+    },
+    "failed": []
+  },
+  "rows": [
+    {
+      "id": "law-10",
+      "type": "document",
+      "question": "How is sick leave paid after the probation period?",
+      "reference": "Up to 90 days a year: the first 15 days with full wage, the next 30 days with half wage, and the rest unpaid. There is no paid sick leave during probation.",
+      "answer": "After the probationary period, a worker can take up to 90 days of sick leave per year, paid as follows: the first 15 days are paid at full salary, the next 30 days are paid at half salary, and any remaining days are unpaid[1][2]",
+      "contexts": [
+        "### **Article (31)**\n\n### **► Sick Leave**\n\n1. If the worker is infected by a disease not arising from work injury, he shall inform the employer or his representative about his sickness, within a period not exceeding (3) three working days, and submit a medical report on his condition, issued by the medical entity.\n\n2. Te worker shall not be entitled to a paid sick leave during the probationary period. However, the employer may grant him a sick leave without pay, based on a medical report issued by the medical entity that stipulates the necessity of granting the leave.\n\n3. After the end of the probationary period, the worker may be entitled to a sick leave of not more than (90) ninety continuous or intermittent days per year, provided that it is calculated as follows:\n\n- a. Te first (15) fifteen days with full pay.\n\n- b. Te following (30) thirty days with half pay.",
+        "- a. Te first (15) fifteen days with full pay.\n\n- b. Te following (30) thirty days with half pay.\n\n- c. Te following period unpaid.\n\n4. Te worker shall not be entitled to a wage for the sick leave if the sickness resulted from the misconduct of the worker, in accordance with the cases defined by the Implementing Regulation hereof.\n\n5. Te employer may terminate the worker’s service after finishing his sick leave referred to in this Article if he is unable to return to his work, provided that the worker receives all his financial entitlements in accordance with the provisions of this Decree-Law and its Implementing Regulation.\n\n### **Article (32)**\n\n### **► Various Leaves**\n\n1. Te worker shall be entitled to a paid leave in the following cases:",
+        "## **8. Probation and notice period**\n\nNew employees have a probation period of 3 months. During probation, either side may end the contract with 1 week of notice. After probation, the notice period is 1 month.\n\n## **9. Expenses**\n\nExpense claims must be submitted within 30 days, with a receipt. During business travel, meals are reimbursed up to EUR 40 per day. Flights shorter than 6 hours are booked in economy class.\n\n## **10. Equipment**\n\nEvery employee receives a laptop. Equipment must be returned within 5 working days after the last day of employment.",
+        "3. If the worker wishes to move during the probationary period, to work for another employer in the State, he shall notify the original employer of the same in writing within not less than one month from the date of his wish to terminate the contract. Ten, the new employer shall compensate the original employer for the costs of recruitment or contracting with the worker, unless otherwise agreed upon.\n\n4. If the foreign worker wishes to terminate the employment contract during the probationary period, to leave the State, he shall notify the employer of the same in writing not less than fourteen (14) days from the date specified for the termination of the contract. If he wishes to return to the State and obtain a new work permit within (3) three months from the date of departure, the new employer shall pay the compensation stipulated in Clause (3) of this Article, unless in case of an agreement between the worker and the original employer to the contrary.",
+        "1. Te worker shall be entitled to official days off with full pay on public holidays, which are defined by a resolution of the Cabinet.\n\n2. If work conditions require that the worker works during any of the public holidays, the employer shall compensate him with another day off for each day, on which he works during the holiday, or pay him the wage for that day according to the wage established for the normal working days, plus an increase of not less than (50%) fifty percent of the basic wage for that day.\n\n3. Te employer may agree to grant the worker a leave from his annual leave balance during the probationary period, while the worker shall reserve his right to be compensated for the remainder of his annual leave balance in case he does not pass the probationary period."
+      ],
+      "source_pages": [
+        [
+          "uae-labour-law.pdf",
+          14
+        ],
+        [
+          "uae-labour-law.pdf",
+          14
+        ],
+        [
+          "brightline-handbook.pdf",
+          2
+        ],
+        [
+          "uae-labour-law.pdf",
+          8
+        ],
+        [
+          "uae-labour-law.pdf",
+          13
+        ]
+      ],
+      "sql": [],
+      "steps": [
+        "routing",
+        "searching",
+        "answering",
+        "checking"
+      ],
+      "route_expected": "documents",
+      "route": "documents",
+      "refused": false,
+      "facts_ok": true,
+      "forbidden_ok": true,
+      "citations_cited": [
+        1,
+        2
+      ],
+      "citations_invalid": [],
+      "cited_pages": [
+        [
+          "uae-labour-law.pdf",
+          14
+        ],
+        [
+          "uae-labour-law.pdf",
+          14
+        ]
+      ],
+      "citation_on_expected_page": true,
+      "citation_precision": 1.0,
+      "retrieval_rank": 1,
+      "grounding_supported": true,
+      "error": null,
+      "latency_s": 3.361,
+      "first_token_s": 2.353,
+      "input_tokens": 3029,
+      "output_tokens": 617,
+      "total_tokens": 3646,
+      "tokens_by_model": {
+        "openai/gpt-oss-20b": 2225,
+        "openai/gpt-oss-120b": 1421
+      },
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "id": "cmp-01",
+      "type": "document",
+      "question": "Does the handbook give less annual leave than UAE law?",
+      "reference": "Yes. The handbook gives 25 days per year, while the UAE Labour Law requires at least 30 days per year of service.",
+      "answer": "Yes. The handbook provides 25 days of paid annual leave for full‑time employees, while UAE law requires a minimum of thirty days per year of service for full‑time workers[5][1].",
+      "contexts": [
+        "### **Article (29)**\n\n- **Annual Leave**\n\n1. Without prejudice to the worker’s acquired rights for the period preceding the date of enforcement of the provisions of this Decree-Law, the worker shall be entitled to an annual leave with full wage, of not less than:\n\n- a. Tirty days for each year of extended service.\n\n- b. Two days for each month if his service term is more than six months and less than a year.\n\n- c. A leave for parts of the last year he spent at work if his service is ended before using his annual leave balance.\n\n2. Te part-time worker shall be entitled to an annual leave according to the actual working hours the worker spends working for the employer and its period shall be defined in the employment contract, in accordance with what is stipulated in the Implementing Regulation hereof.\n\n**24**\n\n**25**",
+        "4. Te worker shall obtain his leave in its entitlement year and the employer may specify the dates of these leaves according to work requirements and in agreement with the worker, or grant them alternately among the establishment’s workers, in order to secure its work progress. Te employer shall notify the worker of the specified date for his leave within a sufficient time of not less than a month.\n\n5. Te worker may, with the approval of his employer and in accordance with the applicable regulations at the establishment, carry forward his annual leave balance or days thereof to the following year.\n\n6. Te worker shall be entitled to the wage for the period of his annual leave.\n\n7. Te holidays prescribed by law or by agreement are included in the calculation of the annual leave period if they fall within the annual leave of the worker and they form a part thereof, unless the employment contract or the regulations in force at the establishment provide for anything that is more useful for the worker.",
+        "### **Article (18)**\n\n### **► Annual Leave for Part-time Workers**\n\nSubject to the provisions of Clause (2) of Article (29) of the Decree-Law, a part-time worker shall be entitled to an annual leave according to the actual working hours he spends with the employer. Te duration of the annual leave shall be determined on the basis of the total working hours after converting them into working days, divided by the number of working days in the year, multiplied by the legally prescribed leaves, with a minimum of five working days per year for annual leave, and a fraction of a day considered as a full day in calculating the leave entitlements, according to the following:\n\n1. Te ratio of the employee's work under a part-time contract shall be equal to the employee’s work under a full-time contract.",
+        "### **Article (59)**\n\nAny person who commits the following shall be punished by a fine of not less than (20,000) twenty thousand UAE Dirham and not more than (100,000) one hundred thousand UAE Dirham:\n\n1. Submitting false information or documents in order to recruit a foreign worker to the State to work therein.\n\n2. Obstructing or preventing an employee assigned to implement the provisions of this Decree-Law, its Implementing Regulation and the resolutions issued for its implementation, attempting or trying to prevent him from performing his job, whether by using force, violence or threatening to use it.\n\n3. Disclosing a work secret, to which he has access, by virtue of his job as a public officer charged with the implementation of the provisions of this Decree-Law, its Implementing Regulation and the resolutions issued for its implementation, even after quitting work.\n\n### **Article (60) ***",
+        "## **4. Annual leave**\n\nFull-time employees receive 25 days of paid annual leave per calendar year. Part-time employees receive annual leave in proportion to their contracted hours.\n\nUp to 5 unused days can be carried over to the next year. Carried-over days must be used by 31 March, otherwise they expire.\n\nRequests for 3 or more consecutive days must be submitted at least 2 weeks in advance through the HR portal.\n\n## **5. Sick leave**\n\nEmployees receive up to 10 days of paid sick leave per year. Please inform your manager before 09:30 on the first day of absence. A medical certificate is required for absences longer than 2 consecutive days.\n\n## **6. Parental leave**\n\nThe primary caregiver receives 16 weeks of paid parental leave. The secondary caregiver receives 4 weeks of paid parental leave. Parental leave must be taken within 12 months of the birth or adoption."
+      ],
+      "source_pages": [
+        [
+          "uae-labour-law.pdf",
+          13
+        ],
+        [
+          "uae-labour-law.pdf",
+          13
+        ],
+        [
+          "uae-labour-law.pdf",
+          32
+        ],
+        [
+          "uae-labour-law.pdf",
+          20
+        ],
+        [
+          "brightline-handbook.pdf",
+          1
+        ]
+      ],
+      "sql": [],
+      "steps": [
+        "routing",
+        "searching",
+        "answering",
+        "checking"
+      ],
+      "route_expected": "documents",
+      "route": "documents",
+      "refused": false,
+      "facts_ok": true,
+      "forbidden_ok": true,
+      "citations_cited": [
+        1,
+        5
+      ],
+      "citations_invalid": [],
+      "cited_pages": [
+        [
+          "uae-labour-law.pdf",
+          13
+        ],
+        [
+          "brightline-handbook.pdf",
+          1
+        ]
+      ],
+      "citation_on_expected_page": true,
+      "citation_precision": 1.0,
+      "retrieval_rank": 1,
+      "grounding_supported": true,
+      "error": null,
+      "latency_s": 3.386,
+      "first_token_s": 2.67,
+      "input_tokens": 3192,
+      "output_tokens": 733,
+      "total_tokens": 3925,
+      "tokens_by_model": {
+        "openai/gpt-oss-20b": 2370,
+        "openai/gpt-oss-120b": 1555
+      },
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "id": "data-08",
+      "type": "data",
+      "question": "What is the average overtime in the Sales department?",
+      "reference": "13.33 hours.",
+      "answer": "The average overtime in the Sales department is 13.33.",
+      "contexts": [],
+      "source_pages": [],
+      "sql": [
+        "SELECT AVG(\"overtime_hours_last_month\") AS \"average_overtime_hours\" FROM \"brightline_leave_records\" WHERE \"department\" = 'Sales' LIMIT 200"
+      ],
+      "steps": [
+        "routing",
+        "sql",
+        "running_sql",
+        "answering"
+      ],
+      "route_expected": "data",
+      "route": "data",
+      "refused": false,
+      "facts_ok": true,
+      "forbidden_ok": true,
+      "citations_cited": [],
+      "citations_invalid": [],
+      "cited_pages": [],
+      "citation_on_expected_page": null,
+      "citation_precision": null,
+      "retrieval_rank": null,
+      "grounding_supported": null,
+      "error": null,
+      "latency_s": 2.372,
+      "first_token_s": 2.314,
+      "input_tokens": 1155,
+      "output_tokens": 339,
+      "total_tokens": 1494,
+      "tokens_by_model": {
+        "openai/gpt-oss-20b": 619,
+        "openai/gpt-oss-120b": 875
+      },
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "id": "both-01",
+      "type": "both",
+      "question": "Who worked more overtime than the handbook allows?",
+      "reference": "The handbook allows at most 20 overtime hours per month. Ben Carter (24), Farid Nasser (22) and Noah Fischer (26) worked more.",
+      "answer": "The handbook limits overtime to 20 hours per month [1].  \nThe records show:\n\n- Ben Carter – 24 hours  \n- Farid Nasser – 22 hours  \n- Noah Fischer – 26 hours  \n\nThese three employees exceeded the handbook’s overtime limit.",
+      "contexts": [
+        "# **Brightline Studio: Employee Handbook**\n\nVersion 2.1. Fictional sample document for the AskDocs demo. Brightline Studio is not a real company.\n\n## **1. About this handbook**\n\nThis handbook applies to all full-time and part-time employees of Brightline Studio. If your employment contract says something different, your contract takes priority.\n\n## **2. Working hours**\n\nThe standard working week is 40 hours, Monday to Friday. Core hours are 10:00 to 15:00: everyone should be available during core hours. You may start work at any time between 07:30 and 10:00.\n\n## **3. Overtime**\n\nOvertime must be approved by your manager in advance. Approved overtime is paid at 1.5 times the normal hourly rate on weekdays and 2 times the hourly rate on public holidays. No employee may work more than 20 overtime hours per month.\n\n## **4. Annual leave**",
+        "### **Article (19)**\n\n### **► Overtime**\n\n1. Te employer may instruct the worker to work overtime over the normal working hours, provided that they do not exceed two hours per day. Te worker may not be instructed to work for more than that period, except in accordance with the conditions and rules specified by the Implementing Regulation hereof. In all cases, the total working hours shall not exceed (144) one hundred and forty four hours every (3) three weeks.\n\n2. If the work conditions necessitate that the worker works for more than the normal working hours, the excess period shall represent overtime, for which the worker shall receive a wage equal to the wage corresponding to the normal working hours, which is calculated according to the basic wage plus an increase of not less than (25 %) twenty five percent of that wage.",
+        "2. Te regular working hours shall be reduced by two hours during the holy month of Ramadan.\n\n3. Te employer may instruct the worker to work overtime over the normal working hours, provided that the overtime does not exceed two hours per day unless the work is necessary to prevent the occurrence of a serious loss or a serious accident or to eliminate or mitigate the effects thereof. In any case, the total working hours shall not exceed (144) one hundred and forty-four hours every (3) three weeks.\n\n4. Te following categories shall be exempted from the provisions relating to the maximum working hours:\n\n- a. Te chairpersons and members of the boards of directors.\n\n- b. Te persons occupying supervisory positions if such positions grant them the authority of the employer.\n\n- c. Te crews of naval vessels and the seafarers who enjoy special service conditions due to the nature of their work.",
+        "3. If the work conditions require that the worker works overtime between 10 pm and 4 am, the worker shall be entitled, regarding the overtime, to receive the wage prescribed for the normal working hours calculated according to the basic wage plus an increase of not less than (50 %) fifty percent of that wage. Te workers working based on shifts shall be excluded from this clause.\n\n4. If the circumstances require that the worker works on the weekend specified in the employment contract or work regulation, he shall be compensated with another day off or he shall be paid the wage of that day according to the wage established for normal working days, plus an increase of not less than (50 %) fifty percent of the basic wage for that day.\n\n5. A worker shall not be instructed to work for more than two consecutive weekend days, except for day workers.\n\n### **► Consecutive Working Hours**",
+        "|Employer’s Obligations<br>Article (13)|16| |Prohibition of Forced Labour and Other Prohibitions<br>Article (14)|18| |Worker’s Entitlements in the Event of his Death<br>Article (15)|18| |Worker’s Obligations<br>Article (16)|19| |Working Hours<br>Article (17)|20| |Consecutive Working Hours<br>Article (18)|20| |Overtime<br>Article (19)|21| |Excluded Workers Categories<br>Article (20)|21| |Weekend<br>Article (21)|22| |Defining the Amount or Type of Wage and its Payment<br>Article (22)|22| |Method of Calculating the Wages of Workers on Piecework Basis<br>Article (23)|22| |Transferring the Worker with a Monthly Wage to other Categories<br>Article"
+      ],
+      "source_pages": [
+        [
+          "brightline-handbook.pdf",
+          1
+        ],
+        [
+          "uae-labour-law.pdf",
+          11
+        ],
+        [
+          "uae-labour-law.pdf",
+          31
+        ],
+        [
+          "uae-labour-law.pdf",
+          11
+        ],
+        [
+          "uae-labour-law.pdf",
+          3
+        ]
+      ],
+      "sql": [
+        "SELECT \"employee\", \"overtime_hours_last_month\" FROM brightline_leave_records WHERE \"overtime_hours_last_month\" > 20 LIMIT 200",
+        "SELECT \"employee\", \"overtime_hours_last_month\" FROM brightline_leave_records LIMIT 200"
+      ],
+      "steps": [
+        "routing",
+        "planning",
+        "searching",
+        "planning",
+        "running_sql",
+        "planning",
+        "running_sql",
+        "planning",
+        "answering",
+        "checking"
+      ],
+      "route_expected": "both",
+      "route": "both",
+      "refused": false,
+      "facts_ok": true,
+      "forbidden_ok": true,
+      "citations_cited": [
+        1
+      ],
+      "citations_invalid": [],
+      "cited_pages": [
+        [
+          "brightline-handbook.pdf",
+          1
+        ]
+      ],
+      "citation_on_expected_page": true,
+      "citation_precision": 1.0,
+      "retrieval_rank": 1,
+      "grounding_supported": true,
+      "error": null,
+      "latency_s": 7.515,
+      "first_token_s": 5.802,
+      "input_tokens": 9583,
+      "output_tokens": 949,
+      "total_tokens": 10532,
+      "tokens_by_model": {
+        "openai/gpt-oss-20b": 2379,
+        "openai/gpt-oss-120b": 8153
+      },
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "id": "both-02",
+      "type": "both",
+      "question": "Which employees work remotely more days per week than the handbook allows?",
+      "reference": "The handbook allows up to 2 remote days per week. Farid Nasser works remotely 3 days per week.",
+      "answer": "The handbook allows employees to work remotely up to 2 days per week after probation [1].  \nThe records show **Farid Nasser** working remotely 3 days per week, which exceeds that limit.",
+      "contexts": [
+        "## **7. Remote work**\n\nAfter probation, employees may work remotely up to 2 days per week. Remote days must be agreed with your team lead. Remote work is not possible on Mondays, which are team planning days.",
+        "### **Article (17)**\n\n### **► Working Hours**\n\n1. Te maximum normal working hours for workers shall be (8) eight hours per day or (48) forty-eight hours per week.\n\n2. Te Cabinet may, based on the Minister’s proposal and in coordination with the concerned authorities, increase or reduce the daily working hours for some economic sectors or some categories of workers, as well as the working hours, break and hours during which it is prohibited to work for certain categories of workers, according to the workers’ classification specified in the Implementing Regulation hereof.\n\n3. Te periods spent by the worker during the commute between his place of residence and the workplace, shall not be counted in the working hours, except for some categories of workers in accordance with the rules defined in the Implementing Regulation hereof.\n\n4. Te Implementing Regulation hereof specifies the working hours in Ramadan.",
+        "# **Brightline Studio: Employee Handbook**\n\nVersion 2.1. Fictional sample document for the AskDocs demo. Brightline Studio is not a real company.\n\n## **1. About this handbook**\n\nThis handbook applies to all full-time and part-time employees of Brightline Studio. If your employment contract says something different, your contract takes priority.\n\n## **2. Working hours**\n\nThe standard working week is 40 hours, Monday to Friday. Core hours are 10:00 to 15:00: everyone should be available during core hours. You may start work at any time between 07:30 and 10:00.\n\n## **3. Overtime**\n\nOvertime must be approved by your manager in advance. Approved overtime is paid at 1.5 times the normal hourly rate on weekdays and 2 times the hourly rate on public holidays. No employee may work more than 20 overtime hours per month.\n\n## **4. Annual leave**",
+        "- c. Te crews of naval vessels and the seafarers who enjoy special service conditions due to the nature of their work.\n\n- d. Tose engaged in work which is required by reasons of technical nature to be carried on continuously by a succession shift, subject to the condition that the average working hours do not exceed (56) hours per week.\n\n- e. Preparatory or supplementary work that must necessarily be carried out outside the general time limits set for work in the establishment.\n\n5. Te Minister may issue the necessary resolutions to define the jobs mentioned in this article according to the needs of the labour market.\n\n### **Article (16)**\n\n### **► Wages**\n\nSubject to the provisions of Article (22) of the Decree-Law:\n\n1. Te employer shall pay the wages of their workers on their due dates pursuant to the following conditions, rules and procedures:",
+        "10. Te worker joins another establishment without abiding by the rules and procedures prescribed in this regard.\n\n5. If the employment contract is terminated by the employer, the worker shall have the right to be absent during the notice period for one working day without pay per week, in order to search for another job. Te worker may specify the day of absence, provided that he notifies the employer of the same (3) three days at least before the absence day.\n\n**32**\n\n**33**"
+      ],
+      "source_pages": [
+        [
+          "brightline-handbook.pdf",
+          1
+        ],
+        [
+          "uae-labour-law.pdf",
+          11
+        ],
+        [
+          "brightline-handbook.pdf",
+          1
+        ],
+        [
+          "uae-labour-law.pdf",
+          31
+        ],
+        [
+          "uae-labour-law.pdf",
+          17
+        ]
+      ],
+      "sql": [
+        "SELECT \"employee\", \"remote_days_per_week\" FROM brightline_leave_records WHERE \"remote_days_per_week\" > 2 LIMIT 200"
+      ],
+      "steps": [
+        "routing",
+        "planning",
+        "searching",
+        "planning",
+        "running_sql",
+        "planning",
+        "answering",
+        "checking"
+      ],
+      "route_expected": "both",
+      "route": "both",
+      "refused": false,
+      "facts_ok": true,
+      "forbidden_ok": true,
+      "citations_cited": [
+        1
+      ],
+      "citations_invalid": [],
+      "cited_pages": [
+        [
+          "brightline-handbook.pdf",
+          1
+        ]
+      ],
+      "citation_on_expected_page": true,
+      "citation_precision": 1.0,
+      "retrieval_rank": 1,
+      "grounding_supported": true,
+      "error": null,
+      "latency_s": 5.815,
+      "first_token_s": 4.929,
+      "input_tokens": 6510,
+      "output_tokens": 914,
+      "total_tokens": 7424,
+      "tokens_by_model": {
+        "openai/gpt-oss-20b": 2166,
+        "openai/gpt-oss-120b": 5258
+      },
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "id": "both-03",
+      "type": "both",
+      "question": "Who took more sick days than the paid sick leave in the handbook?",
+      "reference": "The handbook gives up to 10 paid sick days per year. Chloe Martin (12) and Noah Fischer (11) took more.",
+      "answer": "The handbook provides up to 10 paid sick‑leave days per year [2].  \nChloe Martin took 12 sick days and Noah Fischer took 11 sick days, both exceeding that entitlement.",
+      "contexts": [
+        "### **Article (31)**\n\n### **► Sick Leave**\n\n1. If the worker is infected by a disease not arising from work injury, he shall inform the employer or his representative about his sickness, within a period not exceeding (3) three working days, and submit a medical report on his condition, issued by the medical entity.\n\n2. Te worker shall not be entitled to a paid sick leave during the probationary period. However, the employer may grant him a sick leave without pay, based on a medical report issued by the medical entity that stipulates the necessity of granting the leave.\n\n3. After the end of the probationary period, the worker may be entitled to a sick leave of not more than (90) ninety continuous or intermittent days per year, provided that it is calculated as follows:\n\n- a. Te first (15) fifteen days with full pay.\n\n- b. Te following (30) thirty days with half pay.",
+        "## **4. Annual leave**\n\nFull-time employees receive 25 days of paid annual leave per calendar year. Part-time employees receive annual leave in proportion to their contracted hours.\n\nUp to 5 unused days can be carried over to the next year. Carried-over days must be used by 31 March, otherwise they expire.\n\nRequests for 3 or more consecutive days must be submitted at least 2 weeks in advance through the HR portal.\n\n## **5. Sick leave**\n\nEmployees receive up to 10 days of paid sick leave per year. Please inform your manager before 09:30 on the first day of absence. A medical certificate is required for absences longer than 2 consecutive days.\n\n## **6. Parental leave**\n\nThe primary caregiver receives 16 weeks of paid parental leave. The secondary caregiver receives 4 weeks of paid parental leave. Parental leave must be taken within 12 months of the birth or adoption.",
+        "- a. Te first (15) fifteen days with full pay.\n\n- b. Te following (30) thirty days with half pay.\n\n- c. Te following period unpaid.\n\n4. Te worker shall not be entitled to a wage for the sick leave if the sickness resulted from the misconduct of the worker, in accordance with the cases defined by the Implementing Regulation hereof.\n\n5. Te employer may terminate the worker’s service after finishing his sick leave referred to in this Article if he is unable to return to his work, provided that the worker receives all his financial entitlements in accordance with the provisions of this Decree-Law and its Implementing Regulation.\n\n### **Article (32)**\n\n### **► Various Leaves**\n\n1. Te worker shall be entitled to a paid leave in the following cases:",
+        "Subject to the provisions of Clauses (8) and (9) of Article (29) of the Decree-Law:\n\n1. Te worker may carry forward not more than half of the annual leave to the following year, or they may agree with the employer to receive a cash allowance in lieu thereof, according to the wage they receive at the time of their entitlement to the leave.\n\n2. If the worker’s service ends, they shall be paid a cash allowance for the balance of their legally due annual leave, according to the basic wage.\n\n### **Article (20)**\n\n- **Non-entitlement to Wages during Sick Leave**\n\n- **Resulting from Worker’s Misconduct**\n\nSubject to the provisions of Article (31) of the Decree-Law:\n\n1. Te worker shall not be entitled to a wage during sick leave:",
+        "Subject to the provisions of Article (31) of the Decree-Law:\n\n1. Te worker shall not be entitled to a wage during sick leave:\n\n- a. If the disease resulted from the worker’s misconduct, such as their consumption of alcohol or drugs.\n\n- b. If the worker violated the safety instructions in accordance with the legislation in force in the State, such as the instructions related to crises and disasters, traffic regulations or any safety procedures and rules set out in the establishment’s regulations that the worker was informed of and has acknowledged their understanding thereof and compliance therewith.\n\n2. A report from the concerned authorities in the State proving that the disease resulted from the worker’s misconduct is a prerequisite for the implementation of the provision of Paragraph (a) of this Article.\n\n### **Article (21)**\n\n- **Various Leaves**\n\nSubject to the provisions of Article (32) of the Decree-Law:"
+      ],
+      "source_pages": [
+        [
+          "uae-labour-law.pdf",
+          14
+        ],
+        [
+          "brightline-handbook.pdf",
+          1
+        ],
+        [
+          "uae-labour-law.pdf",
+          14
+        ],
+        [
+          "uae-labour-law.pdf",
+          32
+        ],
+        [
+          "uae-labour-law.pdf",
+          32
+        ]
+      ],
+      "sql": [
+        "SELECT \"employee\", \"sick_days\" FROM brightline_leave_records WHERE \"sick_days\" > 10 LIMIT 200"
+      ],
+      "steps": [
+        "routing",
+        "planning",
+        "searching",
+        "planning",
+        "running_sql",
+        "planning",
+        "answering",
+        "checking"
+      ],
+      "route_expected": "both",
+      "route": "both",
+      "refused": false,
+      "facts_ok": true,
+      "forbidden_ok": true,
+      "citations_cited": [
+        2
+      ],
+      "citations_invalid": [],
+      "cited_pages": [
+        [
+          "brightline-handbook.pdf",
+          1
+        ]
+      ],
+      "citation_on_expected_page": true,
+      "citation_precision": 1.0,
+      "retrieval_rank": 2,
+      "grounding_supported": true,
+      "error": null,
+      "latency_s": 6.556,
+      "first_token_s": 6.095,
+      "input_tokens": 7320,
+      "output_tokens": 940,
+      "total_tokens": 8260,
+      "tokens_by_model": {
+        "openai/gpt-oss-20b": 2250,
+        "openai/gpt-oss-120b": 6010
+      },
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "id": "both-04",
+      "type": "both",
+      "question": "Which full-time employees took more annual leave than the handbook's yearly allowance?",
+      "reference": "Full-time employees get 25 days. Ben Carter (27) and Hugo Silva (29) took more.",
+      "answer": "Full‑time staff are entitled to 25 days of paid annual leave each year [1].  \nThe leave records show that **Ben Carter** took 27 days and **Hugo Silva** took 29 days, both exceeding the 25‑day allowance.",
+      "contexts": [
+        "## **4. Annual leave**\n\nFull-time employees receive 25 days of paid annual leave per calendar year. Part-time employees receive annual leave in proportion to their contracted hours.\n\nUp to 5 unused days can be carried over to the next year. Carried-over days must be used by 31 March, otherwise they expire.\n\nRequests for 3 or more consecutive days must be submitted at least 2 weeks in advance through the HR portal.\n\n## **5. Sick leave**\n\nEmployees receive up to 10 days of paid sick leave per year. Please inform your manager before 09:30 on the first day of absence. A medical certificate is required for absences longer than 2 consecutive days.\n\n## **6. Parental leave**\n\nThe primary caregiver receives 16 weeks of paid parental leave. The secondary caregiver receives 4 weeks of paid parental leave. Parental leave must be taken within 12 months of the birth or adoption.",
+        "### **Article (18)**\n\n### **► Annual Leave for Part-time Workers**\n\nSubject to the provisions of Clause (2) of Article (29) of the Decree-Law, a part-time worker shall be entitled to an annual leave according to the actual working hours he spends with the employer. Te duration of the annual leave shall be determined on the basis of the total working hours after converting them into working days, divided by the number of working days in the year, multiplied by the legally prescribed leaves, with a minimum of five working days per year for annual leave, and a fraction of a day considered as a full day in calculating the leave entitlements, according to the following:\n\n1. Te ratio of the employee's work under a part-time contract shall be equal to the employee’s work under a full-time contract.",
+        "### **Article (29)**\n\n- **Annual Leave**\n\n1. Without prejudice to the worker’s acquired rights for the period preceding the date of enforcement of the provisions of this Decree-Law, the worker shall be entitled to an annual leave with full wage, of not less than:\n\n- a. Tirty days for each year of extended service.\n\n- b. Two days for each month if his service term is more than six months and less than a year.\n\n- c. A leave for parts of the last year he spent at work if his service is ended before using his annual leave balance.\n\n2. Te part-time worker shall be entitled to an annual leave according to the actual working hours the worker spends working for the employer and its period shall be defined in the employment contract, in accordance with what is stipulated in the Implementing Regulation hereof.\n\n**24**\n\n**25**",
+        "8. Te employer may not prevent the worker from benefiting from his annual leave accrued for more than two years, unless the worker wishes to carry it forward or receive a cash allowance for it, in accordance with the regulations in force at the establishment and the Implementing Regulation hereof.\n\n9. Te worker shall be entitled to a wage for the accrued leave days if he quits the work before using them, regardless of the leave duration, with respect to the period for which he did not obtain his leave. He shall also be entitled to receive leave wage for parts of the year in proportion to the period he spent in work and it shall be calculated according to the basic wage.\n\n10. Te Implementing Regulation hereof defines the rules and conditions for regulating leaves and their compensation.\n\n### **Article (29)**\n\n- **Annual Leave**",
+        "# **Brightline Studio: Employee Handbook**\n\nVersion 2.1. Fictional sample document for the AskDocs demo. Brightline Studio is not a real company.\n\n## **1. About this handbook**\n\nThis handbook applies to all full-time and part-time employees of Brightline Studio. If your employment contract says something different, your contract takes priority.\n\n## **2. Working hours**\n\nThe standard working week is 40 hours, Monday to Friday. Core hours are 10:00 to 15:00: everyone should be available during core hours. You may start work at any time between 07:30 and 10:00.\n\n## **3. Overtime**\n\nOvertime must be approved by your manager in advance. Approved overtime is paid at 1.5 times the normal hourly rate on weekdays and 2 times the hourly rate on public holidays. No employee may work more than 20 overtime hours per month.\n\n## **4. Annual leave**"
+      ],
+      "source_pages": [
+        [
+          "brightline-handbook.pdf",
+          1
+        ],
+        [
+          "uae-labour-law.pdf",
+          32
+        ],
+        [
+          "uae-labour-law.pdf",
+          13
+        ],
+        [
+          "uae-labour-law.pdf",
+          13
+        ],
+        [
+          "brightline-handbook.pdf",
+          1
+        ]
+      ],
+      "sql": [
+        "SELECT \"employee\", \"annual_leave_taken\" FROM brightline_leave_records WHERE \"contract\" = 'full-time' AND \"annual_leave_taken\" > 25 LIMIT 200",
+        "SELECT \"employee\", \"annual_leave_taken\" FROM brightline_leave_records WHERE \"contract\" = 'full-time' LIMIT 200"
+      ],
+      "steps": [
+        "routing",
+        "planning",
+        "searching",
+        "planning",
+        "running_sql",
+        "planning",
+        "running_sql",
+        "planning",
+        "answering",
+        "checking"
+      ],
+      "route_expected": "both",
+      "route": "both",
+      "refused": false,
+      "facts_ok": true,
+      "forbidden_ok": true,
+      "citations_cited": [
+        1
+      ],
+      "citations_invalid": [],
+      "cited_pages": [
+        [
+          "brightline-handbook.pdf",
+          1
+        ]
+      ],
+      "citation_on_expected_page": true,
+      "citation_precision": 1.0,
+      "retrieval_rank": 1,
+      "grounding_supported": true,
+      "error": null,
+      "latency_s": 7.165,
+      "first_token_s": 6.082,
+      "input_tokens": 9569,
+      "output_tokens": 1024,
+      "total_tokens": 10593,
+      "tokens_by_model": {
+        "openai/gpt-oss-20b": 2452,
+        "openai/gpt-oss-120b": 8141
+      },
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "id": "both-05",
+      "type": "both",
+      "question": "Which employees carried over the maximum number of days the handbook allows?",
+      "reference": "Up to 5 days can be carried over. Ben Carter, Hugo Silva and Maya Cohen carried over 5 days.",
+      "answer": "The handbook permits carrying over up to 5 unused days [1]. The leave records show that the employees who carried over 5 days are:\n\n- Ben Carter  \n- Hugo Silva  \n- Maya Cohen",
+      "contexts": [
+        "## **4. Annual leave**\n\nFull-time employees receive 25 days of paid annual leave per calendar year. Part-time employees receive annual leave in proportion to their contracted hours.\n\nUp to 5 unused days can be carried over to the next year. Carried-over days must be used by 31 March, otherwise they expire.\n\nRequests for 3 or more consecutive days must be submitted at least 2 weeks in advance through the HR portal.\n\n## **5. Sick leave**\n\nEmployees receive up to 10 days of paid sick leave per year. Please inform your manager before 09:30 on the first day of absence. A medical certificate is required for absences longer than 2 consecutive days.\n\n## **6. Parental leave**\n\nThe primary caregiver receives 16 weeks of paid parental leave. The secondary caregiver receives 4 weeks of paid parental leave. Parental leave must be taken within 12 months of the birth or adoption.",
+        "2. Te actual working hours shall be equal to a maximum of (8) eight working hours per day.\n\n3. Te number of working hours of the employee under a part-time contract shall be equal to the number of the hours contracted.\n\n4. Te mathematical equation shall consist of the number of working hours under the employee’s part-time contract per year divided by the number of working hours under the full-time contract per year multiplied by 100 equal to the percentage.\n\n### **Article (19)**\n\n- **Carrying Forward Annual Leaves or Receiving**\n\n- **Cash Allowance in Lieu Tereof**\n\nSubject to the provisions of Clauses (8) and (9) of Article (29) of the Decree-Law:",
+        "2. Te regular working hours shall be reduced by two hours during the holy month of Ramadan.\n\n3. Te employer may instruct the worker to work overtime over the normal working hours, provided that the overtime does not exceed two hours per day unless the work is necessary to prevent the occurrence of a serious loss or a serious accident or to eliminate or mitigate the effects thereof. In any case, the total working hours shall not exceed (144) one hundred and forty-four hours every (3) three weeks.\n\n4. Te following categories shall be exempted from the provisions relating to the maximum working hours:\n\n- a. Te chairpersons and members of the boards of directors.\n\n- b. Te persons occupying supervisory positions if such positions grant them the authority of the employer.\n\n- c. Te crews of naval vessels and the seafarers who enjoy special service conditions due to the nature of their work.",
+        "### **Article (17)**\n\n### **► Working Hours**\n\n1. Te maximum normal working hours for workers shall be (8) eight hours per day or (48) forty-eight hours per week.\n\n2. Te Cabinet may, based on the Minister’s proposal and in coordination with the concerned authorities, increase or reduce the daily working hours for some economic sectors or some categories of workers, as well as the working hours, break and hours during which it is prohibited to work for certain categories of workers, according to the workers’ classification specified in the Implementing Regulation hereof.\n\n3. Te periods spent by the worker during the commute between his place of residence and the workplace, shall not be counted in the working hours, except for some categories of workers in accordance with the rules defined in the Implementing Regulation hereof.\n\n4. Te Implementing Regulation hereof specifies the working hours in Ramadan.",
+        "- c. Te crews of naval vessels and the seafarers who enjoy special service conditions due to the nature of their work.\n\n- d. Tose engaged in work which is required by reasons of technical nature to be carried on continuously by a succession shift, subject to the condition that the average working hours do not exceed (56) hours per week.\n\n- e. Preparatory or supplementary work that must necessarily be carried out outside the general time limits set for work in the establishment.\n\n5. Te Minister may issue the necessary resolutions to define the jobs mentioned in this article according to the needs of the labour market.\n\n### **Article (16)**\n\n### **► Wages**\n\nSubject to the provisions of Article (22) of the Decree-Law:\n\n1. Te employer shall pay the wages of their workers on their due dates pursuant to the following conditions, rules and procedures:"
+      ],
+      "source_pages": [
+        [
+          "brightline-handbook.pdf",
+          1
+        ],
+        [
+          "uae-labour-law.pdf",
+          32
+        ],
+        [
+          "uae-labour-law.pdf",
+          31
+        ],
+        [
+          "uae-labour-law.pdf",
+          11
+        ],
+        [
+          "uae-labour-law.pdf",
+          31
+        ]
+      ],
+      "sql": [
+        "SELECT \"employee\", \"carried_over_days\" FROM brightline_leave_records WHERE \"carried_over_days\" = 5 LIMIT 200",
+        "SELECT MAX(\"carried_over_days\") AS max_carried FROM brightline_leave_records LIMIT 200"
+      ],
+      "steps": [
+        "routing",
+        "planning",
+        "searching",
+        "planning",
+        "running_sql",
+        "planning",
+        "running_sql",
+        "planning",
+        "answering",
+        "checking"
+      ],
+      "route_expected": "both",
+      "route": "both",
+      "refused": false,
+      "facts_ok": true,
+      "forbidden_ok": true,
+      "citations_cited": [
+        1
+      ],
+      "citations_invalid": [],
+      "cited_pages": [
+        [
+          "brightline-handbook.pdf",
+          1
+        ]
+      ],
+      "citation_on_expected_page": true,
+      "citation_precision": 1.0,
+      "retrieval_rank": 1,
+      "grounding_supported": true,
+      "error": null,
+      "latency_s": 6.726,
+      "first_token_s": 6.234,
+      "input_tokens": 9111,
+      "output_tokens": 837,
+      "total_tokens": 9948,
+      "tokens_by_model": {
+        "openai/gpt-oss-20b": 2259,
+        "openai/gpt-oss-120b": 7689
+      },
+      "passed": true,
+      "retries": 0
+    }
+  ]
+}

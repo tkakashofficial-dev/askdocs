@@ -41,7 +41,12 @@ uv run python ../eval/report.py
 ## Method notes
 
 - Fact matching ignores case and typographic spaces; a number must stand alone ("5" does not
-  match "25").
+  match "25"). A decimal may go on with more digits: "13.3" matches "13.33". (The first version
+  could not match decimals at all; `e2e_eval.py --rescore e2e.json` scored the saved answers
+  again after the fix, without asking the model again.)
+- After a full run, the questions that failed are fixed and asked again with
+  `--only <ids> --out e2e-retest.json`. The README shows that re-test separately: it is a small
+  sample, not a new full run.
 - A run that ends in a network or provider error is retried up to twice; the count is saved
   (`retried_after_error`).
 - Latency is measured per question without throttling; the pause for the free-tier token limit

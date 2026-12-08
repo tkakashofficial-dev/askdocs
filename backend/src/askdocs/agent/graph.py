@@ -189,6 +189,53 @@ def _refuse(runtime: Runtime[AgentContext]) -> AgentState:
 _CITATION_BRACKETS = str.maketrans(
     {chr(0x3010): "[", chr(0x3011): "]", chr(0xFF3B): "[", chr(0xFF3D): "]"}
 )
+_DAGGER = "†"
+# A dagger with no closing bracket within this many characters was not a citation.
+_MAX_CITATION_TAIL = 24
+
+
+class CitationCleaner:
+    """Normalises citations while the answer streams: 【1】 -> [1] and [1†L3-L9] -> [1].
+
+    gpt-oss sometimes adds its own source-and-line tail after the number ("[1†L3-L9]"). The
+    end-to-end eval caught it: a correct answer counted as uncited, because the citation check
+    and the UI only read [1]. The tail can arrive split over several pieces, so the cleaner keeps
+    state between pieces: after a dagger inside brackets it holds the text back until "]".
+    """
+
+    def __init__(self) -> None:
+        self._in_brackets = False
+        self._tail: str | None = None  # text held back after a dagger, or None
+
+    def feed(self, piece: str) -> str:
+        out: list[str] = []
+        for ch in piece.translate(_CITATION_BRACKETS):
+            if self._tail is not None:
+                if ch == "]":
+                    self._tail = None
+                    self._in_brackets = False
+                    out.append(ch)
+                elif ch == "\n" or len(self._tail) >= _MAX_CITATION_TAIL:
+                    out.append(_DAGGER + self._tail + ch)  # not a citation tail after all
+                    self._tail = None
+                    self._in_brackets = False
+                else:
+                    self._tail += ch
+                continue
+            if ch == _DAGGER and self._in_brackets:
+                self._tail = ""
+                continue
+            if ch == "[":
+                self._in_brackets = True
+            elif ch in "]\n":
+                self._in_brackets = False
+            out.append(ch)
+        return "".join(out)
+
+    def finish(self) -> str:
+        """Whatever is still held back when the stream ends."""
+        tail, self._tail = self._tail, None
+        return "" if tail is None else _DAGGER + tail
 
 
 async def _stream_answer(runtime: Runtime[AgentContext], messages: Any) -> str:
@@ -196,10 +243,15 @@ async def _stream_answer(runtime: Runtime[AgentContext], messages: Any) -> str:
     write = runtime.stream_writer
     write({"type": "text-start", "id": text_id})
     answer = ""
+    cleaner = CitationCleaner()
     async for piece in runtime.context.llm.stream_text(messages):
-        delta = piece.translate(_CITATION_BRACKETS)
-        answer += delta
-        write({"type": "text-delta", "id": text_id, "delta": delta})
+        delta = cleaner.feed(piece)
+        if delta:
+            answer += delta
+            write({"type": "text-delta", "id": text_id, "delta": delta})
+    if rest := cleaner.finish():
+        answer += rest
+        write({"type": "text-delta", "id": text_id, "delta": rest})
     write({"type": "text-end", "id": text_id})
     return answer
 

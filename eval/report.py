@@ -27,6 +27,18 @@ TYPE_NAMES = {
     "no_answer": "Not in the files",
     "injection": "Prompt injection",
 }
+# What went wrong in the full run and what changed (descriptions; every number comes from the
+# results files).
+FIXES = {
+    "law-10": "Right answer, but gpt-oss wrote its citations as [1†L3-L9], so the check saw no "
+    "citation (and the UI no link). The stream now turns them into [1].",
+    "cmp-01": "A comparison of two files: all 5 passages came from the law, so the model refused. "
+    "Now a file whose best passage ranks in the top 10 keeps at least one slot.",
+    "both-02": "Named the right employee but not the handbook's limit. The answer prompt now asks "
+    "for the limit and the value of each person it names.",
+    "data-08": "Right number (13.333333333333334), but the scorer could not match a decimal; it "
+    "passes after fixing the scorer. Results are now also rounded to 2 decimals for the model.",
+}
 
 
 def _load(name: str) -> Any:
@@ -38,10 +50,50 @@ def _pct(value: float | None) -> str:
     return "n/a" if value is None else f"{value:.0%}"
 
 
+def _retest_section(e2e: Any, retest: Any, summary: dict[str, Any], model: str) -> list[str]:
+    """The questions that failed in the full run, asked again after the fixes."""
+    run_tokens = sum(r["tokens_by_model"].get(model, 0) for r in e2e["rows"])
+    before = {r["id"]: r for r in e2e["rows"]}
+    after = {r["id"]: r for r in retest["rows"]}
+    failed = e2e["summary"]["failed"]
+    fixed = [q for q in FIXES if q in after]
+    others = [r for q, r in after.items() if q not in FIXES]
+    summary["e2e"]["retest"] = {
+        "questions": len(after),
+        "passed": sum(r["passed"] for r in after.values()),
+        "failedInFullRun": failed,
+    }
+    lines = [
+        "#### What the full run found, and the fixes",
+        "",
+        f"After a scoring fix, the full run failed {len(failed)} of {e2e['summary']['questions']} "
+        "questions. Each cause was fixed and the questions were asked again with the same "
+        f"models: a small re-test, not a new full run (one full run used {run_tokens:,} tokens "
+        "of the answer model; Groq's free tier allows 200,000 a day).",
+        "",
+        "| Question | Full run | Re-test | Cause and fix |",
+        "|---|---|---|---|",
+    ]
+    for q in fixed:
+        was = "passed" if before[q]["passed"] else "failed"
+        now = "passed" if after[q]["passed"] else "failed"
+        lines.append(f"| {q} | {was} | {now} | {FIXES[q]} |")
+    if others:
+        ids = ", ".join(r["id"] for r in others)
+        passed = sum(r["passed"] for r in others)
+        lines += [
+            "",
+            f"Regression check in the same re-test: {passed} of {len(others)} other questions "
+            f"still pass ({ids}).",
+        ]
+    return [*lines, ""]
+
+
 def main() -> None:
     settings = get_settings()
     retrieval = _load("retrieval.json")
     e2e = _load("e2e.json")
+    retest = _load("e2e-retest.json")
     ragas = _load("ragas.json")
 
     summary: dict[str, Any] = {
@@ -140,6 +192,8 @@ def main() -> None:
                 f"{t['latencyP50S']:.1f} s | {t['latencyP95S']:.1f} s | {tokens} |"
             )
         md.append("")
+        if retest:
+            md += _retest_section(e2e, retest, summary, settings.groq_model)
 
     if ragas:
         a = ragas["averages"]

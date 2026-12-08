@@ -11,7 +11,7 @@
       "hit_rate": 0.9111111111111111,
       "mrr": 0.7044444444444444,
       "file_recall_multi": 0.0,
-      "search_ms_p50": 21.41509999637492,
+      "search_ms_p50": 26.332699999329634,
       "misses": [
         "law-01",
         "law-03",
@@ -23,7 +23,7 @@
           "id": "law-01",
           "rank": null,
           "recall": 0.0,
-          "ms": 12.258300004759803,
+          "ms": 18.68059999833349,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -51,7 +51,7 @@
           "id": "law-02",
           "rank": 2,
           "recall": 1.0,
-          "ms": 21.227400007774122,
+          "ms": 38.10610000800807,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -79,7 +79,7 @@
           "id": "law-03",
           "rank": null,
           "recall": 0.0,
-          "ms": 23.847100004786626,
+          "ms": 36.36460000416264,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -107,7 +107,7 @@
           "id": "law-04",
           "rank": 1,
           "recall": 1.0,
-          "ms": 21.743900011642836,
+          "ms": 36.69899998931214,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -135,7 +135,7 @@
           "id": "law-05",
           "rank": 1,
           "recall": 1.0,
-          "ms": 22.877600000356324,
+          "ms": 37.771999996039085,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -163,7 +163,7 @@
           "id": "law-06",
           "rank": 1,
           "recall": 1.0,
-          "ms": 21.650499998941086,
+          "ms": 60.684199997922406,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -191,7 +191,7 @@
           "id": "law-07",
           "rank": 1,
           "recall": 1.0,
-          "ms": 60.09289999201428,
+          "ms": 35.72640000493266,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -219,7 +219,7 @@
           "id": "law-08",
           "rank": 1,
           "recall": 1.0,
-          "ms": 62.723200011532754,
+          "ms": 27.334600003086962,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -247,7 +247,7 @@
           "id": "law-09",
           "rank": 1,
           "recall": 1.0,
-          "ms": 22.56469998974353,
+          "ms": 27.040300003136508,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -275,7 +275,7 @@
           "id": "law-10",
           "rank": 1,
           "recall": 1.0,
-          "ms": 18.758999998681247,
+          "ms": 25.53450000414159,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -303,7 +303,7 @@
           "id": "law-11",
           "rank": 3,
           "recall": 1.0,
-          "ms": 64.31139999767765,
+          "ms": 28.553099997225218,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -331,7 +331,7 @@
           "id": "law-12",
           "rank": 3,
           "recall": 1.0,
-          "ms": 41.90389999712352,
+          "ms": 25.330000004032627,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -359,7 +359,7 @@
           "id": "law-13",
           "rank": 3,
           "recall": 1.0,
-          "ms": 24.029399995924905,
+          "ms": 45.24669999955222,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -387,7 +387,7 @@
           "id": "law-14",
           "rank": 1,
           "recall": 1.0,
-          "ms": 22.848599997814745,
+          "ms": 38.304100002278574,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -415,7 +415,7 @@
           "id": "law-15",
           "rank": 2,
           "recall": 1.0,
-          "ms": 21.324300003470853,
+          "ms": 25.06080000603106,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -443,7 +443,7 @@
           "id": "law-16",
           "rank": 1,
           "recall": 1.0,
-          "ms": 20.488900001510046,
+          "ms": 26.733000006061047,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -471,7 +471,7 @@
           "id": "law-17",
           "rank": 1,
           "recall": 1.0,
-          "ms": 23.55770001304336,
+          "ms": 29.188400003477,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -499,7 +499,7 @@
           "id": "law-18",
           "rank": 1,
           "recall": 1.0,
-          "ms": 21.41509999637492,
+          "ms": 25.25669999886304,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -527,7 +527,7 @@
           "id": "law-19",
           "rank": 1,
           "recall": 1.0,
-          "ms": 19.367799992323853,
+          "ms": 26.03819999785628,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -555,7 +555,7 @@
           "id": "law-20",
           "rank": 1,
           "recall": 1.0,
-          "ms": 22.59789999516215,
+          "ms": 27.851499995449558,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -583,7 +583,7 @@
           "id": "law-21",
           "rank": 2,
           "recall": 1.0,
-          "ms": 20.6389999948442,
+          "ms": 26.14739999989979,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -611,7 +611,7 @@
           "id": "law-22",
           "rank": 1,
           "recall": 1.0,
-          "ms": 20.186800000374205,
+          "ms": 25.35389999684412,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -639,7 +639,7 @@
           "id": "law-23",
           "rank": 1,
           "recall": 1.0,
-          "ms": 20.165399997495115,
+          "ms": 24.458800005959347,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -667,7 +667,7 @@
           "id": "law-24",
           "rank": 1,
           "recall": 1.0,
-          "ms": 20.24830000300426,
+          "ms": 27.00360000017099,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -695,7 +695,7 @@
           "id": "law-25",
           "rank": 1,
           "recall": 1.0,
-          "ms": 19.90769999974873,
+          "ms": 27.71210001083091,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -723,7 +723,7 @@
           "id": "hb-01",
           "rank": 1,
           "recall": 1.0,
-          "ms": 21.57299999089446,
+          "ms": 27.059800006099977,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -751,7 +751,7 @@
           "id": "hb-02",
           "rank": 1,
           "recall": 1.0,
-          "ms": 20.17139999952633,
+          "ms": 25.43320000404492,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -779,7 +779,7 @@
           "id": "hb-03",
           "rank": 3,
           "recall": 1.0,
-          "ms": 17.941099999006838,
+          "ms": 24.938699993072078,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -807,7 +807,7 @@
           "id": "hb-04",
           "rank": 1,
           "recall": 1.0,
-          "ms": 19.917900004656985,
+          "ms": 25.352900003781542,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -835,7 +835,7 @@
           "id": "hb-05",
           "rank": 3,
           "recall": 1.0,
-          "ms": 20.810800007893704,
+          "ms": 24.94930000102613,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -863,7 +863,7 @@
           "id": "hb-06",
           "rank": null,
           "recall": 0.0,
-          "ms": 20.65000000584405,
+          "ms": 25.82799999800045,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -891,7 +891,7 @@
           "id": "hb-07",
           "rank": 1,
           "recall": 1.0,
-          "ms": 64.0587000088999,
+          "ms": 25.09999999892898,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -919,7 +919,7 @@
           "id": "hb-08",
           "rank": 2,
           "recall": 1.0,
-          "ms": 25.934800010873005,
+          "ms": 25.293900005635805,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -947,7 +947,7 @@
           "id": "hb-09",
           "rank": 1,
           "recall": 1.0,
-          "ms": 19.860100001096725,
+          "ms": 26.71050000935793,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -975,7 +975,7 @@
           "id": "hb-10",
           "rank": 1,
           "recall": 1.0,
-          "ms": 20.340600007330067,
+          "ms": 25.378899998031557,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -1003,7 +1003,7 @@
           "id": "hb-11",
           "rank": 2,
           "recall": 1.0,
-          "ms": 21.508999998332,
+          "ms": 26.540999999269843,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -1031,7 +1031,7 @@
           "id": "hb-12",
           "rank": 1,
           "recall": 1.0,
-          "ms": 24.913399989600293,
+          "ms": 25.003100003232248,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -1059,7 +1059,7 @@
           "id": "cmp-01",
           "rank": null,
           "recall": 0.0,
-          "ms": 20.412199999555014,
+          "ms": 25.62210000178311,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -1087,7 +1087,7 @@
           "id": "follow-01",
           "rank": 2,
           "recall": 1.0,
-          "ms": 20.058699999935925,
+          "ms": 26.332699999329634,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -1115,7 +1115,7 @@
           "id": "follow-02",
           "rank": 3,
           "recall": 1.0,
-          "ms": 22.908600003574975,
+          "ms": 27.3221000097692,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -1143,7 +1143,7 @@
           "id": "both-01",
           "rank": 2,
           "recall": 1.0,
-          "ms": 19.89000001049135,
+          "ms": 24.872699999832548,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -1171,7 +1171,7 @@
           "id": "both-02",
           "rank": 1,
           "recall": 1.0,
-          "ms": 23.80559999437537,
+          "ms": 26.27240000583697,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -1199,7 +1199,7 @@
           "id": "both-03",
           "rank": 2,
           "recall": 1.0,
-          "ms": 21.14169999549631,
+          "ms": 26.782600005390123,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -1227,7 +1227,7 @@
           "id": "both-04",
           "rank": 5,
           "recall": 1.0,
-          "ms": 21.573200006969273,
+          "ms": 27.04079999239184,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -1255,7 +1255,7 @@
           "id": "both-05",
           "rank": 2,
           "recall": 1.0,
-          "ms": 21.728599997004494,
+          "ms": 25.64870000060182,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -1292,7 +1292,7 @@
       "hit_rate": 0.8,
       "mrr": 0.5988888888888889,
       "file_recall_multi": 1.0,
-      "search_ms_p50": 13.676899994607083,
+      "search_ms_p50": 16.663899994455278,
       "misses": [
         "law-05",
         "law-13",
@@ -1309,7 +1309,7 @@
           "id": "law-01",
           "rank": 1,
           "recall": 1.0,
-          "ms": 13.222199995652772,
+          "ms": 16.643900002236478,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -1337,7 +1337,7 @@
           "id": "law-02",
           "rank": 1,
           "recall": 1.0,
-          "ms": 13.570900002378039,
+          "ms": 14.822100012679584,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -1365,7 +1365,7 @@
           "id": "law-03",
           "rank": 4,
           "recall": 1.0,
-          "ms": 13.676899994607083,
+          "ms": 18.294599998625927,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -1393,7 +1393,7 @@
           "id": "law-04",
           "rank": 1,
           "recall": 1.0,
-          "ms": 16.155899997102097,
+          "ms": 17.447300007916056,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -1421,7 +1421,7 @@
           "id": "law-05",
           "rank": null,
           "recall": 0.0,
-          "ms": 14.712200005305931,
+          "ms": 16.582099997322075,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -1449,7 +1449,7 @@
           "id": "law-06",
           "rank": 1,
           "recall": 1.0,
-          "ms": 13.489300006767735,
+          "ms": 17.39649999944959,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -1477,7 +1477,7 @@
           "id": "law-07",
           "rank": 2,
           "recall": 1.0,
-          "ms": 13.98930000141263,
+          "ms": 18.38740000675898,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -1505,7 +1505,7 @@
           "id": "law-08",
           "rank": 1,
           "recall": 1.0,
-          "ms": 13.162100003683008,
+          "ms": 17.448300000978634,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -1533,7 +1533,7 @@
           "id": "law-09",
           "rank": 1,
           "recall": 1.0,
-          "ms": 12.376699989545159,
+          "ms": 14.846500009298325,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -1561,7 +1561,7 @@
           "id": "law-10",
           "rank": 1,
           "recall": 1.0,
-          "ms": 12.25130000966601,
+          "ms": 16.524499995284714,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -1589,7 +1589,7 @@
           "id": "law-11",
           "rank": 2,
           "recall": 1.0,
-          "ms": 14.35240000137128,
+          "ms": 18.817599993781187,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -1617,7 +1617,7 @@
           "id": "law-12",
           "rank": 4,
           "recall": 1.0,
-          "ms": 13.423600001260638,
+          "ms": 15.861599997151643,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -1645,7 +1645,7 @@
           "id": "law-13",
           "rank": null,
           "recall": 0.0,
-          "ms": 13.401300006080419,
+          "ms": 16.845599995576777,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -1673,7 +1673,7 @@
           "id": "law-14",
           "rank": null,
           "recall": 0.0,
-          "ms": 13.919899996835738,
+          "ms": 16.93459998932667,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -1701,7 +1701,7 @@
           "id": "law-15",
           "rank": 1,
           "recall": 1.0,
-          "ms": 14.024000003701076,
+          "ms": 15.99020000139717,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -1729,7 +1729,7 @@
           "id": "law-16",
           "rank": 4,
           "recall": 1.0,
-          "ms": 14.197900003637187,
+          "ms": 18.62960000289604,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -1757,7 +1757,7 @@
           "id": "law-17",
           "rank": null,
           "recall": 0.0,
-          "ms": 16.13119999819901,
+          "ms": 19.31549998698756,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -1785,7 +1785,7 @@
           "id": "law-18",
           "rank": 1,
           "recall": 1.0,
-          "ms": 13.454300002194941,
+          "ms": 16.663899994455278,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -1813,7 +1813,7 @@
           "id": "law-19",
           "rank": 2,
           "recall": 1.0,
-          "ms": 14.602900002500974,
+          "ms": 17.85869999730494,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -1841,7 +1841,7 @@
           "id": "law-20",
           "rank": null,
           "recall": 0.0,
-          "ms": 14.274599991040304,
+          "ms": 17.944899998838082,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -1869,7 +1869,7 @@
           "id": "law-21",
           "rank": 2,
           "recall": 1.0,
-          "ms": 12.953100012964569,
+          "ms": 15.326599997933954,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -1897,7 +1897,7 @@
           "id": "law-22",
           "rank": 2,
           "recall": 1.0,
-          "ms": 13.745600008405745,
+          "ms": 16.931099991779774,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -1925,7 +1925,7 @@
           "id": "law-23",
           "rank": null,
           "recall": 0.0,
-          "ms": 13.533899997128174,
+          "ms": 16.528899999684654,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -1953,7 +1953,7 @@
           "id": "law-24",
           "rank": 1,
           "recall": 1.0,
-          "ms": 12.915699990116991,
+          "ms": 15.493799990508705,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -1981,7 +1981,7 @@
           "id": "law-25",
           "rank": 1,
           "recall": 1.0,
-          "ms": 14.286699995864183,
+          "ms": 17.16639999358449,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -2009,7 +2009,7 @@
           "id": "hb-01",
           "rank": 1,
           "recall": 1.0,
-          "ms": 14.899800007697195,
+          "ms": 18.125599992345087,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -2037,7 +2037,7 @@
           "id": "hb-02",
           "rank": 1,
           "recall": 1.0,
-          "ms": 11.277599987806752,
+          "ms": 15.110699998331256,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -2065,7 +2065,7 @@
           "id": "hb-03",
           "rank": null,
           "recall": 0.0,
-          "ms": 19.34679999249056,
+          "ms": 15.845300004002638,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -2093,7 +2093,7 @@
           "id": "hb-04",
           "rank": 1,
           "recall": 1.0,
-          "ms": 13.622200000099838,
+          "ms": 13.737000001128763,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -2121,7 +2121,7 @@
           "id": "hb-05",
           "rank": 3,
           "recall": 1.0,
-          "ms": 11.44679999561049,
+          "ms": 14.07600000675302,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -2149,7 +2149,7 @@
           "id": "hb-06",
           "rank": 5,
           "recall": 1.0,
-          "ms": 12.497600007918663,
+          "ms": 14.99909999256488,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -2177,7 +2177,7 @@
           "id": "hb-07",
           "rank": 1,
           "recall": 1.0,
-          "ms": 12.178599994513206,
+          "ms": 52.13130000629462,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -2205,7 +2205,7 @@
           "id": "hb-08",
           "rank": 3,
           "recall": 1.0,
-          "ms": 13.771700003417209,
+          "ms": 15.924099992844276,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -2233,7 +2233,7 @@
           "id": "hb-09",
           "rank": 1,
           "recall": 1.0,
-          "ms": 12.269400001969188,
+          "ms": 13.190199999371544,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -2261,7 +2261,7 @@
           "id": "hb-10",
           "rank": null,
           "recall": 0.0,
-          "ms": 13.543499997467734,
+          "ms": 15.234000005875714,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -2289,7 +2289,7 @@
           "id": "hb-11",
           "rank": 1,
           "recall": 1.0,
-          "ms": 21.895099998801015,
+          "ms": 17.27940001001116,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -2317,7 +2317,7 @@
           "id": "hb-12",
           "rank": 2,
           "recall": 1.0,
-          "ms": 14.083800007938407,
+          "ms": 13.908599998103455,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -2345,7 +2345,7 @@
           "id": "cmp-01",
           "rank": 1,
           "recall": 1.0,
-          "ms": 12.200899989693426,
+          "ms": 17.06269998976495,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -2373,7 +2373,7 @@
           "id": "follow-01",
           "rank": 3,
           "recall": 1.0,
-          "ms": 11.44380000187084,
+          "ms": 15.289700007997453,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -2401,7 +2401,7 @@
           "id": "follow-02",
           "rank": 1,
           "recall": 1.0,
-          "ms": 13.918800003011711,
+          "ms": 18.9342000085162,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -2429,7 +2429,7 @@
           "id": "both-01",
           "rank": null,
           "recall": 0.0,
-          "ms": 12.171099995612167,
+          "ms": 16.857700000400655,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -2457,7 +2457,7 @@
           "id": "both-02",
           "rank": 1,
           "recall": 1.0,
-          "ms": 13.892000002670102,
+          "ms": 18.350199999986216,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -2485,7 +2485,7 @@
           "id": "both-03",
           "rank": 1,
           "recall": 1.0,
-          "ms": 14.056900006835349,
+          "ms": 16.529100001207553,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -2513,7 +2513,7 @@
           "id": "both-04",
           "rank": 2,
           "recall": 1.0,
-          "ms": 14.95969999814406,
+          "ms": 17.7661000052467,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -2541,7 +2541,7 @@
           "id": "both-05",
           "rank": 2,
           "recall": 1.0,
-          "ms": 14.145599998300895,
+          "ms": 16.603900003246963,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -2578,7 +2578,7 @@
       "hit_rate": 0.8444444444444444,
       "mrr": 0.6907407407407408,
       "file_recall_multi": 0.5,
-      "search_ms_p50": 15.758199995616451,
+      "search_ms_p50": 18.70950000011362,
       "misses": [
         "law-03",
         "law-05",
@@ -2593,7 +2593,7 @@
           "id": "law-01",
           "rank": 3,
           "recall": 1.0,
-          "ms": 15.77030000044033,
+          "ms": 18.70950000011362,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -2621,7 +2621,7 @@
           "id": "law-02",
           "rank": 1,
           "recall": 1.0,
-          "ms": 14.479799996479414,
+          "ms": 18.127900009858422,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -2649,7 +2649,7 @@
           "id": "law-03",
           "rank": null,
           "recall": 0.0,
-          "ms": 15.758199995616451,
+          "ms": 19.31000000331551,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -2677,7 +2677,7 @@
           "id": "law-04",
           "rank": 1,
           "recall": 1.0,
-          "ms": 15.312000003177673,
+          "ms": 20.150900003500283,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -2705,7 +2705,7 @@
           "id": "law-05",
           "rank": null,
           "recall": 0.0,
-          "ms": 16.43000000331085,
+          "ms": 18.886300007579848,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -2733,7 +2733,7 @@
           "id": "law-06",
           "rank": 1,
           "recall": 1.0,
-          "ms": 21.722600009525195,
+          "ms": 18.84059999429155,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -2761,7 +2761,7 @@
           "id": "law-07",
           "rank": 2,
           "recall": 1.0,
-          "ms": 20.161399996140972,
+          "ms": 19.352699993760325,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -2789,7 +2789,7 @@
           "id": "law-08",
           "rank": 1,
           "recall": 1.0,
-          "ms": 14.995700010331348,
+          "ms": 19.341299994266592,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -2817,7 +2817,7 @@
           "id": "law-09",
           "rank": 1,
           "recall": 1.0,
-          "ms": 12.364700000034645,
+          "ms": 16.60680001077708,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -2845,7 +2845,7 @@
           "id": "law-10",
           "rank": 1,
           "recall": 1.0,
-          "ms": 13.27290000335779,
+          "ms": 16.771299997344613,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -2873,7 +2873,7 @@
           "id": "law-11",
           "rank": 1,
           "recall": 1.0,
-          "ms": 17.294399993261322,
+          "ms": 19.905900000594556,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -2901,7 +2901,7 @@
           "id": "law-12",
           "rank": 1,
           "recall": 1.0,
-          "ms": 14.932000005501322,
+          "ms": 17.65500000328757,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -2929,7 +2929,7 @@
           "id": "law-13",
           "rank": null,
           "recall": 0.0,
-          "ms": 15.14189998852089,
+          "ms": 19.079100005910732,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -2957,7 +2957,7 @@
           "id": "law-14",
           "rank": 1,
           "recall": 1.0,
-          "ms": 13.929900000221096,
+          "ms": 18.50439999543596,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -2985,7 +2985,7 @@
           "id": "law-15",
           "rank": 1,
           "recall": 1.0,
-          "ms": 14.864899989333935,
+          "ms": 17.2867000073893,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -3013,7 +3013,7 @@
           "id": "law-16",
           "rank": 2,
           "recall": 1.0,
-          "ms": 28.04380000452511,
+          "ms": 19.884799999999814,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -3041,7 +3041,7 @@
           "id": "law-17",
           "rank": null,
           "recall": 0.0,
-          "ms": 20.883100005448796,
+          "ms": 21.754500005044974,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -3069,7 +3069,7 @@
           "id": "law-18",
           "rank": 1,
           "recall": 1.0,
-          "ms": 24.061800009803846,
+          "ms": 19.216000000596978,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -3097,7 +3097,7 @@
           "id": "law-19",
           "rank": 1,
           "recall": 1.0,
-          "ms": 17.742100011673756,
+          "ms": 20.157499995548278,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -3125,7 +3125,7 @@
           "id": "law-20",
           "rank": null,
           "recall": 0.0,
-          "ms": 29.21300000161864,
+          "ms": 19.47400000062771,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -3153,7 +3153,7 @@
           "id": "law-21",
           "rank": 2,
           "recall": 1.0,
-          "ms": 30.172599988873117,
+          "ms": 17.691500004730187,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -3181,7 +3181,7 @@
           "id": "law-22",
           "rank": 2,
           "recall": 1.0,
-          "ms": 21.35189999535214,
+          "ms": 18.84660001087468,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -3209,7 +3209,7 @@
           "id": "law-23",
           "rank": 1,
           "recall": 1.0,
-          "ms": 22.374100008164532,
+          "ms": 18.446700007189065,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -3237,7 +3237,7 @@
           "id": "law-24",
           "rank": 1,
           "recall": 1.0,
-          "ms": 18.777600009343587,
+          "ms": 17.254300008062273,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -3265,7 +3265,7 @@
           "id": "law-25",
           "rank": 1,
           "recall": 1.0,
-          "ms": 14.857400004984811,
+          "ms": 19.069000001763925,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -3293,7 +3293,7 @@
           "id": "hb-01",
           "rank": 1,
           "recall": 1.0,
-          "ms": 15.18729999952484,
+          "ms": 19.986999992397614,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -3321,7 +3321,7 @@
           "id": "hb-02",
           "rank": 1,
           "recall": 1.0,
-          "ms": 12.68329999584239,
+          "ms": 17.10090000415221,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -3349,7 +3349,7 @@
           "id": "hb-03",
           "rank": null,
           "recall": 0.0,
-          "ms": 12.420900005963631,
+          "ms": 16.626699987682514,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -3377,7 +3377,7 @@
           "id": "hb-04",
           "rank": 1,
           "recall": 1.0,
-          "ms": 12.908700009575114,
+          "ms": 15.679300006013364,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -3405,7 +3405,7 @@
           "id": "hb-05",
           "rank": 3,
           "recall": 1.0,
-          "ms": 12.561600000481121,
+          "ms": 15.216300002066419,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -3433,7 +3433,7 @@
           "id": "hb-06",
           "rank": null,
           "recall": 0.0,
-          "ms": 13.92550001037307,
+          "ms": 17.131100001279265,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -3461,7 +3461,7 @@
           "id": "hb-07",
           "rank": 1,
           "recall": 1.0,
-          "ms": 17.895500001031905,
+          "ms": 16.094999999040738,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -3489,7 +3489,7 @@
           "id": "hb-08",
           "rank": 2,
           "recall": 1.0,
-          "ms": 21.831100006238557,
+          "ms": 18.774500000290573,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -3517,7 +3517,7 @@
           "id": "hb-09",
           "rank": 1,
           "recall": 1.0,
-          "ms": 17.252499994356185,
+          "ms": 16.777700002421625,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -3545,7 +3545,7 @@
           "id": "hb-10",
           "rank": 1,
           "recall": 1.0,
-          "ms": 22.279400000115857,
+          "ms": 18.6876000079792,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -3573,7 +3573,7 @@
           "id": "hb-11",
           "rank": 2,
           "recall": 1.0,
-          "ms": 15.36429999396205,
+          "ms": 19.705099999555387,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -3601,7 +3601,7 @@
           "id": "hb-12",
           "rank": 1,
           "recall": 1.0,
-          "ms": 11.761499990825541,
+          "ms": 15.898199999355711,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -3629,7 +3629,7 @@
           "id": "cmp-01",
           "rank": 3,
           "recall": 0.5,
-          "ms": 13.986899997689761,
+          "ms": 18.01780000096187,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -3657,7 +3657,7 @@
           "id": "follow-01",
           "rank": 2,
           "recall": 1.0,
-          "ms": 12.48620000842493,
+          "ms": 16.97019999846816,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -3685,7 +3685,7 @@
           "id": "follow-02",
           "rank": 1,
           "recall": 1.0,
-          "ms": 16.556500006117858,
+          "ms": 20.978699991246685,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -3713,7 +3713,7 @@
           "id": "both-01",
           "rank": 4,
           "recall": 1.0,
-          "ms": 12.60260000708513,
+          "ms": 17.272299999604,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -3741,7 +3741,7 @@
           "id": "both-02",
           "rank": 1,
           "recall": 1.0,
-          "ms": 16.000300005543977,
+          "ms": 20.198300000629388,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -3769,7 +3769,7 @@
           "id": "both-03",
           "rank": 1,
           "recall": 1.0,
-          "ms": 15.048100001877174,
+          "ms": 23.012700010440312,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -3797,7 +3797,7 @@
           "id": "both-04",
           "rank": 3,
           "recall": 1.0,
-          "ms": 21.41960000153631,
+          "ms": 19.72589999786578,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -3825,7 +3825,7 @@
           "id": "both-05",
           "rank": 1,
           "recall": 1.0,
-          "ms": 16.010400009690784,
+          "ms": 18.541299999924377,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -3862,7 +3862,7 @@
       "hit_rate": 0.9555555555555556,
       "mrr": 0.8025925925925926,
       "file_recall_multi": 0.5,
-      "search_ms_p50": 12.886399999842979,
+      "search_ms_p50": 15.497600004891865,
       "misses": [
         "law-03",
         "both-05"
@@ -3872,7 +3872,7 @@
           "id": "law-01",
           "rank": 1,
           "recall": 1.0,
-          "ms": 10.394400000222959,
+          "ms": 15.570100003969856,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -3900,7 +3900,7 @@
           "id": "law-02",
           "rank": 2,
           "recall": 1.0,
-          "ms": 11.371100001269951,
+          "ms": 14.75610000488814,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -3928,7 +3928,7 @@
           "id": "law-03",
           "rank": null,
           "recall": 0.0,
-          "ms": 11.524500005180016,
+          "ms": 16.132100005052052,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -3956,7 +3956,7 @@
           "id": "law-04",
           "rank": 1,
           "recall": 1.0,
-          "ms": 14.951499993912876,
+          "ms": 15.855599995120429,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -3984,7 +3984,7 @@
           "id": "law-05",
           "rank": 1,
           "recall": 1.0,
-          "ms": 20.036999994772486,
+          "ms": 15.596800003550015,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -4012,7 +4012,7 @@
           "id": "law-06",
           "rank": 1,
           "recall": 1.0,
-          "ms": 12.518600007751957,
+          "ms": 15.419400006067008,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -4040,7 +4040,7 @@
           "id": "law-07",
           "rank": 1,
           "recall": 1.0,
-          "ms": 12.937899999087676,
+          "ms": 17.7999000006821,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -4068,7 +4068,7 @@
           "id": "law-08",
           "rank": 1,
           "recall": 1.0,
-          "ms": 16.032699990319088,
+          "ms": 15.3130999970017,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -4096,7 +4096,7 @@
           "id": "law-09",
           "rank": 1,
           "recall": 1.0,
-          "ms": 16.114900005050004,
+          "ms": 15.898500001640059,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -4124,7 +4124,7 @@
           "id": "law-10",
           "rank": 1,
           "recall": 1.0,
-          "ms": 12.886399999842979,
+          "ms": 16.327000004821457,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -4152,7 +4152,7 @@
           "id": "law-11",
           "rank": 1,
           "recall": 1.0,
-          "ms": 13.58990000153426,
+          "ms": 15.14339999994263,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -4180,7 +4180,7 @@
           "id": "law-12",
           "rank": 2,
           "recall": 1.0,
-          "ms": 12.529100000392646,
+          "ms": 16.223300001001917,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -4208,7 +4208,7 @@
           "id": "law-13",
           "rank": 1,
           "recall": 1.0,
-          "ms": 12.52319999912288,
+          "ms": 15.828800009330735,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -4236,7 +4236,7 @@
           "id": "law-14",
           "rank": 1,
           "recall": 1.0,
-          "ms": 12.798999989172444,
+          "ms": 16.30379998823628,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -4264,7 +4264,7 @@
           "id": "law-15",
           "rank": 2,
           "recall": 1.0,
-          "ms": 11.953299996093847,
+          "ms": 15.81830000213813,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -4292,7 +4292,7 @@
           "id": "law-16",
           "rank": 2,
           "recall": 1.0,
-          "ms": 20.25780000258237,
+          "ms": 15.404000005219132,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -4320,7 +4320,7 @@
           "id": "law-17",
           "rank": 1,
           "recall": 1.0,
-          "ms": 26.181300010648556,
+          "ms": 15.662300007534213,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -4348,7 +4348,7 @@
           "id": "law-18",
           "rank": 1,
           "recall": 1.0,
-          "ms": 23.474500005249865,
+          "ms": 15.32579999184236,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -4376,7 +4376,7 @@
           "id": "law-19",
           "rank": 1,
           "recall": 1.0,
-          "ms": 16.480199992656708,
+          "ms": 15.080800003488548,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -4404,7 +4404,7 @@
           "id": "law-20",
           "rank": 1,
           "recall": 1.0,
-          "ms": 14.268800005083904,
+          "ms": 15.191900005447678,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -4432,7 +4432,7 @@
           "id": "law-21",
           "rank": 1,
           "recall": 1.0,
-          "ms": 11.585400003241375,
+          "ms": 15.636299998732284,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -4460,7 +4460,7 @@
           "id": "law-22",
           "rank": 1,
           "recall": 1.0,
-          "ms": 11.407400001189671,
+          "ms": 15.714400011347607,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -4488,7 +4488,7 @@
           "id": "law-23",
           "rank": 1,
           "recall": 1.0,
-          "ms": 12.59820000268519,
+          "ms": 14.643500006059185,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -4516,7 +4516,7 @@
           "id": "law-24",
           "rank": 1,
           "recall": 1.0,
-          "ms": 12.985699999262579,
+          "ms": 15.859199993428774,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -4544,7 +4544,7 @@
           "id": "law-25",
           "rank": 1,
           "recall": 1.0,
-          "ms": 16.318599999067374,
+          "ms": 15.067100001033396,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -4572,7 +4572,7 @@
           "id": "hb-01",
           "rank": 1,
           "recall": 1.0,
-          "ms": 12.626199997612275,
+          "ms": 16.23969999491237,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -4600,7 +4600,7 @@
           "id": "hb-02",
           "rank": 1,
           "recall": 1.0,
-          "ms": 12.302299990551546,
+          "ms": 15.7725000026403,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -4628,7 +4628,7 @@
           "id": "hb-03",
           "rank": 1,
           "recall": 1.0,
-          "ms": 13.062799989711493,
+          "ms": 15.472200000658631,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -4656,7 +4656,7 @@
           "id": "hb-04",
           "rank": 1,
           "recall": 1.0,
-          "ms": 11.73939999716822,
+          "ms": 15.441099996678531,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -4684,7 +4684,7 @@
           "id": "hb-05",
           "rank": 1,
           "recall": 1.0,
-          "ms": 11.312600006931461,
+          "ms": 16.276599999400787,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -4712,7 +4712,7 @@
           "id": "hb-06",
           "rank": 3,
           "recall": 1.0,
-          "ms": 17.921300008310936,
+          "ms": 15.152499996474944,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -4740,7 +4740,7 @@
           "id": "hb-07",
           "rank": 1,
           "recall": 1.0,
-          "ms": 18.2961999962572,
+          "ms": 14.803300000494346,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -4768,7 +4768,7 @@
           "id": "hb-08",
           "rank": 2,
           "recall": 1.0,
-          "ms": 15.994000001228414,
+          "ms": 15.321999992011115,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -4796,7 +4796,7 @@
           "id": "hb-09",
           "rank": 1,
           "recall": 1.0,
-          "ms": 22.931900006369688,
+          "ms": 15.750500009744428,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -4824,7 +4824,7 @@
           "id": "hb-10",
           "rank": 1,
           "recall": 1.0,
-          "ms": 13.093000001390465,
+          "ms": 15.83750000281725,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -4852,7 +4852,7 @@
           "id": "hb-11",
           "rank": 4,
           "recall": 1.0,
-          "ms": 10.876400003326125,
+          "ms": 15.549900010228157,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -4880,7 +4880,7 @@
           "id": "hb-12",
           "rank": 1,
           "recall": 1.0,
-          "ms": 11.17270000395365,
+          "ms": 14.387399991392158,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -4908,7 +4908,7 @@
           "id": "cmp-01",
           "rank": 2,
           "recall": 0.5,
-          "ms": 11.695199995301664,
+          "ms": 15.163999996730126,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -4936,7 +4936,7 @@
           "id": "follow-01",
           "rank": 2,
           "recall": 1.0,
-          "ms": 13.271700008772314,
+          "ms": 15.497600004891865,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -4964,7 +4964,7 @@
           "id": "follow-02",
           "rank": 1,
           "recall": 1.0,
-          "ms": 15.121499993256293,
+          "ms": 15.339599995058961,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -4992,7 +4992,7 @@
           "id": "both-01",
           "rank": 2,
           "recall": 1.0,
-          "ms": 13.879100006306544,
+          "ms": 15.045499996631406,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -5020,7 +5020,7 @@
           "id": "both-02",
           "rank": 1,
           "recall": 1.0,
-          "ms": 12.339100008830428,
+          "ms": 15.618900011759251,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -5048,7 +5048,7 @@
           "id": "both-03",
           "rank": 5,
           "recall": 1.0,
-          "ms": 10.60170000710059,
+          "ms": 15.12130000628531,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -5076,7 +5076,7 @@
           "id": "both-04",
           "rank": 3,
           "recall": 1.0,
-          "ms": 10.082799999509007,
+          "ms": 15.301899999030866,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -5104,7 +5104,7 @@
           "id": "both-05",
           "rank": null,
           "recall": 0.0,
-          "ms": 12.05659999686759,
+          "ms": 14.899300003889948,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -5141,7 +5141,7 @@
       "hit_rate": 0.8,
       "mrr": 0.5655555555555556,
       "file_recall_multi": 1.0,
-      "search_ms_p50": 15.645000006770715,
+      "search_ms_p50": 17.427799990400672,
       "misses": [
         "law-03",
         "law-05",
@@ -5158,7 +5158,7 @@
           "id": "law-01",
           "rank": 1,
           "recall": 1.0,
-          "ms": 25.463300000410527,
+          "ms": 17.42950000334531,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -5186,7 +5186,7 @@
           "id": "law-02",
           "rank": 1,
           "recall": 1.0,
-          "ms": 15.451900006155483,
+          "ms": 15.275999990990385,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -5214,7 +5214,7 @@
           "id": "law-03",
           "rank": null,
           "recall": 0.0,
-          "ms": 26.281099999323487,
+          "ms": 19.505699994624592,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -5242,7 +5242,7 @@
           "id": "law-04",
           "rank": 1,
           "recall": 1.0,
-          "ms": 16.584600001806393,
+          "ms": 20.056800000020303,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -5270,7 +5270,7 @@
           "id": "law-05",
           "rank": null,
           "recall": 0.0,
-          "ms": 14.40930001263041,
+          "ms": 17.460699993534945,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -5298,7 +5298,7 @@
           "id": "law-06",
           "rank": 1,
           "recall": 1.0,
-          "ms": 14.634800012572668,
+          "ms": 17.533299993374385,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -5326,7 +5326,7 @@
           "id": "law-07",
           "rank": 2,
           "recall": 1.0,
-          "ms": 15.28560000588186,
+          "ms": 20.41119999194052,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -5354,7 +5354,7 @@
           "id": "law-08",
           "rank": 1,
           "recall": 1.0,
-          "ms": 16.71820000046864,
+          "ms": 17.297800004598685,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -5382,7 +5382,7 @@
           "id": "law-09",
           "rank": 2,
           "recall": 1.0,
-          "ms": 11.61570000112988,
+          "ms": 14.828100000158884,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -5410,7 +5410,7 @@
           "id": "law-10",
           "rank": 2,
           "recall": 1.0,
-          "ms": 12.717899997369386,
+          "ms": 16.027699995902367,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -5438,7 +5438,7 @@
           "id": "law-11",
           "rank": 3,
           "recall": 1.0,
-          "ms": 17.18059999984689,
+          "ms": 19.73050000378862,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -5466,7 +5466,7 @@
           "id": "law-12",
           "rank": null,
           "recall": 0.0,
-          "ms": 13.045700005022809,
+          "ms": 16.599399998085573,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -5494,7 +5494,7 @@
           "id": "law-13",
           "rank": null,
           "recall": 0.0,
-          "ms": 13.87809999869205,
+          "ms": 17.017000005580485,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -5522,7 +5522,7 @@
           "id": "law-14",
           "rank": null,
           "recall": 0.0,
-          "ms": 22.756100006517954,
+          "ms": 17.232300000614487,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -5550,7 +5550,7 @@
           "id": "law-15",
           "rank": 2,
           "recall": 1.0,
-          "ms": 18.817600008333102,
+          "ms": 15.510400000493973,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -5578,7 +5578,7 @@
           "id": "law-16",
           "rank": 2,
           "recall": 1.0,
-          "ms": 22.897799994098023,
+          "ms": 18.259199991007335,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -5606,7 +5606,7 @@
           "id": "law-17",
           "rank": null,
           "recall": 0.0,
-          "ms": 25.106100001721643,
+          "ms": 23.459600008209236,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -5634,7 +5634,7 @@
           "id": "law-18",
           "rank": 1,
           "recall": 1.0,
-          "ms": 48.39470000297297,
+          "ms": 17.917799996212125,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -5662,7 +5662,7 @@
           "id": "law-19",
           "rank": 3,
           "recall": 1.0,
-          "ms": 21.867600007681176,
+          "ms": 19.001699998625554,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -5690,7 +5690,7 @@
           "id": "law-20",
           "rank": null,
           "recall": 0.0,
-          "ms": 20.000899996375665,
+          "ms": 20.303400000557303,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -5718,7 +5718,7 @@
           "id": "law-21",
           "rank": 5,
           "recall": 1.0,
-          "ms": 11.882299993885681,
+          "ms": 15.450699997018091,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -5746,7 +5746,7 @@
           "id": "law-22",
           "rank": 4,
           "recall": 1.0,
-          "ms": 16.460899991216138,
+          "ms": 17.86079999874346,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -5774,7 +5774,7 @@
           "id": "law-23",
           "rank": 4,
           "recall": 1.0,
-          "ms": 15.645000006770715,
+          "ms": 17.867900009150617,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -5802,7 +5802,7 @@
           "id": "law-24",
           "rank": 1,
           "recall": 1.0,
-          "ms": 11.974499997450039,
+          "ms": 16.088699994725175,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -5830,7 +5830,7 @@
           "id": "law-25",
           "rank": 1,
           "recall": 1.0,
-          "ms": 15.192199993180111,
+          "ms": 17.427799990400672,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -5858,7 +5858,7 @@
           "id": "hb-01",
           "rank": 1,
           "recall": 1.0,
-          "ms": 33.836800008430146,
+          "ms": 18.35640000354033,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -5886,7 +5886,7 @@
           "id": "hb-02",
           "rank": 1,
           "recall": 1.0,
-          "ms": 18.850200009183027,
+          "ms": 15.210500001558103,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -5914,7 +5914,7 @@
           "id": "hb-03",
           "rank": null,
           "recall": 0.0,
-          "ms": 31.110800002352335,
+          "ms": 15.578200007439591,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -5942,7 +5942,7 @@
           "id": "hb-04",
           "rank": 1,
           "recall": 1.0,
-          "ms": 21.1832999921171,
+          "ms": 14.021599999978207,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -5970,7 +5970,7 @@
           "id": "hb-05",
           "rank": 2,
           "recall": 1.0,
-          "ms": 15.215399995213374,
+          "ms": 14.073099999222904,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -5998,7 +5998,7 @@
           "id": "hb-06",
           "rank": 2,
           "recall": 1.0,
-          "ms": 17.216399995959364,
+          "ms": 14.737899997271597,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -6026,7 +6026,7 @@
           "id": "hb-07",
           "rank": 1,
           "recall": 1.0,
-          "ms": 13.346799998544157,
+          "ms": 14.546199992764741,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -6054,7 +6054,7 @@
           "id": "hb-08",
           "rank": 2,
           "recall": 1.0,
-          "ms": 14.254299996537156,
+          "ms": 15.198399996734224,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -6082,7 +6082,7 @@
           "id": "hb-09",
           "rank": 1,
           "recall": 1.0,
-          "ms": 10.912500001722947,
+          "ms": 53.344599989941344,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -6110,7 +6110,7 @@
           "id": "hb-10",
           "rank": null,
           "recall": 0.0,
-          "ms": 9.965100005501881,
+          "ms": 15.359700002591126,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -6138,7 +6138,7 @@
           "id": "hb-11",
           "rank": 1,
           "recall": 1.0,
-          "ms": 13.124999997671694,
+          "ms": 17.897800003993325,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -6166,7 +6166,7 @@
           "id": "hb-12",
           "rank": 2,
           "recall": 1.0,
-          "ms": 12.028700002701953,
+          "ms": 14.193299997714348,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -6194,7 +6194,7 @@
           "id": "cmp-01",
           "rank": 1,
           "recall": 1.0,
-          "ms": 14.147299996693619,
+          "ms": 18.382499998551793,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -6222,7 +6222,7 @@
           "id": "follow-01",
           "rank": 2,
           "recall": 1.0,
-          "ms": 12.803699995856732,
+          "ms": 15.460700000403449,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -6250,7 +6250,7 @@
           "id": "follow-02",
           "rank": 3,
           "recall": 1.0,
-          "ms": 15.602300001773983,
+          "ms": 21.115600000484847,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -6278,7 +6278,7 @@
           "id": "both-01",
           "rank": 2,
           "recall": 1.0,
-          "ms": 26.75499999895692,
+          "ms": 17.87460000196006,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -6306,7 +6306,7 @@
           "id": "both-02",
           "rank": 4,
           "recall": 1.0,
-          "ms": 18.899599992437288,
+          "ms": 19.151200001942925,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -6334,7 +6334,7 @@
           "id": "both-03",
           "rank": 1,
           "recall": 1.0,
-          "ms": 22.44339999742806,
+          "ms": 16.129199997521937,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -6362,7 +6362,7 @@
           "id": "both-04",
           "rank": 1,
           "recall": 1.0,
-          "ms": 18.851599990739487,
+          "ms": 18.144000001484528,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -6390,7 +6390,7 @@
           "id": "both-05",
           "rank": 1,
           "recall": 1.0,
-          "ms": 14.631300000473857,
+          "ms": 15.985899997758679,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -6427,7 +6427,7 @@
       "hit_rate": 0.9777777777777777,
       "mrr": 0.7277777777777777,
       "file_recall_multi": 0.5,
-      "search_ms_p50": 18.578000002889894,
+      "search_ms_p50": 19.803299990599044,
       "misses": [
         "hb-03"
       ],
@@ -6436,7 +6436,7 @@
           "id": "law-01",
           "rank": 1,
           "recall": 1.0,
-          "ms": 18.578000002889894,
+          "ms": 31.6331999929389,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -6464,7 +6464,7 @@
           "id": "law-02",
           "rank": 2,
           "recall": 1.0,
-          "ms": 14.273799999500625,
+          "ms": 21.142300000065006,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -6492,7 +6492,7 @@
           "id": "law-03",
           "rank": 4,
           "recall": 1.0,
-          "ms": 20.14469999994617,
+          "ms": 19.80689998890739,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -6520,7 +6520,7 @@
           "id": "law-04",
           "rank": 1,
           "recall": 1.0,
-          "ms": 18.5631999920588,
+          "ms": 21.470400010002777,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -6548,7 +6548,7 @@
           "id": "law-05",
           "rank": 3,
           "recall": 1.0,
-          "ms": 17.04220000829082,
+          "ms": 19.849800009978935,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -6576,7 +6576,7 @@
           "id": "law-06",
           "rank": 1,
           "recall": 1.0,
-          "ms": 29.905100003816187,
+          "ms": 19.295700010843575,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -6604,7 +6604,7 @@
           "id": "law-07",
           "rank": 2,
           "recall": 1.0,
-          "ms": 25.726300009409897,
+          "ms": 20.8963000040967,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -6632,7 +6632,7 @@
           "id": "law-08",
           "rank": 1,
           "recall": 1.0,
-          "ms": 24.972700004582293,
+          "ms": 21.160600008442998,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -6660,7 +6660,7 @@
           "id": "law-09",
           "rank": 2,
           "recall": 1.0,
-          "ms": 19.38329999393318,
+          "ms": 16.82240000809543,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -6688,7 +6688,7 @@
           "id": "law-10",
           "rank": 1,
           "recall": 1.0,
-          "ms": 20.921099989209324,
+          "ms": 17.877399994176812,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -6716,7 +6716,7 @@
           "id": "law-11",
           "rank": 1,
           "recall": 1.0,
-          "ms": 24.358700000448152,
+          "ms": 21.75300000817515,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -6744,7 +6744,7 @@
           "id": "law-12",
           "rank": 4,
           "recall": 1.0,
-          "ms": 18.43120000557974,
+          "ms": 18.97250000911299,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -6772,7 +6772,7 @@
           "id": "law-13",
           "rank": 2,
           "recall": 1.0,
-          "ms": 17.694800000754185,
+          "ms": 20.896900008665398,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -6800,7 +6800,7 @@
           "id": "law-14",
           "rank": 2,
           "recall": 1.0,
-          "ms": 20.37699999345932,
+          "ms": 20.734499994432554,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -6828,7 +6828,7 @@
           "id": "law-15",
           "rank": 2,
           "recall": 1.0,
-          "ms": 15.420800002175383,
+          "ms": 18.75550000113435,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -6856,7 +6856,7 @@
           "id": "law-16",
           "rank": 2,
           "recall": 1.0,
-          "ms": 19.499799993354827,
+          "ms": 19.89579999644775,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -6884,7 +6884,7 @@
           "id": "law-17",
           "rank": 2,
           "recall": 1.0,
-          "ms": 34.899000005680136,
+          "ms": 24.995699990540743,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -6912,7 +6912,7 @@
           "id": "law-18",
           "rank": 1,
           "recall": 1.0,
-          "ms": 38.470700004836544,
+          "ms": 19.803299990599044,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -6940,7 +6940,7 @@
           "id": "law-19",
           "rank": 1,
           "recall": 1.0,
-          "ms": 22.13840000331402,
+          "ms": 21.107099993969314,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -6968,7 +6968,7 @@
           "id": "law-20",
           "rank": 1,
           "recall": 1.0,
-          "ms": 20.956599997589365,
+          "ms": 22.70689999568276,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -6996,7 +6996,7 @@
           "id": "law-21",
           "rank": 4,
           "recall": 1.0,
-          "ms": 14.946600000257604,
+          "ms": 18.657599997823127,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -7024,7 +7024,7 @@
           "id": "law-22",
           "rank": 3,
           "recall": 1.0,
-          "ms": 18.563399993581697,
+          "ms": 20.38180000090506,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -7052,7 +7052,7 @@
           "id": "law-23",
           "rank": 1,
           "recall": 1.0,
-          "ms": 16.24409999931231,
+          "ms": 19.390700006624684,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -7080,7 +7080,7 @@
           "id": "law-24",
           "rank": 1,
           "recall": 1.0,
-          "ms": 15.417600006912835,
+          "ms": 18.52500000677537,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -7108,7 +7108,7 @@
           "id": "law-25",
           "rank": 1,
           "recall": 1.0,
-          "ms": 15.71469999908004,
+          "ms": 20.167599999695085,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -7136,7 +7136,7 @@
           "id": "hb-01",
           "rank": 1,
           "recall": 1.0,
-          "ms": 15.57449999381788,
+          "ms": 20.854899994446896,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -7164,7 +7164,7 @@
           "id": "hb-02",
           "rank": 2,
           "recall": 1.0,
-          "ms": 18.493600000510924,
+          "ms": 16.783499988378026,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -7192,7 +7192,7 @@
           "id": "hb-03",
           "rank": null,
           "recall": 0.0,
-          "ms": 24.646299993037246,
+          "ms": 17.5706000009086,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -7220,7 +7220,7 @@
           "id": "hb-04",
           "rank": 1,
           "recall": 1.0,
-          "ms": 23.56329999747686,
+          "ms": 15.933800008497201,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -7248,7 +7248,7 @@
           "id": "hb-05",
           "rank": 1,
           "recall": 1.0,
-          "ms": 21.20920000015758,
+          "ms": 15.327499990235083,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -7276,7 +7276,7 @@
           "id": "hb-06",
           "rank": 2,
           "recall": 1.0,
-          "ms": 15.527099996688776,
+          "ms": 16.52499999909196,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -7304,7 +7304,7 @@
           "id": "hb-07",
           "rank": 1,
           "recall": 1.0,
-          "ms": 14.495499999611638,
+          "ms": 16.361999994842336,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -7332,7 +7332,7 @@
           "id": "hb-08",
           "rank": 1,
           "recall": 1.0,
-          "ms": 16.478100005770102,
+          "ms": 17.42720000038389,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -7360,7 +7360,7 @@
           "id": "hb-09",
           "rank": 1,
           "recall": 1.0,
-          "ms": 14.804299993556924,
+          "ms": 15.918999997666106,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -7388,7 +7388,7 @@
           "id": "hb-10",
           "rank": 2,
           "recall": 1.0,
-          "ms": 19.919399986974895,
+          "ms": 17.851399999926798,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -7416,7 +7416,7 @@
           "id": "hb-11",
           "rank": 1,
           "recall": 1.0,
-          "ms": 16.627800010610372,
+          "ms": 20.15739999478683,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -7444,7 +7444,7 @@
           "id": "hb-12",
           "rank": 1,
           "recall": 1.0,
-          "ms": 13.317100005224347,
+          "ms": 15.744900010759011,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -7472,7 +7472,7 @@
           "id": "cmp-01",
           "rank": 2,
           "recall": 0.5,
-          "ms": 17.009899995173328,
+          "ms": 19.914099990273826,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -7500,7 +7500,7 @@
           "id": "follow-01",
           "rank": 1,
           "recall": 1.0,
-          "ms": 15.075800009071827,
+          "ms": 17.483300005551428,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -7528,7 +7528,7 @@
           "id": "follow-02",
           "rank": 1,
           "recall": 1.0,
-          "ms": 21.55809999385383,
+          "ms": 24.757199993473478,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -7556,7 +7556,7 @@
           "id": "both-01",
           "rank": 2,
           "recall": 1.0,
-          "ms": 25.296599997091107,
+          "ms": 18.911899998784065,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -7584,7 +7584,7 @@
           "id": "both-02",
           "rank": 1,
           "recall": 1.0,
-          "ms": 20.387399999890476,
+          "ms": 21.445000005769543,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -7612,7 +7612,7 @@
           "id": "both-03",
           "rank": 3,
           "recall": 1.0,
-          "ms": 24.593999987700954,
+          "ms": 18.23649999278132,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -7640,7 +7640,7 @@
           "id": "both-04",
           "rank": 1,
           "recall": 1.0,
-          "ms": 19.226999997044913,
+          "ms": 20.046100005856715,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -7668,7 +7668,7 @@
           "id": "both-05",
           "rank": 2,
           "recall": 1.0,
-          "ms": 13.495299994247034,
+          "ms": 19.524699993780814,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -7705,7 +7705,7 @@
       "hit_rate": 0.8888888888888888,
       "mrr": 0.6933333333333334,
       "file_recall_multi": 0.5,
-      "search_ms_p50": 15.290600000298582,
+      "search_ms_p50": 17.24790000298526,
       "misses": [
         "law-03",
         "law-13",
@@ -7718,7 +7718,7 @@
           "id": "law-01",
           "rank": 1,
           "recall": 1.0,
-          "ms": 15.290600000298582,
+          "ms": 17.767400000593625,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -7746,7 +7746,7 @@
           "id": "law-02",
           "rank": 1,
           "recall": 1.0,
-          "ms": 22.412100006476976,
+          "ms": 15.398900010040961,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -7774,7 +7774,7 @@
           "id": "law-03",
           "rank": null,
           "recall": 0.0,
-          "ms": 22.62039999186527,
+          "ms": 17.771500002709217,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -7802,7 +7802,7 @@
           "id": "law-04",
           "rank": 1,
           "recall": 1.0,
-          "ms": 17.022999993059784,
+          "ms": 17.668500004219823,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -7830,7 +7830,7 @@
           "id": "law-05",
           "rank": 3,
           "recall": 1.0,
-          "ms": 14.445899985730648,
+          "ms": 17.586899994057603,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -7858,7 +7858,7 @@
           "id": "law-06",
           "rank": 1,
           "recall": 1.0,
-          "ms": 17.61389999592211,
+          "ms": 16.85939999879338,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -7886,7 +7886,7 @@
           "id": "law-07",
           "rank": 1,
           "recall": 1.0,
-          "ms": 18.09329999377951,
+          "ms": 18.568999992567115,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -7914,7 +7914,7 @@
           "id": "law-08",
           "rank": 1,
           "recall": 1.0,
-          "ms": 32.861800005775876,
+          "ms": 18.07580000604503,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -7942,7 +7942,7 @@
           "id": "law-09",
           "rank": 1,
           "recall": 1.0,
-          "ms": 23.68650000425987,
+          "ms": 15.467499993974343,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -7970,7 +7970,7 @@
           "id": "law-10",
           "rank": 1,
           "recall": 1.0,
-          "ms": 28.695900007733144,
+          "ms": 17.412100001820363,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -7998,7 +7998,7 @@
           "id": "law-11",
           "rank": 1,
           "recall": 1.0,
-          "ms": 24.71990000049118,
+          "ms": 18.131499993614852,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -8026,7 +8026,7 @@
           "id": "law-12",
           "rank": 1,
           "recall": 1.0,
-          "ms": 26.988199999323115,
+          "ms": 16.960400011157617,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -8054,7 +8054,7 @@
           "id": "law-13",
           "rank": null,
           "recall": 0.0,
-          "ms": 17.89269999426324,
+          "ms": 17.234500002814457,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -8082,7 +8082,7 @@
           "id": "law-14",
           "rank": null,
           "recall": 0.0,
-          "ms": 19.574200006900355,
+          "ms": 17.24790000298526,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -8110,7 +8110,7 @@
           "id": "law-15",
           "rank": 2,
           "recall": 1.0,
-          "ms": 13.386799997533672,
+          "ms": 55.94580000615679,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -8138,7 +8138,7 @@
           "id": "law-16",
           "rank": 2,
           "recall": 1.0,
-          "ms": 16.5666999964742,
+          "ms": 17.927399996551685,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -8166,7 +8166,7 @@
           "id": "law-17",
           "rank": null,
           "recall": 0.0,
-          "ms": 14.970999996876344,
+          "ms": 19.600500003434718,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -8194,7 +8194,7 @@
           "id": "law-18",
           "rank": 1,
           "recall": 1.0,
-          "ms": 13.493399994331412,
+          "ms": 17.92139999452047,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -8222,7 +8222,7 @@
           "id": "law-19",
           "rank": 1,
           "recall": 1.0,
-          "ms": 15.304100001230836,
+          "ms": 17.3266999918269,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -8250,7 +8250,7 @@
           "id": "law-20",
           "rank": null,
           "recall": 0.0,
-          "ms": 13.251299998955801,
+          "ms": 17.61189999524504,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -8278,7 +8278,7 @@
           "id": "law-21",
           "rank": 2,
           "recall": 1.0,
-          "ms": 10.757500000181608,
+          "ms": 16.674799990141764,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -8306,7 +8306,7 @@
           "id": "law-22",
           "rank": 1,
           "recall": 1.0,
-          "ms": 14.483599996310659,
+          "ms": 17.783500006771646,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -8334,7 +8334,7 @@
           "id": "law-23",
           "rank": 1,
           "recall": 1.0,
-          "ms": 28.05209999496583,
+          "ms": 17.30080001289025,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -8362,7 +8362,7 @@
           "id": "law-24",
           "rank": 1,
           "recall": 1.0,
-          "ms": 22.821200007456355,
+          "ms": 18.121100001735613,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -8390,7 +8390,7 @@
           "id": "law-25",
           "rank": 2,
           "recall": 1.0,
-          "ms": 30.591099988669157,
+          "ms": 17.24720001220703,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -8418,7 +8418,7 @@
           "id": "hb-01",
           "rank": 1,
           "recall": 1.0,
-          "ms": 20.676699990872294,
+          "ms": 17.99159999063704,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -8446,7 +8446,7 @@
           "id": "hb-02",
           "rank": 2,
           "recall": 1.0,
-          "ms": 12.26029999088496,
+          "ms": 15.464399999473244,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -8474,7 +8474,7 @@
           "id": "hb-03",
           "rank": 4,
           "recall": 1.0,
-          "ms": 14.154999997117557,
+          "ms": 16.262400007690303,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -8502,7 +8502,7 @@
           "id": "hb-04",
           "rank": 1,
           "recall": 1.0,
-          "ms": 13.636600007885136,
+          "ms": 15.86350001161918,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -8530,7 +8530,7 @@
           "id": "hb-05",
           "rank": 3,
           "recall": 1.0,
-          "ms": 14.452000003075227,
+          "ms": 15.010700008133426,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -8558,7 +8558,7 @@
           "id": "hb-06",
           "rank": 3,
           "recall": 1.0,
-          "ms": 15.046499989693984,
+          "ms": 15.677300005336292,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -8586,7 +8586,7 @@
           "id": "hb-07",
           "rank": 1,
           "recall": 1.0,
-          "ms": 11.822700005723163,
+          "ms": 16.2486000044737,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -8614,7 +8614,7 @@
           "id": "hb-08",
           "rank": 3,
           "recall": 1.0,
-          "ms": 12.669100004131906,
+          "ms": 16.234699985943735,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -8642,7 +8642,7 @@
           "id": "hb-09",
           "rank": 1,
           "recall": 1.0,
-          "ms": 12.798099996871315,
+          "ms": 16.451799994683824,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -8670,7 +8670,7 @@
           "id": "hb-10",
           "rank": 1,
           "recall": 1.0,
-          "ms": 12.894200001028366,
+          "ms": 16.17699999769684,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -8698,7 +8698,7 @@
           "id": "hb-11",
           "rank": 4,
           "recall": 1.0,
-          "ms": 12.82990000618156,
+          "ms": 16.833500005304813,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -8726,7 +8726,7 @@
           "id": "hb-12",
           "rank": 1,
           "recall": 1.0,
-          "ms": 52.05759999807924,
+          "ms": 15.69910001126118,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -8754,7 +8754,7 @@
           "id": "cmp-01",
           "rank": 1,
           "recall": 0.5,
-          "ms": 25.918200000887737,
+          "ms": 17.69619999686256,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -8782,7 +8782,7 @@
           "id": "follow-01",
           "rank": 3,
           "recall": 1.0,
-          "ms": 17.578400002093986,
+          "ms": 16.172300005564466,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -8810,7 +8810,7 @@
           "id": "follow-02",
           "rank": 1,
           "recall": 1.0,
-          "ms": 14.272399988840334,
+          "ms": 19.053800002438948,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -8838,7 +8838,7 @@
           "id": "both-01",
           "rank": 5,
           "recall": 1.0,
-          "ms": 12.28110000374727,
+          "ms": 16.899299997021444,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -8866,7 +8866,7 @@
           "id": "both-02",
           "rank": 1,
           "recall": 1.0,
-          "ms": 13.016299999435432,
+          "ms": 18.385099989245646,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -8894,7 +8894,7 @@
           "id": "both-03",
           "rank": 1,
           "recall": 1.0,
-          "ms": 13.034300005529076,
+          "ms": 16.530900000361726,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -8922,7 +8922,7 @@
           "id": "both-04",
           "rank": 3,
           "recall": 1.0,
-          "ms": 17.559600004460663,
+          "ms": 17.75719999568537,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -8950,7 +8950,7 @@
           "id": "both-05",
           "rank": 1,
           "recall": 1.0,
-          "ms": 13.488599986885674,
+          "ms": 16.20740001089871,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -8986,15 +8986,15 @@
       "questions": 45,
       "hit_rate": 1.0,
       "mrr": 0.862962962962963,
-      "file_recall_multi": 0.5,
-      "search_ms_p50": 1442.7205999963917,
+      "file_recall_multi": 1.0,
+      "search_ms_p50": 1663.4835000004387,
       "misses": [],
       "per_question": [
         {
           "id": "law-01",
           "rank": 2,
           "recall": 1.0,
-          "ms": 1598.0702999950154,
+          "ms": 1768.284899997525,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -9022,7 +9022,7 @@
           "id": "law-02",
           "rank": 2,
           "recall": 1.0,
-          "ms": 1806.9650000106776,
+          "ms": 2149.56930000335,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -9050,7 +9050,7 @@
           "id": "law-03",
           "rank": 2,
           "recall": 1.0,
-          "ms": 1675.4191000072751,
+          "ms": 1918.0067999986932,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -9078,7 +9078,7 @@
           "id": "law-04",
           "rank": 4,
           "recall": 1.0,
-          "ms": 1817.6773000013782,
+          "ms": 1937.3904999956721,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -9106,7 +9106,7 @@
           "id": "law-05",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1764.9678999878233,
+          "ms": 1846.3494000025094,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -9134,7 +9134,7 @@
           "id": "law-06",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1669.9871000018902,
+          "ms": 1897.4018000008073,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -9162,7 +9162,7 @@
           "id": "law-07",
           "rank": 1,
           "recall": 1.0,
-          "ms": 2267.5062000053003,
+          "ms": 1880.728200005251,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -9190,7 +9190,7 @@
           "id": "law-08",
           "rank": 1,
           "recall": 1.0,
-          "ms": 2244.43049999536,
+          "ms": 94417.63770001126,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -9209,8 +9209,8 @@
               4
             ],
             [
-              "uae-labour-law.pdf",
-              11
+              "brightline-handbook.pdf",
+              1
             ]
           ]
         },
@@ -9218,7 +9218,7 @@
           "id": "law-09",
           "rank": 1,
           "recall": 1.0,
-          "ms": 2578.1382999994094,
+          "ms": 2522.9850000032457,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -9246,7 +9246,7 @@
           "id": "law-10",
           "rank": 1,
           "recall": 1.0,
-          "ms": 2242.6581000036094,
+          "ms": 2358.480500013684,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -9274,7 +9274,7 @@
           "id": "law-11",
           "rank": 1,
           "recall": 1.0,
-          "ms": 2755.907099999604,
+          "ms": 1899.853399998392,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -9302,7 +9302,7 @@
           "id": "law-12",
           "rank": 2,
           "recall": 1.0,
-          "ms": 2311.4280000008876,
+          "ms": 1985.4094000038458,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -9330,7 +9330,7 @@
           "id": "law-13",
           "rank": 3,
           "recall": 1.0,
-          "ms": 2536.639900004957,
+          "ms": 1691.3709999935236,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -9358,7 +9358,7 @@
           "id": "law-14",
           "rank": 1,
           "recall": 1.0,
-          "ms": 2043.110099999467,
+          "ms": 1650.5930999992415,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -9377,8 +9377,8 @@
               11
             ],
             [
-              "uae-labour-law.pdf",
-              11
+              "brightline-handbook.pdf",
+              1
             ]
           ]
         },
@@ -9386,7 +9386,7 @@
           "id": "law-15",
           "rank": 2,
           "recall": 1.0,
-          "ms": 1681.6266999958316,
+          "ms": 1706.2839999998687,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -9405,8 +9405,8 @@
               6
             ],
             [
-              "uae-labour-law.pdf",
-              11
+              "brightline-handbook.pdf",
+              1
             ]
           ]
         },
@@ -9414,7 +9414,7 @@
           "id": "law-16",
           "rank": 2,
           "recall": 1.0,
-          "ms": 1882.8897000057623,
+          "ms": 1837.8376000036951,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -9442,7 +9442,7 @@
           "id": "law-17",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1453.9196000114316,
+          "ms": 1786.0234000108903,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -9470,7 +9470,7 @@
           "id": "law-18",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1390.8498999953736,
+          "ms": 1582.975900004385,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -9498,7 +9498,7 @@
           "id": "law-19",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1311.466199986171,
+          "ms": 1918.8495999987936,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -9526,7 +9526,7 @@
           "id": "law-20",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1386.8141999992076,
+          "ms": 1760.088299997733,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -9554,7 +9554,7 @@
           "id": "law-21",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1327.5694000039948,
+          "ms": 1663.4835000004387,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -9582,7 +9582,7 @@
           "id": "law-22",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1287.7772999927402,
+          "ms": 1708.6782999977004,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -9610,7 +9610,7 @@
           "id": "law-23",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1266.7462999961572,
+          "ms": 1662.6216000004206,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -9638,7 +9638,7 @@
           "id": "law-24",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1250.7845000072848,
+          "ms": 1569.9106999963988,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -9666,7 +9666,7 @@
           "id": "law-25",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1290.2076999889687,
+          "ms": 1713.0289999913657,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -9694,7 +9694,7 @@
           "id": "hb-01",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1321.2540999957127,
+          "ms": 1672.7127999911318,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -9722,7 +9722,7 @@
           "id": "hb-02",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1274.147999996785,
+          "ms": 1697.1384000062244,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -9750,7 +9750,7 @@
           "id": "hb-03",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1342.0426999946358,
+          "ms": 1624.189900001511,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -9778,7 +9778,7 @@
           "id": "hb-04",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1378.144300004351,
+          "ms": 1642.6825999951689,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -9806,7 +9806,7 @@
           "id": "hb-05",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1455.734000002849,
+          "ms": 1564.7915000008652,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -9834,7 +9834,7 @@
           "id": "hb-06",
           "rank": 4,
           "recall": 1.0,
-          "ms": 1392.714400004479,
+          "ms": 1543.7662999902386,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -9862,7 +9862,7 @@
           "id": "hb-07",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1423.9384999964386,
+          "ms": 1302.506899999571,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -9890,7 +9890,7 @@
           "id": "hb-08",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1394.539699991583,
+          "ms": 1318.266100002802,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -9918,7 +9918,7 @@
           "id": "hb-09",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1432.24540000665,
+          "ms": 1256.309999997029,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -9946,7 +9946,7 @@
           "id": "hb-10",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1467.6092000008794,
+          "ms": 1165.7210999983363,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -9974,7 +9974,7 @@
           "id": "hb-11",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1502.2165000118548,
+          "ms": 1265.6961999891791,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -10002,7 +10002,7 @@
           "id": "hb-12",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1352.9525000049034,
+          "ms": 1144.1144999989774,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -10029,8 +10029,8 @@
         {
           "id": "cmp-01",
           "rank": 1,
-          "recall": 0.5,
-          "ms": 1460.2391999942483,
+          "recall": 1.0,
+          "ms": 1204.885800005286,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -10049,8 +10049,8 @@
               21
             ],
             [
-              "uae-labour-law.pdf",
-              32
+              "brightline-handbook.pdf",
+              1
             ]
           ]
         },
@@ -10058,7 +10058,7 @@
           "id": "follow-01",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1436.059599989676,
+          "ms": 1229.710299987346,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -10086,7 +10086,7 @@
           "id": "follow-02",
           "rank": 2,
           "recall": 1.0,
-          "ms": 1442.2760999877937,
+          "ms": 1223.2043999974849,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -10114,7 +10114,7 @@
           "id": "both-01",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1338.3833999978378,
+          "ms": 1178.2456999935675,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -10142,7 +10142,7 @@
           "id": "both-02",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1322.2687000088627,
+          "ms": 1234.940700000152,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -10170,7 +10170,7 @@
           "id": "both-03",
           "rank": 2,
           "recall": 1.0,
-          "ms": 1442.7205999963917,
+          "ms": 1245.8763000031468,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -10198,7 +10198,7 @@
           "id": "both-04",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1432.393499999307,
+          "ms": 1335.8900000021094,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -10226,7 +10226,7 @@
           "id": "both-05",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1453.6262999899918,
+          "ms": 1230.6979999993928,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -10262,15 +10262,15 @@
       "questions": 45,
       "hit_rate": 1.0,
       "mrr": 0.9481481481481481,
-      "file_recall_multi": 0.5,
-      "search_ms_p50": 643.8561999966623,
+      "file_recall_multi": 1.0,
+      "search_ms_p50": 574.1413999930955,
       "misses": [],
       "per_question": [
         {
           "id": "law-01",
           "rank": 1,
           "recall": 1.0,
-          "ms": 657.9652999935206,
+          "ms": 571.5458999911789,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -10298,7 +10298,7 @@
           "id": "law-02",
           "rank": 1,
           "recall": 1.0,
-          "ms": 619.767199998023,
+          "ms": 572.032299998682,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -10326,7 +10326,7 @@
           "id": "law-03",
           "rank": 3,
           "recall": 1.0,
-          "ms": 628.9438999956474,
+          "ms": 568.454100008239,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -10354,7 +10354,7 @@
           "id": "law-04",
           "rank": 1,
           "recall": 1.0,
-          "ms": 667.6272000040626,
+          "ms": 579.7076000017114,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -10382,7 +10382,7 @@
           "id": "law-05",
           "rank": 1,
           "recall": 1.0,
-          "ms": 610.3049000084866,
+          "ms": 604.3493999895873,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -10410,7 +10410,7 @@
           "id": "law-06",
           "rank": 1,
           "recall": 1.0,
-          "ms": 678.9523999905214,
+          "ms": 603.6327999900095,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -10438,7 +10438,7 @@
           "id": "law-07",
           "rank": 1,
           "recall": 1.0,
-          "ms": 639.5514000032563,
+          "ms": 568.2293999998365,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -10466,7 +10466,7 @@
           "id": "law-08",
           "rank": 1,
           "recall": 1.0,
-          "ms": 629.5105000026524,
+          "ms": 532.7975999971386,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -10494,7 +10494,7 @@
           "id": "law-09",
           "rank": 1,
           "recall": 1.0,
-          "ms": 621.3926000054926,
+          "ms": 525.2446999948006,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -10522,7 +10522,7 @@
           "id": "law-10",
           "rank": 1,
           "recall": 1.0,
-          "ms": 611.8968000082532,
+          "ms": 521.9626999896718,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -10550,7 +10550,7 @@
           "id": "law-11",
           "rank": 1,
           "recall": 1.0,
-          "ms": 605.1440000010189,
+          "ms": 574.1413999930955,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -10578,7 +10578,7 @@
           "id": "law-12",
           "rank": 1,
           "recall": 1.0,
-          "ms": 588.5904000024311,
+          "ms": 569.6779999998398,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -10606,7 +10606,7 @@
           "id": "law-13",
           "rank": 3,
           "recall": 1.0,
-          "ms": 581.1576999985846,
+          "ms": 547.6313999970444,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -10634,7 +10634,7 @@
           "id": "law-14",
           "rank": 1,
           "recall": 1.0,
-          "ms": 570.5764000013005,
+          "ms": 570.0026999984402,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -10662,7 +10662,7 @@
           "id": "law-15",
           "rank": 1,
           "recall": 1.0,
-          "ms": 592.9368999932194,
+          "ms": 572.0198000053642,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -10690,7 +10690,7 @@
           "id": "law-16",
           "rank": 1,
           "recall": 1.0,
-          "ms": 668.5369000042556,
+          "ms": 605.9444999991683,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -10718,7 +10718,7 @@
           "id": "law-17",
           "rank": 1,
           "recall": 1.0,
-          "ms": 634.6011999994516,
+          "ms": 651.2640000000829,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -10746,7 +10746,7 @@
           "id": "law-18",
           "rank": 1,
           "recall": 1.0,
-          "ms": 591.1958999931812,
+          "ms": 553.0945999926189,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -10774,7 +10774,7 @@
           "id": "law-19",
           "rank": 1,
           "recall": 1.0,
-          "ms": 721.2724999990314,
+          "ms": 538.8957999966806,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -10802,7 +10802,7 @@
           "id": "law-20",
           "rank": 1,
           "recall": 1.0,
-          "ms": 738.5472000023583,
+          "ms": 570.6333999987692,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -10830,7 +10830,7 @@
           "id": "law-21",
           "rank": 2,
           "recall": 1.0,
-          "ms": 687.6658999972278,
+          "ms": 568.9678000053391,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -10858,7 +10858,7 @@
           "id": "law-22",
           "rank": 1,
           "recall": 1.0,
-          "ms": 663.6023000028217,
+          "ms": 544.2335999978241,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -10886,7 +10886,7 @@
           "id": "law-23",
           "rank": 1,
           "recall": 1.0,
-          "ms": 704.6302999951877,
+          "ms": 550.208400003612,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -10914,7 +10914,7 @@
           "id": "law-24",
           "rank": 1,
           "recall": 1.0,
-          "ms": 695.9275000117486,
+          "ms": 558.3790999953635,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -10942,7 +10942,7 @@
           "id": "law-25",
           "rank": 1,
           "recall": 1.0,
-          "ms": 661.2387999921339,
+          "ms": 574.7639000037452,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -10970,7 +10970,7 @@
           "id": "hb-01",
           "rank": 1,
           "recall": 1.0,
-          "ms": 658.046500000637,
+          "ms": 555.3564000001643,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -10998,7 +10998,7 @@
           "id": "hb-02",
           "rank": 1,
           "recall": 1.0,
-          "ms": 608.518399996683,
+          "ms": 564.8361000057776,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -11026,7 +11026,7 @@
           "id": "hb-03",
           "rank": 1,
           "recall": 1.0,
-          "ms": 589.9357999878703,
+          "ms": 551.1010000045644,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -11054,7 +11054,7 @@
           "id": "hb-04",
           "rank": 1,
           "recall": 1.0,
-          "ms": 641.5467000042554,
+          "ms": 548.6614999972517,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -11082,7 +11082,7 @@
           "id": "hb-05",
           "rank": 1,
           "recall": 1.0,
-          "ms": 625.8579999994254,
+          "ms": 3185.787700000219,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -11110,7 +11110,7 @@
           "id": "hb-06",
           "rank": 1,
           "recall": 1.0,
-          "ms": 725.1732000004267,
+          "ms": 839.221299989731,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -11138,7 +11138,7 @@
           "id": "hb-07",
           "rank": 1,
           "recall": 1.0,
-          "ms": 640.7724000018789,
+          "ms": 861.8743999977596,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -11166,7 +11166,7 @@
           "id": "hb-08",
           "rank": 1,
           "recall": 1.0,
-          "ms": 687.6551000023028,
+          "ms": 890.1339000003645,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -11194,7 +11194,7 @@
           "id": "hb-09",
           "rank": 1,
           "recall": 1.0,
-          "ms": 663.1057000049623,
+          "ms": 912.17099998903,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -11222,7 +11222,7 @@
           "id": "hb-10",
           "rank": 1,
           "recall": 1.0,
-          "ms": 674.6301999955904,
+          "ms": 965.1009999943199,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -11250,7 +11250,7 @@
           "id": "hb-11",
           "rank": 1,
           "recall": 1.0,
-          "ms": 664.9749999924097,
+          "ms": 881.7727000132436,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -11278,7 +11278,7 @@
           "id": "hb-12",
           "rank": 1,
           "recall": 1.0,
-          "ms": 638.4048000036273,
+          "ms": 838.5469000058947,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -11305,8 +11305,8 @@
         {
           "id": "cmp-01",
           "rank": 1,
-          "recall": 0.5,
-          "ms": 643.8561999966623,
+          "recall": 1.0,
+          "ms": 896.1901999864494,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -11325,8 +11325,8 @@
               20
             ],
             [
-              "uae-labour-law.pdf",
-              13
+              "brightline-handbook.pdf",
+              1
             ]
           ]
         },
@@ -11334,7 +11334,7 @@
           "id": "follow-01",
           "rank": 1,
           "recall": 1.0,
-          "ms": 653.2794999948237,
+          "ms": 907.137000001967,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -11362,7 +11362,7 @@
           "id": "follow-02",
           "rank": 1,
           "recall": 1.0,
-          "ms": 671.5324000106193,
+          "ms": 968.5519999911776,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -11390,7 +11390,7 @@
           "id": "both-01",
           "rank": 1,
           "recall": 1.0,
-          "ms": 672.9409999970812,
+          "ms": 934.3290999968303,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -11418,7 +11418,7 @@
           "id": "both-02",
           "rank": 1,
           "recall": 1.0,
-          "ms": 649.8353999922983,
+          "ms": 866.5872999990825,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -11446,7 +11446,7 @@
           "id": "both-03",
           "rank": 2,
           "recall": 1.0,
-          "ms": 718.3396999898832,
+          "ms": 827.6962999952957,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -11474,7 +11474,7 @@
           "id": "both-04",
           "rank": 1,
           "recall": 1.0,
-          "ms": 620.536100002937,
+          "ms": 821.7830999928992,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -11502,7 +11502,7 @@
           "id": "both-05",
           "rank": 1,
           "recall": 1.0,
-          "ms": 625.2332000003662,
+          "ms": 782.7008000022033,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -11539,7 +11539,7 @@
       "hit_rate": 0.9777777777777777,
       "mrr": 0.8600000000000001,
       "file_recall_multi": 0.0,
-      "search_ms_p50": 1139.9160000000848,
+      "search_ms_p50": 1173.8789999944856,
       "misses": [
         "cmp-01"
       ],
@@ -11548,7 +11548,7 @@
           "id": "law-01",
           "rank": 1,
           "recall": 1.0,
-          "ms": 24.263500003144145,
+          "ms": 23.7014000013005,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -11576,7 +11576,7 @@
           "id": "law-02",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1391.1135999951512,
+          "ms": 1478.2684999954654,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -11604,7 +11604,7 @@
           "id": "law-03",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1329.4503999932203,
+          "ms": 1662.9378000070574,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -11632,7 +11632,7 @@
           "id": "law-04",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1278.484299997217,
+          "ms": 1173.8789999944856,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -11660,7 +11660,7 @@
           "id": "law-05",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1327.8181999921799,
+          "ms": 1153.1021999981022,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -11688,7 +11688,7 @@
           "id": "law-06",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1311.109000002034,
+          "ms": 1151.5932000038447,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -11716,7 +11716,7 @@
           "id": "law-07",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1155.4070999991382,
+          "ms": 1292.3956999875372,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -11744,7 +11744,7 @@
           "id": "law-08",
           "rank": 3,
           "recall": 1.0,
-          "ms": 1121.369100001175,
+          "ms": 1139.655999999377,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -11772,7 +11772,7 @@
           "id": "law-09",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1121.3724999979604,
+          "ms": 1200.3111999947578,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -11800,7 +11800,7 @@
           "id": "law-10",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1148.893000005046,
+          "ms": 1229.8213000030955,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -11828,7 +11828,7 @@
           "id": "law-11",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1118.959100000211,
+          "ms": 1100.720899994485,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -11856,7 +11856,7 @@
           "id": "law-12",
           "rank": 2,
           "recall": 1.0,
-          "ms": 1234.2360000038752,
+          "ms": 1118.610000004992,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -11884,7 +11884,7 @@
           "id": "law-13",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1205.845299991779,
+          "ms": 1145.3975999902468,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -11912,7 +11912,7 @@
           "id": "law-14",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1133.6683999979869,
+          "ms": 1128.8229999918258,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -11940,7 +11940,7 @@
           "id": "law-15",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1145.3421000042,
+          "ms": 1111.378000001423,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -11968,7 +11968,7 @@
           "id": "law-16",
           "rank": 2,
           "recall": 1.0,
-          "ms": 1129.4494000030681,
+          "ms": 1438.2501000072807,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -11996,7 +11996,7 @@
           "id": "law-17",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1612.3466000135522,
+          "ms": 1227.828999995836,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -12024,7 +12024,7 @@
           "id": "law-18",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1132.960599992657,
+          "ms": 1124.502599996049,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -12052,7 +12052,7 @@
           "id": "law-19",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1148.1701000011526,
+          "ms": 1218.6216999980388,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -12080,7 +12080,7 @@
           "id": "law-20",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1177.2023000085028,
+          "ms": 1229.559400002472,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -12108,7 +12108,7 @@
           "id": "law-21",
           "rank": 5,
           "recall": 1.0,
-          "ms": 1119.5747000019765,
+          "ms": 1123.8893000117969,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -12136,7 +12136,7 @@
           "id": "law-22",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1148.5128999920562,
+          "ms": 1224.9219000077574,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -12164,7 +12164,7 @@
           "id": "law-23",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1129.649500013329,
+          "ms": 1226.033600003575,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -12192,7 +12192,7 @@
           "id": "law-24",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1119.5956000010483,
+          "ms": 1222.0153999951435,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -12220,7 +12220,7 @@
           "id": "law-25",
           "rank": 2,
           "recall": 1.0,
-          "ms": 1137.6091999991331,
+          "ms": 1120.918200002052,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -12248,7 +12248,7 @@
           "id": "hb-01",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1190.2520000003278,
+          "ms": 1226.7523000045912,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -12276,7 +12276,7 @@
           "id": "hb-02",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1186.0472000116715,
+          "ms": 1221.2244999973336,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -12304,7 +12304,7 @@
           "id": "hb-03",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1136.6390000039246,
+          "ms": 1127.216499997303,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -12332,7 +12332,7 @@
           "id": "hb-04",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1123.1306999980006,
+          "ms": 1228.1292000116082,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -12360,7 +12360,7 @@
           "id": "hb-05",
           "rank": 2,
           "recall": 1.0,
-          "ms": 1139.9160000000848,
+          "ms": 1127.4827000015648,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -12388,7 +12388,7 @@
           "id": "hb-06",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1245.5786999926204,
+          "ms": 1113.5980999970343,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -12416,7 +12416,7 @@
           "id": "hb-07",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1153.138299996499,
+          "ms": 1431.6477999964263,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -12444,7 +12444,7 @@
           "id": "hb-08",
           "rank": 3,
           "recall": 1.0,
-          "ms": 1138.9546999998856,
+          "ms": 1235.3315999935148,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -12472,7 +12472,7 @@
           "id": "hb-09",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1156.8051000067499,
+          "ms": 1119.2994000011822,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -12500,7 +12500,7 @@
           "id": "hb-10",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1097.2191000037128,
+          "ms": 1116.7265999974916,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -12528,7 +12528,7 @@
           "id": "hb-11",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1138.1215000001248,
+          "ms": 1327.7801999938674,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -12556,7 +12556,7 @@
           "id": "hb-12",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1362.1639000048162,
+          "ms": 1115.7849000010174,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -12584,7 +12584,7 @@
           "id": "cmp-01",
           "rank": null,
           "recall": 0.0,
-          "ms": 1125.9385000012117,
+          "ms": 1372.4802999931853,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -12612,7 +12612,7 @@
           "id": "follow-01",
           "rank": 2,
           "recall": 1.0,
-          "ms": 1219.8176000092644,
+          "ms": 1192.7875999972457,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -12640,7 +12640,7 @@
           "id": "follow-02",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1121.0382999997819,
+          "ms": 1228.181600003154,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -12668,7 +12668,7 @@
           "id": "both-01",
           "rank": 3,
           "recall": 1.0,
-          "ms": 1121.3099000015063,
+          "ms": 1220.3959000034956,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -12696,7 +12696,7 @@
           "id": "both-02",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1123.6759000021266,
+          "ms": 1092.3228000028757,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -12724,7 +12724,7 @@
           "id": "both-03",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1125.7877000025474,
+          "ms": 1146.1904000025243,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -12752,7 +12752,7 @@
           "id": "both-04",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1114.8777000053087,
+          "ms": 1131.9287000078475,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -12780,7 +12780,7 @@
           "id": "both-05",
           "rank": 1,
           "recall": 1.0,
-          "ms": 1145.3538999921875,
+          "ms": 1112.3755000007804,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -12817,7 +12817,7 @@
       "hit_rate": 0.9777777777777777,
       "mrr": 0.772962962962963,
       "file_recall_multi": 1.0,
-      "search_ms_p50": 26.044799989904277,
+      "search_ms_p50": 26.753700003609993,
       "misses": [
         "law-13"
       ],
@@ -12826,7 +12826,7 @@
           "id": "law-01",
           "rank": 1,
           "recall": 1.0,
-          "ms": 24.479300001985393,
+          "ms": 27.890099998330697,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -12854,7 +12854,7 @@
           "id": "law-02",
           "rank": 1,
           "recall": 1.0,
-          "ms": 24.965500007965602,
+          "ms": 26.64050000021234,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -12882,7 +12882,7 @@
           "id": "law-03",
           "rank": 1,
           "recall": 1.0,
-          "ms": 28.35870000126306,
+          "ms": 30.49730000202544,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -12910,7 +12910,7 @@
           "id": "law-04",
           "rank": 1,
           "recall": 1.0,
-          "ms": 28.419900001608767,
+          "ms": 31.29569999873638,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -12938,7 +12938,7 @@
           "id": "law-05",
           "rank": 3,
           "recall": 1.0,
-          "ms": 26.94950001023244,
+          "ms": 25.485899997875094,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -12966,7 +12966,7 @@
           "id": "law-06",
           "rank": 1,
           "recall": 1.0,
-          "ms": 28.69940000528004,
+          "ms": 27.04950000043027,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -12994,7 +12994,7 @@
           "id": "law-07",
           "rank": 1,
           "recall": 1.0,
-          "ms": 32.32159999606665,
+          "ms": 28.64449999469798,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -13022,7 +13022,7 @@
           "id": "law-08",
           "rank": 1,
           "recall": 1.0,
-          "ms": 27.80880000500474,
+          "ms": 29.282499992405064,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -13050,7 +13050,7 @@
           "id": "law-09",
           "rank": 2,
           "recall": 1.0,
-          "ms": 23.880400010966696,
+          "ms": 22.136200001114048,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -13078,7 +13078,7 @@
           "id": "law-10",
           "rank": 2,
           "recall": 1.0,
-          "ms": 25.942400010535493,
+          "ms": 23.700899997493252,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -13106,7 +13106,7 @@
           "id": "law-11",
           "rank": 1,
           "recall": 1.0,
-          "ms": 29.273199994349852,
+          "ms": 29.623299997183494,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -13134,7 +13134,7 @@
           "id": "law-12",
           "rank": 4,
           "recall": 1.0,
-          "ms": 24.162799993064255,
+          "ms": 25.743299993337132,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -13162,7 +13162,7 @@
           "id": "law-13",
           "rank": null,
           "recall": 0.0,
-          "ms": 24.468299990985543,
+          "ms": 26.908600004389882,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -13190,7 +13190,7 @@
           "id": "law-14",
           "rank": 2,
           "recall": 1.0,
-          "ms": 61.19139998918399,
+          "ms": 28.382799995597452,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -13218,7 +13218,7 @@
           "id": "law-15",
           "rank": 1,
           "recall": 1.0,
-          "ms": 27.56829999270849,
+          "ms": 25.33999999286607,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -13246,7 +13246,7 @@
           "id": "law-16",
           "rank": 2,
           "recall": 1.0,
-          "ms": 26.905599996098317,
+          "ms": 26.764100010041147,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -13274,7 +13274,7 @@
           "id": "law-17",
           "rank": 3,
           "recall": 1.0,
-          "ms": 26.17340000870172,
+          "ms": 36.324300002888776,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -13302,7 +13302,7 @@
           "id": "law-18",
           "rank": 1,
           "recall": 1.0,
-          "ms": 24.256899996544234,
+          "ms": 25.736600000527687,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -13330,7 +13330,7 @@
           "id": "law-19",
           "rank": 2,
           "recall": 1.0,
-          "ms": 26.315299997804686,
+          "ms": 29.014700005063787,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -13358,7 +13358,7 @@
           "id": "law-20",
           "rank": 1,
           "recall": 1.0,
-          "ms": 28.621000004932284,
+          "ms": 29.642900000908412,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -13386,7 +13386,7 @@
           "id": "law-21",
           "rank": 5,
           "recall": 1.0,
-          "ms": 24.018800002522767,
+          "ms": 22.54620000894647,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -13414,7 +13414,7 @@
           "id": "law-22",
           "rank": 3,
           "recall": 1.0,
-          "ms": 30.189799988875166,
+          "ms": 27.933999997912906,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -13442,7 +13442,7 @@
           "id": "law-23",
           "rank": 1,
           "recall": 1.0,
-          "ms": 23.724200000287965,
+          "ms": 25.831200007814914,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -13470,7 +13470,7 @@
           "id": "law-24",
           "rank": 1,
           "recall": 1.0,
-          "ms": 26.489500000025146,
+          "ms": 24.014200011151843,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -13498,7 +13498,7 @@
           "id": "law-25",
           "rank": 1,
           "recall": 1.0,
-          "ms": 25.76750000298489,
+          "ms": 26.248199996189214,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -13526,7 +13526,7 @@
           "id": "hb-01",
           "rank": 1,
           "recall": 1.0,
-          "ms": 32.37870000884868,
+          "ms": 28.888000000733882,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -13554,7 +13554,7 @@
           "id": "hb-02",
           "rank": 1,
           "recall": 1.0,
-          "ms": 26.120399998035282,
+          "ms": 22.517299992614426,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -13582,7 +13582,7 @@
           "id": "hb-03",
           "rank": 3,
           "recall": 1.0,
-          "ms": 31.706699999631383,
+          "ms": 23.396900010993704,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -13610,7 +13610,7 @@
           "id": "hb-04",
           "rank": 1,
           "recall": 1.0,
-          "ms": 27.500400014105253,
+          "ms": 21.11289999447763,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -13638,7 +13638,7 @@
           "id": "hb-05",
           "rank": 2,
           "recall": 1.0,
-          "ms": 22.98500000324566,
+          "ms": 20.239899997250177,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -13666,7 +13666,7 @@
           "id": "hb-06",
           "rank": 2,
           "recall": 1.0,
-          "ms": 23.144900012994185,
+          "ms": 22.21940000890754,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -13694,7 +13694,7 @@
           "id": "hb-07",
           "rank": 1,
           "recall": 1.0,
-          "ms": 23.36170000489801,
+          "ms": 21.680499994545244,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -13722,7 +13722,7 @@
           "id": "hb-08",
           "rank": 2,
           "recall": 1.0,
-          "ms": 28.20600000268314,
+          "ms": 29.842200005077757,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -13750,7 +13750,7 @@
           "id": "hb-09",
           "rank": 1,
           "recall": 1.0,
-          "ms": 25.190500004100613,
+          "ms": 19.91950000228826,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -13778,7 +13778,7 @@
           "id": "hb-10",
           "rank": 2,
           "recall": 1.0,
-          "ms": 27.272999999695458,
+          "ms": 21.478100010426715,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -13806,7 +13806,7 @@
           "id": "hb-11",
           "rank": 1,
           "recall": 1.0,
-          "ms": 25.878000000375323,
+          "ms": 28.51340000052005,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -13834,7 +13834,7 @@
           "id": "hb-12",
           "rank": 1,
           "recall": 1.0,
-          "ms": 24.18149998993613,
+          "ms": 24.17099999729544,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -13862,7 +13862,7 @@
           "id": "cmp-01",
           "rank": 1,
           "recall": 1.0,
-          "ms": 25.935799989383668,
+          "ms": 29.470199995557778,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -13890,7 +13890,7 @@
           "id": "follow-01",
           "rank": 1,
           "recall": 1.0,
-          "ms": 26.044799989904277,
+          "ms": 26.165300005231984,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -13918,7 +13918,7 @@
           "id": "follow-02",
           "rank": 1,
           "recall": 1.0,
-          "ms": 26.16429999761749,
+          "ms": 31.892500002868474,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -13946,7 +13946,7 @@
           "id": "both-01",
           "rank": 2,
           "recall": 1.0,
-          "ms": 25.309099990408868,
+          "ms": 26.426299999002367,
           "pages": [
             [
               "uae-labour-law.pdf",
@@ -13974,7 +13974,7 @@
           "id": "both-02",
           "rank": 1,
           "recall": 1.0,
-          "ms": 24.409799996647052,
+          "ms": 32.7021999983117,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -14002,7 +14002,7 @@
           "id": "both-03",
           "rank": 1,
           "recall": 1.0,
-          "ms": 24.66229999845382,
+          "ms": 29.13039999839384,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -14030,7 +14030,7 @@
           "id": "both-04",
           "rank": 1,
           "recall": 1.0,
-          "ms": 18.393100006505847,
+          "ms": 28.9558000076795,
           "pages": [
             [
               "brightline-handbook.pdf",
@@ -14058,7 +14058,7 @@
           "id": "both-05",
           "rank": 1,
           "recall": 1.0,
-          "ms": 19.209399993997067,
+          "ms": 26.753700003609993,
           "pages": [
             [
               "brightline-handbook.pdf",

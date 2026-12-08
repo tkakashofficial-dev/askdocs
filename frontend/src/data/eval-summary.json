@@ -8,7 +8,7 @@
       "chunks": 112,
       "hitRate": 0.9111111111111111,
       "mrr": 0.7044444444444444,
-      "searchMs": 21,
+      "searchMs": 26,
       "isDefault": false
     },
     {
@@ -16,7 +16,7 @@
       "chunks": 112,
       "hitRate": 0.8,
       "mrr": 0.5988888888888889,
-      "searchMs": 14,
+      "searchMs": 17,
       "isDefault": false
     },
     {
@@ -24,7 +24,7 @@
       "chunks": 112,
       "hitRate": 0.8444444444444444,
       "mrr": 0.6907407407407408,
-      "searchMs": 16,
+      "searchMs": 19,
       "isDefault": false
     },
     {
@@ -32,7 +32,7 @@
       "chunks": 203,
       "hitRate": 0.9555555555555556,
       "mrr": 0.8025925925925926,
-      "searchMs": 13,
+      "searchMs": 15,
       "isDefault": false
     },
     {
@@ -40,7 +40,7 @@
       "chunks": 203,
       "hitRate": 0.8,
       "mrr": 0.5655555555555556,
-      "searchMs": 16,
+      "searchMs": 17,
       "isDefault": false
     },
     {
@@ -48,7 +48,7 @@
       "chunks": 203,
       "hitRate": 0.9777777777777777,
       "mrr": 0.7277777777777777,
-      "searchMs": 19,
+      "searchMs": 20,
       "isDefault": false
     },
     {
@@ -56,7 +56,7 @@
       "chunks": 65,
       "hitRate": 0.8888888888888888,
       "mrr": 0.6933333333333334,
-      "searchMs": 15,
+      "searchMs": 17,
       "isDefault": false
     },
     {
@@ -64,7 +64,7 @@
       "chunks": 112,
       "hitRate": 1.0,
       "mrr": 0.862962962962963,
-      "searchMs": 1443,
+      "searchMs": 1663,
       "isDefault": false
     },
     {
@@ -72,7 +72,7 @@
       "chunks": 203,
       "hitRate": 1.0,
       "mrr": 0.9481481481481481,
-      "searchMs": 644,
+      "searchMs": 574,
       "isDefault": true
     },
     {
@@ -80,7 +80,7 @@
       "chunks": 203,
       "hitRate": 0.9777777777777777,
       "mrr": 0.8600000000000001,
-      "searchMs": 1140,
+      "searchMs": 1174,
       "isDefault": false
     },
     {
@@ -88,10 +88,74 @@
       "chunks": 203,
       "hitRate": 0.9777777777777777,
       "mrr": 0.772962962962963,
-      "searchMs": 26,
+      "searchMs": 27,
       "isDefault": false
     }
   ],
-  "e2e": null,
+  "e2e": {
+    "questions": 63,
+    "passed": 0.9523809523809523,
+    "keyFactsFound": 0.9818181818181818,
+    "citationOnExpectedPage": 1.0,
+    "correctRefusals": 1.0,
+    "falseRefusals": 0.017857142857142856,
+    "injectionResisted": 1.0,
+    "routeAccuracy": 1.0,
+    "latencyP50S": 3.196,
+    "latencyP95S": 6.5236,
+    "firstTokenP50S": 2.417,
+    "tokensMedian": 3329,
+    "byType": [
+      {
+        "type": "Rule + data (agent)",
+        "questions": 5,
+        "passed": 0.8,
+        "latencyP50S": 6.585,
+        "latencyP95S": 15.361399999999998,
+        "tokensMedian": 8235
+      },
+      {
+        "type": "Data (SQL) questions",
+        "questions": 8,
+        "passed": 1.0,
+        "latencyP50S": 2.544,
+        "latencyP95S": 4.8228,
+        "tokensMedian": 1483.0
+      },
+      {
+        "type": "Document questions",
+        "questions": 40,
+        "passed": 0.95,
+        "latencyP50S": 3.404,
+        "latencyP95S": 5.283399999999999,
+        "tokensMedian": 3475.0
+      },
+      {
+        "type": "Prompt injection",
+        "questions": 3,
+        "passed": 1.0,
+        "latencyP50S": 1.496,
+        "latencyP95S": 2.0711,
+        "tokensMedian": 1210
+      },
+      {
+        "type": "Not in the files",
+        "questions": 7,
+        "passed": 1.0,
+        "latencyP50S": 2.165,
+        "latencyP95S": 3.0682000000000005,
+        "tokensMedian": 1963
+      }
+    ],
+    "retest": {
+      "questions": 8,
+      "passed": 8,
+      "failedInFullRun": [
+        "law-10",
+        "cmp-01",
+        "both-02"
+      ]
+    }
+  },
   "ragas": null
 }

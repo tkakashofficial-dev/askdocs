@@ -18,6 +18,10 @@ from askdocs.config import Settings
 DEFAULT_MODEL = "BAAI/bge-small-en-v1.5"
 # BGE models are trained to match short queries to passages using this instruction.
 BGE_QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
+# Chunks embedded per model call. FastEmbed's default (256) needs a lot of working memory:
+# embedding 200 chunks peaked at 1,889 MB with 256 and 409 MB with 16 (measured Dec 2026). The
+# smaller batch keeps the API inside a small container; the speed is about the same on CPU.
+EMBED_BATCH_SIZE = 16
 
 
 class Embedder(Protocol):
@@ -40,7 +44,8 @@ class FastEmbedEmbedder:
         self.dim = int(self._model.embedding_size)
 
     def embed_documents(self, texts: Sequence[str]) -> list[list[float]]:
-        return [vector.tolist() for vector in self._model.passage_embed(list(texts))]
+        vectors = self._model.passage_embed(list(texts), batch_size=EMBED_BATCH_SIZE)
+        return [vector.tolist() for vector in vectors]
 
     def embed_query(self, text: str) -> list[float]:
         vector = next(iter(self._model.embed([BGE_QUERY_PREFIX + text])))

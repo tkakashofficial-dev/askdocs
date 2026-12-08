@@ -9,9 +9,15 @@ re-orders them, and the best k go to the model.
 
 On by default (RERANK=false turns it off): in eval/retrieval_eval.py it raised MRR@5 from 0.73
 to 0.95 on the sample files (200-token chunks, 45 questions).
+
+File variety: a question that compares two files needs a passage from each. In the end-to-end
+eval, "Does the handbook give less annual leave than UAE law?" ranked six law passages above the
+handbook's leave section, so the model saw only the law and refused. Now a file whose best
+passage is in the top VARIETY_WINDOW keeps at least one of the k slots.
 """
 
 import asyncio
+from collections import Counter
 from collections.abc import Sequence
 from dataclasses import replace
 from pathlib import Path
@@ -24,6 +30,9 @@ from askdocs.embeddings import Embedder
 from askdocs.retrieval.search import SearchMode, SearchResult, search
 
 DEFAULT_RERANK_MODEL = "Xenova/ms-marco-MiniLM-L-6-v2"  # ~80 MB, runs on CPU
+
+# A file with a passage in the top VARIETY_WINDOW ranked candidates keeps one of the k slots.
+VARIETY_WINDOW = 10
 
 
 class Reranker(Protocol):
@@ -44,6 +53,33 @@ class CrossEncoderReranker:
         return [replace(results[i], score=float(scores[i])) for i in order]
 
 
+def keep_file_variety(
+    ranked: Sequence[SearchResult], k: int, window: int = VARIETY_WINDOW
+) -> list[SearchResult]:
+    """The best k passages, but every file with a passage in the top `window` keeps one slot.
+
+    A missing file's best passage replaces the lowest-ranked passage of a file that has more
+    than one. At most k // 2 slots change, so the ranking still decides most of what the model
+    reads. The result keeps the ranking order.
+    """
+    files = [r.document_id for r in ranked]
+    picked = list(range(min(k, len(ranked))))
+    present = {files[i] for i in picked}
+    newcomers = []
+    for i in range(len(picked), min(window, len(ranked))):
+        if files[i] not in present:
+            present.add(files[i])
+            newcomers.append(i)
+    for i in newcomers[: k // 2]:
+        counts = Counter(files[j] for j in picked)
+        drop = next((j for j in reversed(picked) if counts[files[j]] > 1), None)
+        if drop is None:
+            break
+        picked.remove(drop)
+        picked.append(i)
+    return [ranked[i] for i in sorted(picked)]
+
+
 async def find_passages(
     db: AsyncSession,
     *,
@@ -55,7 +91,8 @@ async def find_passages(
     candidates: int = 20,
     mode: SearchMode = SearchMode.HYBRID,
 ) -> list[SearchResult]:
-    """Search, then (when a reranker is given) re-order a larger candidate list and keep k."""
+    """Search, then (when a reranker is given) re-order a larger candidate list and keep k,
+    with at least one passage from every file that ranks in the top VARIETY_WINDOW."""
     if reranker is None:
         return await search(
             db, query=query, session_id=session_id, embedder=embedder, k=k, mode=mode
@@ -70,4 +107,5 @@ async def find_passages(
         candidates=max(candidates, 20),
     )
     # CPU work: keep the event loop free.
-    return await asyncio.to_thread(reranker.rerank, query, found, k)
+    ranked = await asyncio.to_thread(reranker.rerank, query, found, len(found))
+    return keep_file_variety(ranked, k)

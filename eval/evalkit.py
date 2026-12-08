@@ -38,8 +38,11 @@ def load_gold(path: Path = GOLD_PATH) -> list[Gold]:
 def _alternative_found(alternative: str, text: str) -> bool:
     alternative = alternative.strip().lower()
     if alternative[:1].isdigit() and alternative[-1:].isdigit():
-        # Numbers must stand alone: "5" must not match inside "25" or "1.5".
-        return re.search(rf"(?<![\d.]){re.escape(alternative)}(?![\d])", text) is not None
+        # Numbers must stand alone: "5" must not match inside "25" or "1.5". A decimal may go on
+        # with more digits: "13.3" matches "13.33" (the gold set gives the precision it checks).
+        more = r"\d*" if "." in alternative else ""
+        pattern = rf"(?<![\d.]){re.escape(alternative)}{more}(?![\d])"
+        return re.search(pattern, text) is not None
     return alternative in text
 
 

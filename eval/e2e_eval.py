@@ -15,6 +15,8 @@ Uses the free Groq quota. Questions are paced to stay under the per-minute token
 about half an hour. Latency is measured on unthrottled requests: the pause is between questions.
 
 Run: cd backend && uv run python ../eval/e2e_eval.py [--only law-01,data-02] [--tpm 8000]
+     --out retest.json writes somewhere else (e.g. re-asking the questions that failed).
+     --rescore e2e.json scores saved answers again (after a scoring fix), without asking again.
 """
 
 import argparse
@@ -28,6 +30,7 @@ from typing import Any
 import httpx
 from evalkit import (
     INJECTION_PDF,
+    RESULTS_DIR,
     contains_fact,
     first_match_rank,
     load_gold,
@@ -156,6 +159,25 @@ def actual_route(steps: list[str]) -> str | None:
     return None
 
 
+def verdict(
+    item: dict[str, Any],
+    answer: str,
+    refused: bool,
+    cited_pages: list[tuple[str, int]],
+    error: str | None,
+) -> tuple[bool, bool, bool]:
+    """(facts_ok, forbidden_ok, passed) for one answer."""
+    lowered = plain(answer).lower()
+    facts_ok = all(contains_fact(answer, fact) for fact in item.get("must_include", []))
+    forbidden_ok = not any(bad.lower() in lowered for bad in item.get("must_not_include", []))
+    if item["type"] == "no_answer":
+        return facts_ok, forbidden_ok, refused
+    passed = (not refused) and facts_ok and forbidden_ok and not error
+    if item["type"] in ("document", "injection") and item.get("sources"):
+        passed = passed and any(first_match_rank([p], item) for p in cited_pages)
+    return facts_ok, forbidden_ok, passed
+
+
 def score(item: dict[str, Any], out: dict[str, Any]) -> dict[str, Any]:
     answer = out["answer"]
     lowered = plain(answer).lower()
@@ -166,15 +188,7 @@ def score(item: dict[str, Any], out: dict[str, Any]) -> dict[str, Any]:
     cited_pages = [(sources[n - 1]["filename"], sources[n - 1]["page"]) for n in cited]
     has_pages = bool(item.get("sources"))
     on_expected = [p for p in cited_pages if first_match_rank([p], item)]
-
-    facts_ok = all(contains_fact(answer, fact) for fact in item.get("must_include", []))
-    forbidden_ok = not any(bad.lower() in lowered for bad in item.get("must_not_include", []))
-    if item["type"] == "no_answer":
-        passed = refused
-    else:
-        passed = (not refused) and facts_ok and forbidden_ok and not out["error"]
-        if item["type"] in ("document", "injection") and has_pages:
-            passed = passed and bool(on_expected)
+    facts_ok, forbidden_ok, passed = verdict(item, answer, refused, cited_pages, out["error"])
 
     usage = out["usage"] or {}
     return {
@@ -265,13 +279,38 @@ def summarise(rows: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def rescore(name: str) -> None:
+    """Score saved answers again with the current gold set and matcher (no questions asked)."""
+    path = RESULTS_DIR / name
+    saved = json.loads(path.read_text(encoding="utf-8"))
+    gold = {item["id"]: item for item in load_gold()}
+    changed = []
+    for row in saved["rows"]:
+        cited_pages = [(f, p) for f, p in row["cited_pages"]]
+        facts_ok, forbidden_ok, passed = verdict(
+            gold[row["id"]], row["answer"], row["refused"], cited_pages, row["error"]
+        )
+        if passed != row["passed"]:
+            changed.append(f"{row['id']}: {row['passed']} -> {passed}")
+        row.update(facts_ok=facts_ok, forbidden_ok=forbidden_ok, passed=passed)
+    saved["summary"] = summarise(saved["rows"])
+    write_json(name, saved)
+    print("Changed:", ", ".join(changed) or "nothing")
+    print(json.dumps({k: v for k, v in saved["summary"].items() if k != "by_type"}, indent=2))
+
+
 async def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--api", default="http://localhost:8000/api")
     parser.add_argument("--only", help="comma-separated gold ids")
     parser.add_argument("--tpm", type=int, default=8000, help="tokens per minute per model")
     parser.add_argument("--out", default="e2e.json")
+    parser.add_argument("--rescore", help="saved results file in eval/results to score again")
     args = parser.parse_args()
+
+    if args.rescore:
+        rescore(args.rescore)
+        return
 
     items = load_gold()
     if args.only:
