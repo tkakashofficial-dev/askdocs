@@ -8,7 +8,10 @@ Compared:
 - chunk size: 200 / 400 / 800 tokens
 - search mode: vector only / keyword only / hybrid (200 and 400 tokens)
 - embeddings: local bge-small (FastEmbed) / Gemini gemini-embedding-2 cut to 384 numbers (200)
-- reranker: off / on (cross-encoder re-orders the top 20 hybrid hits)
+- reranker: off / on (cross-encoder re-orders the top 20 hybrid hits): ms-marco-MiniLM (the
+  app's local default) and bge-reranker-base (the model the live demo calls on Workers AI)
+- the live demo setup itself: bge-small + bge-reranker-base on Cloudflare Workers AI (needs
+  CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN; skipped without them)
 
 Metrics (k = 5):
 - hit rate@5: share of questions with at least one passage from an expected page in the top 5
@@ -17,12 +20,14 @@ Metrics (k = 5):
 - search ms: median time per search (includes embedding the question)
 
 Run: cd backend && uv run python ../eval/retrieval_eval.py [--skip-gemini] [--rebuild]
+     --only "name;name" runs some setups and keeps the saved results of the others
 CI:  uv run python ../eval/retrieval_eval.py --ci   (only the app's default setup, local models,
      fails if the hit rate drops below MIN_CI_HIT_RATE)
 """
 
 import argparse
 import asyncio
+import json
 import statistics
 import time
 from dataclasses import dataclass
@@ -30,6 +35,7 @@ from typing import Any
 
 from evalkit import (
     DEMO_DIR,
+    RESULTS_DIR,
     first_match_rank,
     load_gold,
     page_recall,
@@ -41,25 +47,37 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from askdocs.config import get_settings
 from askdocs.db.models import Chunk, Document, DocumentStatus
 from askdocs.db.session import create_engine, create_session_factory
-from askdocs.embeddings import Embedder, FastEmbedEmbedder, GeminiEmbedder
+from askdocs.embeddings import CloudflareEmbedder, Embedder, FastEmbedEmbedder, GeminiEmbedder
+from askdocs.ingestion.pdf_parser import set_layout
 from askdocs.ingestion.pipeline import ingest_pdf
-from askdocs.retrieval.rerank import CrossEncoderReranker, Reranker, find_passages
+from askdocs.retrieval.rerank import (
+    CloudflareReranker,
+    CrossEncoderReranker,
+    Reranker,
+    find_passages,
+)
 from askdocs.retrieval.search import SearchMode
+from askdocs.workers_ai import workers_ai_from_settings
 
 K = 5
 PDFS = ("uae-labour-law.pdf", "brightline-handbook.pdf")
 OVERLAP = {200: 30, 400: 60, 800: 120}  # about 15% of the chunk size
 DEFAULT_SETUP = "200 tokens, hybrid + reranker"  # what the app uses (chunker.py, config.py)
+LIVE_SETUP = "Live demo: Workers AI bge-small + bge-reranker-base"
+FAST_PARSER_SETUP = "200 tokens, hybrid + reranker, fast PDF parser"
+LIVE_UPLOADS_SETUP = "Live demo uploads: Workers AI + fast PDF parser"
+BGE_RERANKER = "BAAI/bge-reranker-base"
 MIN_CI_HIT_RATE = 0.95
 
 
 @dataclass(frozen=True)
 class Setup:
     name: str
-    embedder: str  # "fastembed" | "gemini"
+    embedder: str  # "fastembed" | "gemini" | "cloudflare"
     chunk_tokens: int
     mode: SearchMode
-    rerank: bool = False
+    rerank: str | None = None  # "minilm" | "bge" (both local) | "cloudflare"
+    layout: bool = True  # False: the plain PDF parser (PDF_LAYOUT=false on the free host)
 
 
 SETUPS = (
@@ -70,10 +88,14 @@ SETUPS = (
     Setup("200 tokens, keyword only", "fastembed", 200, SearchMode.KEYWORD),
     Setup("200 tokens, hybrid", "fastembed", 200, SearchMode.HYBRID),
     Setup("800 tokens, hybrid", "fastembed", 800, SearchMode.HYBRID),
-    Setup("400 tokens, hybrid + reranker", "fastembed", 400, SearchMode.HYBRID, rerank=True),
-    Setup(DEFAULT_SETUP, "fastembed", 200, SearchMode.HYBRID, rerank=True),
+    Setup("400 tokens, hybrid + reranker", "fastembed", 400, SearchMode.HYBRID, rerank="minilm"),
+    Setup(DEFAULT_SETUP, "fastembed", 200, SearchMode.HYBRID, rerank="minilm"),
+    Setup(FAST_PARSER_SETUP, "fastembed", 200, SearchMode.HYBRID, "minilm", layout=False),
+    Setup("200 tokens, hybrid + bge-reranker-base", "fastembed", 200, SearchMode.HYBRID, "bge"),
     Setup("Gemini embeddings, 200, vector only", "gemini", 200, SearchMode.VECTOR),
     Setup("Gemini embeddings, 200, hybrid", "gemini", 200, SearchMode.HYBRID),
+    Setup(LIVE_SETUP, "cloudflare", 200, SearchMode.HYBRID, rerank="cloudflare"),
+    Setup(LIVE_UPLOADS_SETUP, "cloudflare", 200, SearchMode.HYBRID, "cloudflare", layout=False),
 )
 
 
@@ -177,7 +199,7 @@ async def run_setup(
                 session_id=session_id,
                 embedder=embedder,
                 k=K,
-                reranker=reranker if setup.rerank else None,
+                reranker=reranker,
                 mode=setup.mode,
             )
             ms = (time.perf_counter() - started) * 1000
@@ -227,8 +249,12 @@ async def main() -> None:
     parser.add_argument("--skip-gemini", action="store_true", help="local embeddings only")
     parser.add_argument("--rebuild", action="store_true", help="re-ingest every setup")
     parser.add_argument("--ci", action="store_true", help="default setup only; fail if worse")
+    parser.add_argument("--only", help='setup names separated by ";"; other results stay')
     args = parser.parse_args()
     setups = [s for s in SETUPS if s.name == DEFAULT_SETUP] if args.ci else list(SETUPS)
+    if args.only:
+        wanted = {name.strip() for name in args.only.split(";")}
+        setups = [s for s in setups if s.name in wanted]
 
     settings = get_settings()
     items = [i for i in load_gold() if i["type"] in ("document", "both") and i.get("sources")]
@@ -243,16 +269,37 @@ async def main() -> None:
         embedders["gemini"] = CachedQueries(
             GeminiEmbedder(settings.gemini_api_key, settings.gemini_embedding_model)
         )
-    reranker = CrossEncoderReranker(settings.rerank_model, settings.models_cache_dir)
+    cloudflare = settings.cloudflare_account_id and settings.cloudflare_api_token
+    if not args.ci and cloudflare:
+        embedders["cloudflare"] = CachedQueries(
+            CloudflareEmbedder(workers_ai_from_settings(settings))
+        )
+    rerankers: dict[str, Reranker] = {}
 
-    results = []
+    def reranker_for(name: str | None) -> Reranker | None:
+        # Built on first use: bge-reranker-base is a ~1 GB download.
+        if name is None:
+            return None
+        if name not in rerankers:
+            if name == "cloudflare":
+                rerankers[name] = CloudflareReranker(workers_ai_from_settings(settings))
+            else:
+                model = BGE_RERANKER if name == "bge" else settings.rerank_model
+                rerankers[name] = CrossEncoderReranker(model, settings.models_cache_dir)
+        return rerankers[name]
+
+    results = previous_results(keep_all=not args.only) if not args.ci else []
     try:
         for setup in setups:
             if setup.embedder not in embedders:
                 print(f"skip: {setup.name}")
                 continue
+            reranker = reranker_for(setup.rerank)
             print(f"\n== {setup.name}", flush=True)
             session_id = f"eval:{setup.embedder}:{setup.chunk_tokens}"
+            if not setup.layout:
+                session_id += ":plain"
+            set_layout(setup.layout)  # the parser used if this session must be ingested
             embedder = embedders[setup.embedder]
             chunks = await ensure_session(
                 factory, session_id, embedder, setup.chunk_tokens, args.rebuild
@@ -261,7 +308,7 @@ async def main() -> None:
             await run_setup(factory, setup, session_id, embedder, reranker, items[:1])
             result = await run_setup(factory, setup, session_id, embedder, reranker, items)
             result["chunks"] = chunks
-            results.append(result)
+            results = merge(results, result)
             print(
                 f"  hit@5 {result['hit_rate']:.0%}  MRR {result['mrr']:.2f}  "
                 f"search {result['search_ms_p50']:.0f} ms  "
@@ -280,6 +327,23 @@ async def main() -> None:
             raise SystemExit(1)
         return
     print(f"\n{markdown_table(results)}\n\nSaved {save(results)}")
+
+
+def previous_results(keep_all: bool) -> list[dict[str, Any]]:
+    """With --only: the saved results of the setups that are not run again."""
+    if keep_all:
+        return []
+    path = RESULTS_DIR / "retrieval.json"
+    return json.loads(path.read_text(encoding="utf-8"))["results"] if path.exists() else []
+
+
+def merge(results: list[dict[str, Any]], new: dict[str, Any]) -> list[dict[str, Any]]:
+    """Replace or add one setup's result, in the order of SETUPS."""
+    by_name = {r["setup"]: r for r in results} | {new["setup"]: new}
+    order = [s.name for s in SETUPS]
+    return sorted(
+        by_name.values(), key=lambda r: order.index(r["setup"]) if r["setup"] in order else 99
+    )
 
 
 def save(results: list[dict[str, Any]]) -> Any:

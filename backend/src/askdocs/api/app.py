@@ -20,8 +20,9 @@ from askdocs.cleanup import cleanup_loop
 from askdocs.config import Settings, get_settings
 from askdocs.db.session import create_engine, create_session_factory
 from askdocs.embeddings import Embedder, build_embedder
+from askdocs.ingestion.pdf_parser import set_layout
 from askdocs.llm import LLM, LLMNotConfiguredError, build_llm
-from askdocs.retrieval.rerank import CrossEncoderReranker
+from askdocs.retrieval.rerank import build_reranker
 from askdocs.samples import warm_templates
 
 logger = logging.getLogger(__name__)
@@ -45,14 +46,9 @@ def create_app(
         session_factory = create_session_factory(engine)
         app.state.settings = settings
         app.state.session_factory = session_factory
+        set_layout(settings.pdf_layout)
         app.state.embedder = embedder or await asyncio.to_thread(build_embedder, settings)
-        app.state.reranker = (
-            await asyncio.to_thread(
-                CrossEncoderReranker, settings.rerank_model, settings.models_cache_dir
-            )
-            if settings.rerank
-            else None
-        )
+        app.state.reranker = await asyncio.to_thread(build_reranker, settings)
         try:
             app.state.llm = llm or build_llm(settings)
             app.state.fast_llm = fast_llm or (llm if llm else build_llm(settings, fast=True))

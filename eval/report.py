@@ -135,8 +135,19 @@ def main() -> None:
             "includes embedding the question; the Gemini rows need an API call per question "
             "(the hybrid row reused the question vectors of the vector-only row, so its time "
             "leaves that call out).",
-            "",
         ]
+        setups = {r["setup"] for r in summary["retrieval"]}
+        if any("bge-reranker-base" in name for name in setups):
+            md[-1] += (
+                " The bge-reranker-base rows ran that model on the dev PC's CPU; the live demo "
+                "runs it on Cloudflare Workers AI."
+            )
+        if any("fast PDF parser" in name for name in setups):
+            md[-1] += (
+                " Fast PDF parser: the plain pymupdf4llm parser instead of its layout model, as "
+                "used for visitor uploads on the 0.1-CPU free server."
+            )
+        md.append("")
 
     if e2e:
         s = e2e["summary"]

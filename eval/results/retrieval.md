@@ -9,5 +9,7 @@
 | 800 tokens, hybrid | 65 | 89% | 0.69 | 17 ms |
 | 400 tokens, hybrid + reranker | 112 | 100% | 0.86 | 1663 ms |
 | 200 tokens, hybrid + reranker | 203 | 100% | 0.95 | 574 ms |
+| 200 tokens, hybrid + reranker, fast PDF parser | 205 | 100% | 0.94 | 668 ms |
+| 200 tokens, hybrid + bge-reranker-base | 203 | 100% | 0.91 | 3899 ms |
 | Gemini embeddings, 200, vector only | 203 | 98% | 0.86 | 1174 ms |
 | Gemini embeddings, 200, hybrid | 203 | 98% | 0.77 | 27 ms |

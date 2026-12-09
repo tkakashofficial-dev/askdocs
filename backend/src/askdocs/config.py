@@ -44,9 +44,19 @@ class Settings(BaseSettings):
     groq_fast_model: str = "openai/gpt-oss-20b"
 
     # Embeddings. "gemini" uses Google's embedding API cut to 384 numbers (same vector column).
+    # "cloudflare" runs the same bge-small model on Cloudflare Workers AI, so the server holds no
+    # model (that is how the public demo fits a free 512 MB server).
     # Changing the provider needs a fresh database: vectors from two models cannot be compared.
-    embedding_provider: Literal["fastembed", "gemini"] = "fastembed"
+    embedding_provider: Literal["fastembed", "gemini", "cloudflare"] = "fastembed"
     gemini_embedding_model: str = "gemini-embedding-2"
+
+    # Cloudflare Workers AI (EMBEDDING_PROVIDER / RERANK_PROVIDER = cloudflare). Free plan:
+    # 10,000 "neurons" a day; one question uses about 1-2, a 38-page PDF about 90.
+    cloudflare_account_id: str | None = None
+    cloudflare_api_token: SecretStr | None = None
+    cloudflare_api_base: str = "https://api.cloudflare.com/client/v4"
+    cloudflare_embedding_model: str = "@cf/baai/bge-small-en-v1.5"
+    cloudflare_rerank_model: str = "@cf/baai/bge-reranker-base"
     # Where downloaded embedding models are kept (default: backend/.cache/models).
     models_cache_dir: Path = _BACKEND_DIR / ".cache" / "models"
 
@@ -62,6 +72,9 @@ class Settings(BaseSettings):
     max_upload_mb: int = 10
     max_pdf_pages: int = 300
     max_table_rows: int = 200_000
+    # PDF parser (see ingestion/pdf_parser.py set_layout). True: layout model, best quality.
+    # False: plain parser, about 6x less CPU, for the 0.1-CPU free host.
+    pdf_layout: bool = True
     # Uploaded files and their chunks/tables are deleted after this many hours (0 = never).
     retention_hours: int = 24
 
@@ -78,6 +91,9 @@ class Settings(BaseSettings):
     # Cross-encoder reranking of the search hits (see retrieval/rerank.py). Measured in
     # eval/retrieval_eval.py: with 200-token chunks, MRR@5 went from 0.73 to 0.95.
     rerank: bool = True
+    # "local": rerank_model on this machine's CPU. "cloudflare": cloudflare_rerank_model on
+    # Workers AI (no model in memory; used by the public demo).
+    rerank_provider: Literal["local", "cloudflare"] = "local"
     rerank_model: str = "Xenova/ms-marco-MiniLM-L-6-v2"
     rerank_candidates: int = 20
 

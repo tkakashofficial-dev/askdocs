@@ -49,7 +49,11 @@ async def load_demo(
             raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "Sample files are missing.")
         if name.endswith(".pdf"):
             template = await find_template(db, name)
-            copy = await clone_pdf(db, template, session_id, settings.pdf_dir) if template else None
+            copy = (
+                await clone_pdf(db, template, session_id, settings.pdf_dir, settings.demo_dir)
+                if template
+                else None
+            )
             if copy is not None:
                 created.append(DocumentOut.model_validate(copy))
                 continue

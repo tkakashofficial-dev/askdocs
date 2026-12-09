@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08",
+  "generatedAt": "2026-12-09",
   "answerModel": "openai/gpt-oss-120b",
   "helperModel": "openai/gpt-oss-20b",
   "retrieval": [
@@ -74,6 +74,22 @@
       "mrr": 0.9481481481481481,
       "searchMs": 574,
       "isDefault": true
+    },
+    {
+      "setup": "200 tokens, hybrid + reranker, fast PDF parser",
+      "chunks": 205,
+      "hitRate": 1.0,
+      "mrr": 0.937037037037037,
+      "searchMs": 668,
+      "isDefault": false
+    },
+    {
+      "setup": "200 tokens, hybrid + bge-reranker-base",
+      "chunks": 203,
+      "hitRate": 1.0,
+      "mrr": 0.9081481481481481,
+      "searchMs": 3899,
+      "isDefault": false
     },
     {
       "setup": "Gemini embeddings, 200, vector only",

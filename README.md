@@ -4,8 +4,8 @@
 
 Ask questions about your PDFs and spreadsheets and get answers with page citations. An agentic
 RAG app: it decides whether a question needs the documents, the tables or both, searches with
-hybrid retrieval and a reranker, lets the database do the maths, and checks its own answer
-against the sources before you see it.
+hybrid retrieval and a reranker, lets the database do the maths, and then checks the answer
+against the sources, flagging any claim they do not support.
 
 **Live demo:** _link added after deployment_ · **Stats and evaluation:** `/stats` on the demo
 
@@ -30,9 +30,10 @@ against the sources before you see it.
 
 ```mermaid
 flowchart LR
-    U[Browser<br/>Next.js on Vercel] -- "SSE stream<br/>(AI SDK UI messages)" --> A[FastAPI<br/>Hugging Face Space]
+    U[Browser<br/>Next.js on Vercel] -- "SSE stream<br/>(AI SDK UI messages)" --> A[FastAPI<br/>Docker on Render]
     A --> G{{LangGraph agent}}
     G -- hybrid search + rerank --> P[(Postgres + pgvector<br/>Neon)]
+    G -- "embeddings, reranker<br/>(live demo)" --> W[Cloudflare<br/>Workers AI]
     G -- read-only SQL --> D[(DuckDB<br/>per session)]
     G -- answers, routing,<br/>grounding check --> L[Groq gpt-oss-120b<br/>Gemini as backup]
     M[MCP client<br/>e.g. Claude Desktop] -- stdio --> S[MCP server] --> P & D
@@ -86,10 +87,12 @@ and a PDF with a hidden prompt injection. Scripts and method: [eval/](eval/).
 | 800 tokens, hybrid | 89% | 0.69 | 17 ms |
 | 400 tokens, hybrid + reranker | 100% | 0.86 | 1663 ms |
 | **200 tokens, hybrid + reranker** (default) | 100% | 0.95 | 574 ms |
+| 200 tokens, hybrid + reranker, fast PDF parser | 100% | 0.94 | 668 ms |
+| 200 tokens, hybrid + bge-reranker-base | 100% | 0.91 | 3899 ms |
 | Gemini embeddings, 200, vector only | 98% | 0.86 | 1174 ms |
 | Gemini embeddings, 200, hybrid | 98% | 0.77 | 27 ms |
 
-Hit rate@5: share of questions with a passage from an expected page in the top 5. MRR@5: mean of 1/rank of the first such passage (1.0 = always first). Search time includes embedding the question; the Gemini rows need an API call per question (the hybrid row reused the question vectors of the vector-only row, so its time leaves that call out).
+Hit rate@5: share of questions with a passage from an expected page in the top 5. MRR@5: mean of 1/rank of the first such passage (1.0 = always first). Search time includes embedding the question; the Gemini rows need an API call per question (the hybrid row reused the question vectors of the vector-only row, so its time leaves that call out). The bge-reranker-base rows ran that model on the dev PC's CPU; the live demo runs it on Cloudflare Workers AI. Fast PDF parser: the plain pymupdf4llm parser instead of its layout model, as used for visitor uploads on the 0.1-CPU free server.
 
 ### End to end (63 questions through the real API)
 
@@ -148,17 +151,26 @@ with no network call and no quota.
 - **Privacy:** the stats store numbers only (route, timings, tokens): no questions, answers,
   session ids or IP addresses. Access logs are off in production.
 
+## Hosting on free tiers
+
+With its two local models the API needs about 0.75 GB (measured peak: 724 MB), more than
+Render's free 512 MB. The live demo runs the same code in a light mode: embeddings and reranking
+on Cloudflare Workers AI (the same bge-small model, with bge-reranker-base), the plain PDF parser
+for visitor uploads, and the sample files processed in advance from a PC. Measured under Render's
+free limits (512 MB, 0.1 CPU): 174 MB in use after two questions and 199 MB while it parsed a
+38-page upload. Details and the free-tier limits: [docs/deployment.md](docs/deployment.md).
+
 ## Tech stack
 
 | Area | Tools |
 |---|---|
 | Backend | Python 3.12, FastAPI, LangGraph, LangChain, SQLAlchemy 2 (async), Alembic, Pydantic |
-| Retrieval | Postgres 17 + pgvector (HNSW), full-text search, RRF, FastEmbed (bge-small-en-v1.5, ms-marco-MiniLM reranker) |
+| Retrieval | Postgres 17 + pgvector (HNSW), full-text search, RRF, FastEmbed (bge-small-en-v1.5, ms-marco-MiniLM reranker); live demo: bge-small and bge-reranker-base on Cloudflare Workers AI |
 | Tables | DuckDB, sqlglot |
 | LLMs | Groq (gpt-oss-120b / 20b), Google Gemini as fallback, structured output, tool calling |
 | Frontend | Next.js 16, React 19, TypeScript, Tailwind CSS 4, shadcn/ui, Vercel AI SDK |
 | Quality | pytest (real Postgres), Ruff, mypy (strict), RAGAS, GitHub Actions, pre-commit |
-| Deploy | Docker, Hugging Face Spaces, Neon, Vercel ([docs/deployment.md](docs/deployment.md)) |
+| Deploy | Docker, Render, Neon, Vercel, Cloudflare Workers AI, all on free tiers ([docs/deployment.md](docs/deployment.md)) |
 
 ## Run locally
 
@@ -187,6 +199,8 @@ Tests: `cd backend && uv run pytest` (real Postgres, fake LLM; no API keys neede
   Scanned (image-only) PDFs are not supported (no OCR).
 - **Free tiers.** Groq allows 8,000 tokens per minute per model; at about 4,000 tokens per
   question, many visitors at once hit the limit and the backup model (slower) takes over.
+- **The free server sleeps.** After 15 minutes without visits the next visit waits about a
+  minute while it starts (the UI says so). On its 0.1 CPU a 38-page upload takes about 2 minutes.
 - **English-first.** The embedding model, reranker and keyword search are English models.
 - **The grounding check is a model too.** It catches unsupported claims often, not always;
   it flags them in the UI rather than blocking the answer.

@@ -79,7 +79,13 @@ class Workspace:
                 if name.endswith(".pdf"):
                     template = await find_template(db, name)
                     copied = (
-                        await clone_pdf(db, template, self.session_id, self.settings.pdf_dir)
+                        await clone_pdf(
+                            db,
+                            template,
+                            self.session_id,
+                            self.settings.pdf_dir,
+                            self.settings.demo_dir,
+                        )
                         if template
                         else None
                     )

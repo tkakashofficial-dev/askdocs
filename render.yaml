@@ -1,0 +1,41 @@
+# Render Blueprint: the AskDocs API on Render's free plan (512 MB RAM, 0.1 CPU).
+# Render dashboard -> New -> Blueprint -> pick this repository. Values marked "sync: false" are
+# asked for once in the dashboard and never stored in Git. Steps: docs/deployment.md.
+services:
+  - type: web
+    name: askdocs-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /api/health
+    # Only changes under backend/ redeploy the API (frontend changes deploy on Vercel).
+    buildFilter:
+      paths:
+        - backend/**
+    envVars:
+      # No models in the image or in memory: embeddings and reranking run on Workers AI.
+      - key: WARM_MODELS
+        value: "false"
+      - key: EMBEDDING_PROVIDER
+        value: cloudflare
+      - key: RERANK_PROVIDER
+        value: cloudflare
+      # Visitor PDFs use the plain parser (about 6x less CPU). The sample PDFs are processed
+      # with the layout model on a PC beforehand: backend/scripts/prepare_samples.py.
+      - key: PDF_LAYOUT
+        value: "false"
+      # JSON list of the frontend addresses, e.g. ["https://ask.klivia.in"]
+      - key: CORS_ORIGINS
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: CLOUDFLARE_ACCOUNT_ID
+        sync: false
+      - key: CLOUDFLARE_API_TOKEN
+        sync: false

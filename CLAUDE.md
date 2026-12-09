@@ -58,6 +58,10 @@ uv run python ../eval/report.py      # writes frontend/src/data/eval-summary.jso
   allows one SELECT on known tables only, with a row limit and a timeout.
 - LLM: `llm.py`. Groq (gpt-oss-120b, helper gpt-oss-20b) with Gemini as fallback via
   `with_fallbacks`. Groq structured output uses `method="json_schema"`.
+- Live demo (light mode, `render.yaml`, `docs/deployment.md`): Render free (512 MB, 0.1 CPU).
+  `EMBEDDING_PROVIDER=cloudflare` / `RERANK_PROVIDER=cloudflare` (`workers_ai.py`; no local
+  models, fastembed is imported lazily), `PDF_LAYOUT=false` (plain parser for uploads), sample
+  templates pre-seeded from a PC with `backend/scripts/prepare_samples.py`.
 - Guardrails: `api/limits.py` (slowapi per-IP limits, daily question cap counted in
   `chat_events`). `chat_events` stores numbers only: no question text, no session id, no IP.
 
@@ -69,7 +73,7 @@ uv run python ../eval/report.py      # writes frontend/src/data/eval-summary.jso
 - Never let the model do arithmetic for the answer: SQL computes, the model repeats.
 - Secrets live in `.env` at the repo root (never commit it). Never log secrets, questions,
   answers or IP addresses.
-- Free tiers only (Groq, Gemini, Hugging Face Spaces, Neon, Vercel). Groq free tier:
+- Free tiers only (Groq, Gemini, Render, Neon, Vercel, Cloudflare Workers AI). Groq free tier:
   8,000 tokens/minute and 1,000 requests/day per model.
 - README and stats numbers must come from `eval/results/*.json`; never write unmeasured numbers.
 - Tests: real Postgres, fake LLM and fake embedder (`tests/helpers.py`). Add a test with every

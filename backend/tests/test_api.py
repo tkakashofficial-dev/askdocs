@@ -11,6 +11,7 @@ from fastapi.testclient import TestClient
 from askdocs.agent.schemas import GroundingVerdict, RouteDecision
 from askdocs.api.app import create_app
 from askdocs.config import Settings
+from askdocs.ingestion import pdf_parser
 from askdocs.llm import LLM, RATE_LIMIT_MESSAGE
 from askdocs.rag.prompting import REFUSAL
 from askdocs.samples import TEMPLATE_SESSION_ID
@@ -115,6 +116,21 @@ def test_upload_is_processed_in_background_and_isolated_per_session(
     assert client.delete(f"/api/documents/{created['id']}", headers=S1).status_code == 204
     assert client.get("/api/documents", headers=S1).json() == []
     assert not stored.exists()
+
+
+def test_plain_pdf_parser_setting_is_applied_at_startup(
+    make_client: ClientFactory, tmp_path: Path
+) -> None:
+    # PDF_LAYOUT=false on the 0.1-CPU free host: uploads still work, with page numbers.
+    try:
+        client = make_client(pdf_layout=False)
+        assert pdf_parser._layout is False
+        created = upload(client, tmp_path, S1)
+        document = client.get(f"/api/documents/{created['id']}", headers=S1).json()
+        assert document["status"] == "ready"
+        assert document["page_count"] == 2
+    finally:
+        pdf_parser.set_layout(True)  # the parser choice is global to the process
 
 
 def test_upload_rejects_bad_files(make_client: ClientFactory) -> None:

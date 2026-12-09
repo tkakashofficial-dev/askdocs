@@ -23,11 +23,12 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Protocol
 
-from fastembed.rerank.cross_encoder import TextCrossEncoder
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from askdocs.config import Settings
 from askdocs.embeddings import Embedder
 from askdocs.retrieval.search import SearchMode, SearchResult, search
+from askdocs.workers_ai import WorkersAI, WorkersAIError, workers_ai_from_settings
 
 DEFAULT_RERANK_MODEL = "Xenova/ms-marco-MiniLM-L-6-v2"  # ~80 MB, runs on CPU
 
@@ -41,16 +42,65 @@ class Reranker(Protocol):
     ) -> list[SearchResult]: ...
 
 
+def _by_score(
+    results: Sequence[SearchResult], scores: Sequence[float], top_k: int
+) -> list[SearchResult]:
+    order = sorted(range(len(results)), key=lambda i: scores[i], reverse=True)[:top_k]
+    return [replace(results[i], score=float(scores[i])) for i in order]
+
+
 class CrossEncoderReranker:
     def __init__(self, model_name: str = DEFAULT_RERANK_MODEL, cache_dir: Path | None = None):
+        # Imported here: a server that reranks on Workers AI never loads the ONNX runtime.
+        from fastembed.rerank.cross_encoder import TextCrossEncoder
+
         self._model = TextCrossEncoder(model_name, cache_dir=str(cache_dir) if cache_dir else None)
 
     def rerank(self, query: str, results: Sequence[SearchResult], top_k: int) -> list[SearchResult]:
         if not results:
             return []
-        scores = list(self._model.rerank(query, [r.content for r in results]))
-        order = sorted(range(len(results)), key=lambda i: scores[i], reverse=True)[:top_k]
-        return [replace(results[i], score=float(scores[i])) for i in order]
+        scores = [float(s) for s in self._model.rerank(query, [r.content for r in results])]
+        return _by_score(results, scores, top_k)
+
+
+class CloudflareReranker:
+    """bge-reranker-base on Cloudflare Workers AI. Same job as CrossEncoderReranker, no model in
+    memory. The response gives a score per context index: {"response": [{"id": 0, "score": ..}]}.
+    """
+
+    def __init__(self, client: WorkersAI, model: str = "@cf/baai/bge-reranker-base") -> None:
+        self._ai = client
+        self._model = model
+
+    def rerank(self, query: str, results: Sequence[SearchResult], top_k: int) -> list[SearchResult]:
+        if not results:
+            return []
+        payload = {
+            "query": query,
+            "contexts": [{"text": r.content} for r in results],
+            "top_k": len(results),  # every score: file variety may need a lower-ranked passage
+        }
+        result = self._ai.run(self._model, payload)
+        items = result.get("response") if isinstance(result, dict) else None
+        if not isinstance(items, list):
+            raise WorkersAIError(f"Workers AI {self._model}: unexpected rerank response")
+        scores = [float("-inf")] * len(results)
+        for item in items:
+            index = item.get("id")
+            if isinstance(index, int) and 0 <= index < len(results):
+                scores[index] = float(item["score"])
+        return _by_score(results, scores, top_k)
+
+
+def build_reranker(settings: Settings) -> Reranker | None:
+    """The reranker the settings ask for, or None when reranking is off."""
+    if not settings.rerank:
+        return None
+    if settings.rerank_provider == "cloudflare":
+        return CloudflareReranker(
+            workers_ai_from_settings(settings), settings.cloudflare_rerank_model
+        )
+    return CrossEncoderReranker(settings.rerank_model, settings.models_cache_dir)
 
 
 def keep_file_variety(

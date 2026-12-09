@@ -66,12 +66,16 @@ def _copy_file(source: Path, target: Path) -> None:
 
 
 async def clone_pdf(
-    db: AsyncSession, template: Document, session_id: str, pdf_dir: Path
+    db: AsyncSession, template: Document, session_id: str, pdf_dir: Path, demo_dir: Path
 ) -> Document | None:
-    """Copy a processed sample PDF into a session. None if the template's file is gone."""
+    """Copy a processed sample PDF into a session. None if its file cannot be found."""
     source = stored_pdf_path(pdf_dir, template.id)
     if not source.exists():
-        return None
+        # The host wiped its disk on restart (Render free, Hugging Face) and repair_templates has
+        # not put the file back yet. The sample file has the same bytes, so use it directly.
+        source = demo_dir / template.filename
+        if not source.exists():
+            return None
     copy = Document(
         session_id=session_id,
         filename=template.filename,

@@ -9,6 +9,7 @@ import { Chat } from "@/components/chat";
 import { DocumentViewer } from "@/components/document-viewer";
 import { DocumentsPanel } from "@/components/documents-panel";
 import { Logo } from "@/components/logo";
+import { ServerWakeNotice } from "@/components/server-wake-notice";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { useDocuments } from "@/components/use-documents";
 import { useMediaQuery } from "@/components/use-media-query";
@@ -115,6 +116,7 @@ export function AppShell() {
             <ThemeToggle />
           </div>
         </header>
+        <ServerWakeNotice />
         <Chat
           key={chatKey}
           chatKey={chatKey}
