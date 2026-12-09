@@ -111,11 +111,11 @@ export function DocumentsPanel({ documents, loadError, loadingSamples, onChanged
         onDragLeave={() => setDragging(false)}
         onDrop={onDrop}
         className={cn(
-          "group flex cursor-pointer flex-col items-center gap-2 rounded-xl border border-dashed border-border bg-background/60 px-4 py-5 text-center transition-all hover:border-primary/50 hover:bg-accent/40",
-          dragging && "scale-[1.01] border-primary bg-accent/60",
+          "group flex cursor-pointer flex-col items-center gap-2 rounded-2xl border border-dashed border-primary/30 bg-primary/4 px-4 py-5 text-center transition-all hover:border-primary/50 hover:bg-primary/8",
+          dragging && "scale-[1.01] border-primary bg-primary/12",
         )}
       >
-        <div className="flex size-10 items-center justify-center rounded-full bg-primary/10 text-primary ring-1 ring-primary/15 transition group-hover:scale-105">
+        <div className="flex size-10 items-center justify-center rounded-full bg-primary/12 text-primary ring-1 ring-primary/20 transition group-hover:scale-105">
           <CloudUploadIcon className="size-5" />
         </div>
         <div>
@@ -197,9 +197,9 @@ export function DocumentsPanel({ documents, loadError, loadingSamples, onChanged
               type="button"
               disabled={loadingSamples}
               onClick={onLoadSamples}
-              className="flex w-full items-center gap-3 rounded-xl border border-primary/20 bg-primary/5 p-3 text-left transition hover:border-primary/40 hover:bg-primary/10 disabled:opacity-60"
+              className="flex w-full items-center gap-3 rounded-2xl border border-primary/25 bg-primary/8 p-3 text-left transition hover:-translate-y-px hover:border-primary/45 hover:bg-primary/12 disabled:opacity-60"
             >
-              <span className="bg-brand flex size-8 shrink-0 items-center justify-center rounded-lg text-brand-foreground">
+              <span className="bg-brand flex size-9 shrink-0 items-center justify-center rounded-xl text-brand-foreground shadow-(--brand-shadow)">
                 {loadingSamples ? <Loader2Icon className="size-4 animate-spin" /> : <FlaskConicalIcon className="size-4" />}
               </span>
               <span>

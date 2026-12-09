@@ -119,8 +119,8 @@ export function Answer({ message, streaming, activeChunkId, onOpenSource }: Prop
                 type="button"
                 onClick={() => open(source)}
                 className={cn(
-                  "group rounded-xl border bg-card p-3 text-left shadow-xs transition hover:-translate-y-px hover:border-primary/40 hover:shadow-md",
-                  activeChunkId === source.chunkId && "border-primary/50 ring-2 ring-primary/15",
+                  "group rounded-2xl border bg-card p-3 text-left shadow-(--glass-shadow) backdrop-blur-xl transition hover:-translate-y-0.5 hover:border-primary/40",
+                  activeChunkId === source.chunkId && "border-primary/50 ring-2 ring-primary/20",
                 )}
               >
                 <div className="flex items-center gap-2">

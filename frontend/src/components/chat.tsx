@@ -31,6 +31,7 @@ import { Answer } from "@/components/answer";
 import { LogoMark } from "@/components/logo";
 import { Button } from "@/components/ui/button";
 import { API_URL } from "@/lib/api";
+import { glass, glassStrong } from "@/lib/glass";
 import { getSessionId } from "@/lib/session";
 import type { AgentRun, AskDocsMessage, Source, TimedStep } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -190,22 +191,24 @@ export function Chat(props: Props) {
       >
         <div className="mx-auto flex max-w-3xl flex-col gap-8 px-4 pt-4 pb-10 md:px-6">
           {chat.messages.length === 0 && (
-            <div className="flex animate-in flex-col items-center pt-[8vh] text-center duration-500 fade-in slide-in-from-bottom-2">
+            <div className="flex animate-in flex-col items-center pt-[7vh] text-center duration-700 fade-in slide-in-from-bottom-3">
               <div className="relative">
-                <div className="bg-brand absolute inset-0 rounded-3xl opacity-40 blur-2xl" />
-                <LogoMark className="relative size-14 rounded-2xl" />
+                <div className="hero-halo absolute -inset-4 rounded-full" />
+                <div className={cn(glass, "glass-rim relative rounded-[26px] p-2.5")}>
+                  <LogoMark className="size-14 rounded-[18px]" />
+                </div>
               </div>
-              <h1 className="mt-6 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+              <h1 className="mt-8 text-4xl font-semibold tracking-[-0.035em] text-balance sm:text-5xl">
                 Ask your documents <span className="text-brand">anything</span>
               </h1>
-              <p className="mt-3 max-w-md text-[15px] text-balance text-muted-foreground">
+              <p className="mt-4 max-w-md text-[15px] leading-6 text-balance text-muted-foreground">
                 Answers come only from your files, with page citations you can check in one click.
               </p>
-              <div className="mt-5 flex flex-wrap justify-center gap-2">
+              <div className="mt-6 flex flex-wrap justify-center gap-2">
                 {CAPABILITIES.map(({ icon: Icon, text }) => (
                   <span
                     key={text}
-                    className="inline-flex items-center gap-1.5 rounded-full border bg-card/70 px-3 py-1 text-xs font-medium text-muted-foreground shadow-xs backdrop-blur"
+                    className={cn(glass, "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium text-muted-foreground")}
                   >
                     <Icon className="size-3.5 text-primary" /> {text}
                   </span>
@@ -219,9 +222,12 @@ export function Chat(props: Props) {
                       key={text}
                       type="button"
                       onClick={() => send(text)}
-                      className="group flex items-center gap-3 rounded-xl border bg-card/70 p-3.5 text-left text-sm shadow-xs backdrop-blur transition hover:-translate-y-px hover:border-primary/40 hover:shadow-md"
+                      className={cn(
+                        glass,
+                        "group flex items-center gap-3 rounded-2xl p-3.5 text-left text-sm transition duration-200 hover:-translate-y-0.5 hover:border-primary/30 hover:bg-glass-hover",
+                      )}
                     >
-                      <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary ring-1 ring-primary/15">
+                      <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/20 transition group-hover:bg-primary group-hover:text-primary-foreground group-hover:ring-transparent">
                         <Icon className="size-4" />
                       </span>
                       <span className="flex-1">{text}</span>
@@ -237,7 +243,7 @@ export function Chat(props: Props) {
                         size="lg"
                         disabled={props.loadingSamples}
                         onClick={props.onLoadSamples}
-                        className="bg-brand h-10 rounded-full px-5 text-brand-foreground shadow-lg shadow-primary/25 transition hover:brightness-110"
+                        className="bg-brand h-11 rounded-full px-6 text-[15px] text-brand-foreground shadow-(--brand-shadow) transition hover:-translate-y-px hover:brightness-110"
                       >
                         {props.loadingSamples ? <Loader2Icon className="animate-spin" /> : <FlaskConicalIcon />}
                         Try with sample files
@@ -249,9 +255,9 @@ export function Chat(props: Props) {
                   )}
                   <div className="mt-8 grid w-full max-w-2xl gap-2.5 sm:grid-cols-3">
                     {HOW_IT_WORKS.map(({ icon: Icon, title, text }, index) => (
-                      <div key={title} className="rounded-xl border bg-card/70 p-4 text-left shadow-xs backdrop-blur">
+                      <div key={title} className={cn(glass, "rounded-2xl p-4 text-left")}>
                         <div className="flex items-center justify-between">
-                          <span className="flex size-8 items-center justify-center rounded-lg bg-primary/10 text-primary ring-1 ring-primary/15">
+                          <span className="flex size-9 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/20">
                             <Icon className="size-4" />
                           </span>
                           <span className="text-xs font-semibold text-muted-foreground/60">0{index + 1}</span>
@@ -261,7 +267,7 @@ export function Chat(props: Props) {
                       </div>
                     ))}
                   </div>
-                  <Button className="bg-brand mt-6 text-brand-foreground md:hidden" onClick={onOpenFiles}>
+                  <Button className="bg-brand mt-6 h-10 rounded-full px-5 text-brand-foreground shadow-(--brand-shadow) md:hidden" onClick={onOpenFiles}>
                     <CloudUploadIcon /> Add files
                   </Button>
                 </>
@@ -273,7 +279,7 @@ export function Chat(props: Props) {
             if (message.role === "user") {
               return (
                 <div key={message.id} className="flex animate-in justify-end duration-300 fade-in slide-in-from-bottom-1">
-                  <div className="max-w-[85%] rounded-2xl rounded-br-md bg-primary/8 px-4 py-2.5 text-[15px] leading-7 whitespace-pre-wrap ring-1 ring-primary/12">
+                  <div className="max-w-[85%] rounded-3xl rounded-br-lg border border-primary/20 bg-linear-to-br from-primary/18 to-primary/6 px-4 py-2.5 text-[15px] leading-7 whitespace-pre-wrap shadow-(--glass-shadow) backdrop-blur-xl">
                     {message.parts.map((p) => (p.type === "text" ? p.text : "")).join("")}
                   </div>
                 </div>
@@ -308,7 +314,7 @@ export function Chat(props: Props) {
           )}
 
           {chat.error && (
-            <div className="flex items-start gap-3 rounded-xl border border-destructive/30 bg-destructive/5 p-3.5">
+            <div className="flex items-start gap-3 rounded-2xl border border-destructive/30 bg-destructive/10 p-3.5 backdrop-blur-xl">
               <TriangleAlertIcon className="mt-0.5 size-4 shrink-0 text-destructive" />
               <p className="flex-1 text-sm">{chat.error.message || "Something went wrong."}</p>
               <Button
@@ -328,7 +334,12 @@ export function Chat(props: Props) {
 
       <div className="px-3 pb-3 md:px-6 md:pb-5">
         <form onSubmit={onSubmit} className="mx-auto max-w-3xl">
-          <div className="rounded-2xl border bg-card/90 shadow-xl shadow-primary/5 backdrop-blur transition focus-within:border-primary/40 focus-within:ring-4 focus-within:ring-primary/10">
+          <div
+            className={cn(
+              glassStrong,
+              "glass-rim relative rounded-3xl transition-[border-color,box-shadow] duration-200 focus-within:border-primary/40 focus-within:shadow-(--focus-shadow)",
+            )}
+          >
             <textarea
               value={input}
               onChange={(e) => setInput(e.target.value)}
@@ -337,15 +348,15 @@ export function Chat(props: Props) {
               rows={1}
               maxLength={2000}
               aria-label="Your question"
-              className="field-sizing-content block max-h-48 min-h-14 w-full resize-none bg-transparent px-4 pt-4 pb-1 text-[15px] outline-none placeholder:text-muted-foreground/80"
+              className="field-sizing-content block max-h-48 min-h-14 w-full resize-none bg-transparent px-5 pt-4 pb-1 text-[15px] outline-none placeholder:text-muted-foreground"
             />
             <div className="flex items-center gap-2 px-3 pb-3">
               <button
                 type="button"
                 onClick={onOpenFiles}
                 className={cn(
-                  "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs text-muted-foreground transition md:pointer-events-none",
-                  hasReady && "border-primary/20 bg-primary/5 text-primary",
+                  "inline-flex items-center gap-1.5 rounded-full border bg-glass px-2.5 py-1 text-xs text-muted-foreground transition md:pointer-events-none",
+                  hasReady && "border-primary/25 bg-primary/10 font-medium text-primary",
                 )}
               >
                 <FileTextIcon className="size-3.5" />
@@ -360,7 +371,7 @@ export function Chat(props: Props) {
                   type="button"
                   onClick={() => void chat.stop()}
                   aria-label="Stop"
-                  className="flex size-8 items-center justify-center rounded-lg bg-foreground text-background transition hover:opacity-80 max-sm:ml-auto"
+                  className="flex size-9 items-center justify-center rounded-xl bg-foreground text-background transition hover:opacity-80 max-sm:ml-auto"
                 >
                   <SquareIcon className="size-3.5 fill-current" />
                 </button>
@@ -369,7 +380,7 @@ export function Chat(props: Props) {
                   type="submit"
                   aria-label="Send"
                   disabled={!input.trim() || !hasReady}
-                  className="bg-brand flex size-8 items-center justify-center rounded-lg text-brand-foreground shadow-md shadow-primary/30 transition hover:brightness-110 disabled:opacity-35 disabled:shadow-none max-sm:ml-auto"
+                  className="bg-brand flex size-9 items-center justify-center rounded-xl text-brand-foreground shadow-(--brand-shadow) transition hover:brightness-110 disabled:opacity-35 disabled:shadow-none max-sm:ml-auto"
                 >
                   <ArrowUpIcon className="size-4" strokeWidth={2.5} />
                 </button>

@@ -11,7 +11,9 @@ import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Aurora } from "@/components/aurora";
 import { getStats, type LiveStats } from "@/lib/api";
+import { glass } from "@/lib/glass";
 import { cn } from "@/lib/utils";
 
 type EvalSummary = {
@@ -53,7 +55,7 @@ const num = (v: number | null | undefined, digits = 2) => (v == null ? "n/a" : v
 
 function Tile({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
-    <div className="rounded-xl border bg-card p-4 shadow-xs">
+    <div className={cn(glass, "rounded-2xl p-4")}>
       <p className="text-xs text-muted-foreground">{label}</p>
       <p className="mt-1 text-2xl font-semibold tracking-tight tabular-nums">{value}</p>
       {hint && <p className="mt-0.5 text-xs text-muted-foreground">{hint}</p>}
@@ -117,11 +119,18 @@ export function StatsView() {
   const ragas = summary.ragas;
 
   return (
-    <div className="app-glow min-h-dvh bg-background">
+    <div className="relative isolate min-h-dvh">
+      <Aurora />
       <header className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-4">
         <Logo />
         <div className="ml-auto flex items-center gap-1">
-          <Link href="/" className={buttonVariants({ variant: "ghost", size: "sm" })}>
+          <Link
+            href="/"
+            className={cn(
+              buttonVariants({ variant: "ghost", size: "sm" }),
+              "h-9 rounded-full border-glass-border bg-glass px-3.5 shadow-(--glass-shadow) backdrop-blur-xl hover:bg-glass-hover dark:hover:bg-glass-hover",
+            )}
+          >
             <ArrowLeftIcon /> Back to chat
           </Link>
           <ThemeToggle />
@@ -137,7 +146,7 @@ export function StatsView() {
               timings, token counts and the path each answer took.
             </p>
           </div>
-          {error && <p className="text-sm text-destructive">{error}</p>}
+          {error && <p className={cn(glass, "rounded-xl px-3 py-2 text-sm text-destructive")}>{error}</p>}
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
             <Tile label="Questions answered" value={live ? String(live.questions) : "…"} />
             <Tile

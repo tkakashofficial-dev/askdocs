@@ -6,7 +6,7 @@ export function LogoMark({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "bg-brand flex size-8 shrink-0 items-center justify-center rounded-[10px] text-brand-foreground shadow-md shadow-primary/25 ring-1 ring-white/20",
+        "bg-brand flex size-8 shrink-0 items-center justify-center rounded-[10px] text-brand-foreground shadow-(--brand-shadow) ring-1 ring-white/25",
         className,
       )}
     >

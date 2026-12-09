@@ -4,6 +4,8 @@ import { LoaderCircleIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { API_URL } from "@/lib/api";
+import { glass } from "@/lib/glass";
+import { cn } from "@/lib/utils";
 
 // The public API runs on a free server that sleeps when nobody uses it; the first visit wakes it
 // (up to about a minute). Without this notice the page would just look stuck.
@@ -59,7 +61,7 @@ export function ServerWakeNotice() {
   return (
     <div
       role="status"
-      className="mx-3 mb-2 flex items-center gap-2 rounded-lg border bg-muted/60 px-3 py-2 text-sm text-muted-foreground md:mx-5"
+      className={cn(glass, "mx-3 mb-2 flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-muted-foreground md:mx-5")}
     >
       {state === "waking" ? (
         <>

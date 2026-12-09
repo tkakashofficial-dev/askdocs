@@ -19,7 +19,7 @@ export function SqlResultView({ result }: { result: SqlResult }) {
   const numeric = (result.columns ?? []).map((_, j) => typeof result.rows?.[0]?.[j] === "number");
 
   return (
-    <div className="overflow-hidden rounded-xl border bg-card shadow-xs">
+    <div className="overflow-hidden rounded-2xl border bg-card shadow-(--glass-shadow) backdrop-blur-xl">
       <div className="flex items-center gap-2 border-b bg-muted/40 px-3 py-2">
         <div className="flex size-6 items-center justify-center rounded-md bg-emerald-500/10 text-emerald-600 ring-1 ring-emerald-500/20 dark:text-emerald-400">
           <DatabaseIcon className="size-3.5" />
@@ -59,7 +59,7 @@ export function SqlResultView({ result }: { result: SqlResult }) {
       {result.columns && result.rows && (
         <div className="max-h-72 overflow-auto">
           <table className="w-full text-sm">
-            <thead className="sticky top-0 bg-card">
+            <thead className="sticky top-0 bg-glass-strong backdrop-blur-xl">
               <tr>
                 {result.columns.map((column, j) => (
                   <th

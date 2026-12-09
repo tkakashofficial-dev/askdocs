@@ -55,7 +55,7 @@ export function LiveTrace({ steps }: { steps: TimedStep[] }) {
                   className={cn(
                     "relative flex size-8 items-center justify-center rounded-full",
                     active
-                      ? "bg-brand text-brand-foreground shadow-lg shadow-primary/30"
+                      ? "bg-brand text-brand-foreground shadow-(--brand-shadow)"
                       : "bg-primary/10 text-primary ring-1 ring-primary/25",
                   )}
                 >

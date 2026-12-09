@@ -72,7 +72,7 @@ export function DocumentViewer({ source, onClose }: Props) {
   }, [loadedPage, page, boxes.length]);
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-background">
+    <div className="flex h-full min-h-0 flex-col">
       <header className="flex items-center gap-3 border-b px-4 py-3">
         <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-rose-500/10 text-rose-600 ring-1 ring-rose-500/20 dark:text-rose-400">
           <FileTextIcon className="size-4" />
@@ -116,7 +116,7 @@ export function DocumentViewer({ source, onClose }: Props) {
         </Button>
       </header>
 
-      <div className="relative flex-1 overflow-auto bg-muted/50 p-3 sm:p-6">
+      <div className="relative flex-1 overflow-auto bg-muted/40 p-3 sm:p-6">
         {image === "error" ? (
           <div className="mx-auto max-w-xl rounded-xl border bg-card p-5 text-sm shadow-xs">
             <p className="font-medium">Page preview isn&apos;t available for this file.</p>

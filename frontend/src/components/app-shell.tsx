@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { toast } from "sonner";
 
+import { Aurora } from "@/components/aurora";
 import { Chat } from "@/components/chat";
 import { DocumentViewer } from "@/components/document-viewer";
 import { DocumentsPanel } from "@/components/documents-panel";
@@ -16,6 +17,7 @@ import { useMediaQuery } from "@/components/use-media-query";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { loadSampleFiles } from "@/lib/api";
+import { glass, glassIconButton, glassStrong } from "@/lib/glass";
 import type { Source } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -58,7 +60,11 @@ export function AppShell() {
         <Logo />
       </div>
       <div className="px-3">
-        <Button variant="outline" className="h-9 w-full justify-start gap-2 bg-background shadow-xs" onClick={newChat}>
+        <Button
+          variant="ghost"
+          className="h-10 w-full justify-start gap-2 rounded-xl border-glass-border bg-glass px-3 shadow-(--glass-shadow) hover:bg-glass-hover dark:hover:bg-glass-hover"
+          onClick={newChat}
+        >
           <SquarePenIcon /> New chat
         </Button>
       </div>
@@ -74,7 +80,7 @@ export function AppShell() {
       <div className="border-t px-3 py-2">
         <Link
           href="/stats"
-          className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-glass-hover hover:text-foreground"
         >
           <ChartColumnIcon className="size-4" /> Stats and evaluation
         </Link>
@@ -90,27 +96,37 @@ export function AppShell() {
   const viewer = source && <DocumentViewer key={opened} source={source} onClose={() => setSource(null)} />;
 
   return (
-    <div className="flex h-dvh bg-background">
+    <div className="relative isolate flex h-dvh">
+      <Aurora />
       {/* While a page is open on a laptop-sized screen, the sidebar steps aside to give it room. */}
       <aside
-        className={cn(
-          "hidden w-[300px] shrink-0 border-r bg-sidebar md:block",
-          source && wide && "md:hidden 2xl:block",
-        )}
+        className={cn("hidden w-[300px] shrink-0 py-3 pl-3 md:block", source && wide && "md:hidden 2xl:block")}
       >
-        {sidebar}
+        <div className={cn(glass, "glass-rim relative h-full rounded-2xl")}>{sidebar}</div>
       </aside>
 
-      <main className="app-glow flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center gap-1 px-3 py-2.5 md:px-5">
-          <Button variant="ghost" size="icon" className="md:hidden" aria-label="Open files" onClick={() => setFilesOpen(true)}>
+      <main className="flex min-w-0 flex-1 flex-col">
+        <header className="flex items-center gap-2 px-3 py-3 md:px-5">
+          <Button
+            variant="ghost"
+            size="icon"
+            className={cn(glassIconButton, "md:hidden")}
+            aria-label="Open files"
+            onClick={() => setFilesOpen(true)}
+          >
             <MenuIcon />
           </Button>
           <div className={cn("md:hidden", source && wide && "md:block 2xl:hidden")}>
             <Logo />
           </div>
-          <div className="ml-auto flex items-center gap-1">
-            <Button variant="ghost" size="icon" className="md:hidden" aria-label="New chat" onClick={newChat}>
+          <div className="ml-auto flex items-center gap-2">
+            <Button
+              variant="ghost"
+              size="icon"
+              className={cn(glassIconButton, "md:hidden")}
+              aria-label="New chat"
+              onClick={newChat}
+            >
               <SquarePenIcon />
             </Button>
             <ThemeToggle />
@@ -134,8 +150,8 @@ export function AppShell() {
       </main>
 
       {wide && viewer && (
-        <section className="w-[44%] max-w-[760px] min-w-[440px] shrink-0 animate-in border-l shadow-2xl shadow-black/5 duration-300 fade-in slide-in-from-right-6">
-          {viewer}
+        <section className="w-[44%] max-w-[760px] min-w-[440px] shrink-0 animate-in py-3 pr-3 duration-300 fade-in slide-in-from-right-6">
+          <div className={cn(glassStrong, "h-full overflow-hidden rounded-2xl")}>{viewer}</div>
         </section>
       )}
 
@@ -143,7 +159,7 @@ export function AppShell() {
         <SheetContent
           side="right"
           showCloseButton={false}
-          className="gap-0 p-0 data-[side=right]:w-full data-[side=right]:sm:max-w-xl"
+          className={cn(glassStrong, "gap-0 p-0 data-[side=right]:w-full data-[side=right]:sm:max-w-xl")}
         >
           <SheetTitle className="sr-only">Source page</SheetTitle>
           {!wide && viewer}
@@ -151,7 +167,7 @@ export function AppShell() {
       </Sheet>
 
       <Sheet open={filesOpen} onOpenChange={setFilesOpen}>
-        <SheetContent side="left" className="w-[300px] bg-sidebar p-0">
+        <SheetContent side="left" className={cn(glassStrong, "w-[300px] p-0")}>
           <SheetTitle className="sr-only">Files</SheetTitle>
           {sidebar}
         </SheetContent>
