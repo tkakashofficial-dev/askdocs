@@ -7,7 +7,9 @@ RAG app: it decides whether a question needs the documents, the tables or both, 
 hybrid retrieval and a reranker, lets the database do the maths, and then checks the answer
 against the sources, flagging any claim they do not support.
 
-**Live demo:** _link added after deployment_ · **Stats and evaluation:** `/stats` on the demo
+**Live demo:** [ask.klivia.in](https://ask.klivia.in) · **Stats and evaluation:** [ask.klivia.in/stats](https://ask.klivia.in/stats)
+
+> The demo runs on free servers: the first visit after a quiet spell can take up to a minute.
 
 > Answers come from the uploaded documents. General information only. The demo's sample files
 > are the public UAE Labour Law text and a fictional company (Brightline Studio). This is an
