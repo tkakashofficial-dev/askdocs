@@ -25,6 +25,7 @@ import json
 import statistics
 import time
 from collections import defaultdict
+from datetime import UTC, datetime
 from typing import Any
 
 import httpx
@@ -293,7 +294,10 @@ def rescore(name: str) -> None:
         if passed != row["passed"]:
             changed.append(f"{row['id']}: {row['passed']} -> {passed}")
         row.update(facts_ok=facts_ok, forbidden_ok=forbidden_ok, passed=passed)
+    ran_on = saved["summary"].get("ran_on")
     saved["summary"] = summarise(saved["rows"])
+    if ran_on:
+        saved["summary"]["ran_on"] = ran_on  # rescoring does not change when the questions ran
     write_json(name, saved)
     print("Changed:", ", ".join(changed) or "nothing")
     print(json.dumps({k: v for k, v in saved["summary"].items() if k != "by_type"}, indent=2))
@@ -364,6 +368,7 @@ async def main() -> None:
             )
 
     summary = summarise(rows)
+    summary["ran_on"] = datetime.now(UTC).date().isoformat()
     path = write_json(args.out, {"summary": summary, "rows": rows})
     print(json.dumps({k: v for k, v in summary.items() if k != "by_type"}, indent=2))
     print(f"Saved {path}")

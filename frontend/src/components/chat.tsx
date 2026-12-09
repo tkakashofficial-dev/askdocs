@@ -237,7 +237,7 @@ export function Chat(props: Props) {
                         size="lg"
                         disabled={props.loadingSamples}
                         onClick={props.onLoadSamples}
-                        className="bg-brand h-10 rounded-full px-5 text-white shadow-lg shadow-primary/25 transition hover:brightness-110"
+                        className="bg-brand h-10 rounded-full px-5 text-brand-foreground shadow-lg shadow-primary/25 transition hover:brightness-110"
                       >
                         {props.loadingSamples ? <Loader2Icon className="animate-spin" /> : <FlaskConicalIcon />}
                         Try with sample files
@@ -261,7 +261,7 @@ export function Chat(props: Props) {
                       </div>
                     ))}
                   </div>
-                  <Button className="bg-brand mt-6 text-white md:hidden" onClick={onOpenFiles}>
+                  <Button className="bg-brand mt-6 text-brand-foreground md:hidden" onClick={onOpenFiles}>
                     <CloudUploadIcon /> Add files
                   </Button>
                 </>
@@ -369,7 +369,7 @@ export function Chat(props: Props) {
                   type="submit"
                   aria-label="Send"
                   disabled={!input.trim() || !hasReady}
-                  className="bg-brand flex size-8 items-center justify-center rounded-lg text-white shadow-md shadow-primary/30 transition hover:brightness-110 disabled:opacity-35 disabled:shadow-none max-sm:ml-auto"
+                  className="bg-brand flex size-8 items-center justify-center rounded-lg text-brand-foreground shadow-md shadow-primary/30 transition hover:brightness-110 disabled:opacity-35 disabled:shadow-none max-sm:ml-auto"
                 >
                   <ArrowUpIcon className="size-4" strokeWidth={2.5} />
                 </button>

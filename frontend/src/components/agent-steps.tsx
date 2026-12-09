@@ -55,7 +55,7 @@ export function LiveTrace({ steps }: { steps: TimedStep[] }) {
                   className={cn(
                     "relative flex size-8 items-center justify-center rounded-full",
                     active
-                      ? "bg-brand text-white shadow-lg shadow-primary/30"
+                      ? "bg-brand text-brand-foreground shadow-lg shadow-primary/30"
                       : "bg-primary/10 text-primary ring-1 ring-primary/25",
                   )}
                 >
@@ -79,7 +79,7 @@ export function LiveTrace({ steps }: { steps: TimedStep[] }) {
 function PendingNode() {
   return (
     <div className="flex w-16 shrink-0 flex-col items-center gap-1.5">
-      <span className="relative flex size-8 items-center justify-center rounded-full bg-brand text-white">
+      <span className="relative flex size-8 items-center justify-center rounded-full bg-brand text-brand-foreground">
         <span className="absolute inset-0 animate-ping rounded-full bg-primary/30" />
         <SparklesIcon className="relative size-4" />
       </span>

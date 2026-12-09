@@ -199,7 +199,7 @@ export function DocumentsPanel({ documents, loadError, loadingSamples, onChanged
               onClick={onLoadSamples}
               className="flex w-full items-center gap-3 rounded-xl border border-primary/20 bg-primary/5 p-3 text-left transition hover:border-primary/40 hover:bg-primary/10 disabled:opacity-60"
             >
-              <span className="bg-brand flex size-8 shrink-0 items-center justify-center rounded-lg text-white">
+              <span className="bg-brand flex size-8 shrink-0 items-center justify-center rounded-lg text-brand-foreground">
                 {loadingSamples ? <Loader2Icon className="size-4 animate-spin" /> : <FlaskConicalIcon className="size-4" />}
               </span>
               <span>

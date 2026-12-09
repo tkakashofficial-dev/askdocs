@@ -153,6 +153,7 @@ def main() -> None:
         s = e2e["summary"]
         summary["e2e"] = {
             "questions": s["questions"],
+            "ranOn": s.get("ran_on"),
             "passed": s["passed"],
             "keyFactsFound": s["key_facts_found"],
             "citationOnExpectedPage": s["citation_on_expected_page"],

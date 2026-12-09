@@ -126,6 +126,7 @@
   ],
   "e2e": {
     "questions": 63,
+    "ranOn": "2026-12-08",
     "passed": 0.9523809523809523,
     "keyFactsFound": 0.9818181818181818,
     "citationOnExpectedPage": 1.0,

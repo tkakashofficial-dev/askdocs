@@ -21,6 +21,7 @@ type EvalSummary = {
   retrieval: { setup: string; chunks: number; hitRate: number; mrr: number; searchMs: number; isDefault: boolean }[] | null;
   e2e: {
     questions: number;
+    ranOn: string | null;
     passed: number;
     keyFactsFound: number | null;
     citationOnExpectedPage: number | null;
@@ -177,7 +178,7 @@ export function StatsView() {
             <div>
               <h2 className="text-lg font-semibold tracking-tight">Answer quality</h2>
               <p className="text-sm text-muted-foreground">
-                {e2e.questions} test questions with known answers and pages, run through the real API on {summary.generatedAt}.
+                {e2e.questions} test questions with known answers and pages, run through the real API{e2e.ranOn ? ` on ${e2e.ranOn}` : ""}.
                 Model: {summary.answerModel} (helpers: {summary.helperModel}).
               </p>
             </div>
