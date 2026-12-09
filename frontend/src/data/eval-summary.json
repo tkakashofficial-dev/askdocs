@@ -106,6 +106,22 @@
       "mrr": 0.772962962962963,
       "searchMs": 27,
       "isDefault": false
+    },
+    {
+      "setup": "Live demo: Workers AI bge-small + bge-reranker-base",
+      "chunks": 203,
+      "hitRate": 1.0,
+      "mrr": 0.9081481481481481,
+      "searchMs": 545,
+      "isDefault": false
+    },
+    {
+      "setup": "Live demo uploads: Workers AI + fast PDF parser",
+      "chunks": 205,
+      "hitRate": 0.9777777777777777,
+      "mrr": 0.8759259259259259,
+      "searchMs": 311,
+      "isDefault": false
     }
   ],
   "e2e": {

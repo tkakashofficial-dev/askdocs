@@ -16636,6 +16636,2560 @@
         }
       ],
       "chunks": 203
+    },
+    {
+      "setup": "Live demo: Workers AI bge-small + bge-reranker-base",
+      "embedder": "cloudflare",
+      "chunk_tokens": 200,
+      "mode": "hybrid",
+      "rerank": "cloudflare",
+      "questions": 45,
+      "hit_rate": 1.0,
+      "mrr": 0.9081481481481481,
+      "file_recall_multi": 1.0,
+      "search_ms_p50": 545.1118999917526,
+      "misses": [],
+      "per_question": [
+        {
+          "id": "law-01",
+          "rank": 2,
+          "recall": 1.0,
+          "ms": 268.43349999398924,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              18
+            ],
+            [
+              "uae-labour-law.pdf",
+              13
+            ],
+            [
+              "uae-labour-law.pdf",
+              3
+            ],
+            [
+              "uae-labour-law.pdf",
+              32
+            ],
+            [
+              "brightline-handbook.pdf",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "law-02",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 716.5550999925472,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              19
+            ],
+            [
+              "uae-labour-law.pdf",
+              10
+            ],
+            [
+              "uae-labour-law.pdf",
+              36
+            ],
+            [
+              "uae-labour-law.pdf",
+              22
+            ],
+            [
+              "uae-labour-law.pdf",
+              32
+            ]
+          ]
+        },
+        {
+          "id": "law-03",
+          "rank": 3,
+          "recall": 1.0,
+          "ms": 542.3096000158694,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              21
+            ],
+            [
+              "brightline-handbook.pdf",
+              2
+            ],
+            [
+              "uae-labour-law.pdf",
+              8
+            ],
+            [
+              "uae-labour-law.pdf",
+              20
+            ],
+            [
+              "uae-labour-law.pdf",
+              20
+            ]
+          ]
+        },
+        {
+          "id": "law-04",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 507.6872000063304,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              17
+            ],
+            [
+              "uae-labour-law.pdf",
+              17
+            ],
+            [
+              "uae-labour-law.pdf",
+              15
+            ],
+            [
+              "uae-labour-law.pdf",
+              8
+            ],
+            [
+              "brightline-handbook.pdf",
+              2
+            ]
+          ]
+        },
+        {
+          "id": "law-05",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 870.9046999865677,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              11
+            ],
+            [
+              "uae-labour-law.pdf",
+              11
+            ],
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "uae-labour-law.pdf",
+              11
+            ],
+            [
+              "uae-labour-law.pdf",
+              15
+            ]
+          ]
+        },
+        {
+          "id": "law-06",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 569.7995999944396,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              11
+            ],
+            [
+              "uae-labour-law.pdf",
+              11
+            ],
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "uae-labour-law.pdf",
+              11
+            ],
+            [
+              "uae-labour-law.pdf",
+              31
+            ]
+          ]
+        },
+        {
+          "id": "law-07",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 612.8803000028711,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              11
+            ],
+            [
+              "uae-labour-law.pdf",
+              31
+            ],
+            [
+              "uae-labour-law.pdf",
+              11
+            ],
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "uae-labour-law.pdf",
+              11
+            ]
+          ]
+        },
+        {
+          "id": "law-08",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 577.0057000045199,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              11
+            ],
+            [
+              "uae-labour-law.pdf",
+              32
+            ],
+            [
+              "uae-labour-law.pdf",
+              31
+            ],
+            [
+              "uae-labour-law.pdf",
+              4
+            ],
+            [
+              "uae-labour-law.pdf",
+              31
+            ]
+          ]
+        },
+        {
+          "id": "law-09",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 558.5941000026651,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ]
+          ]
+        },
+        {
+          "id": "law-10",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 739.7146000002977,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "uae-labour-law.pdf",
+              13
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "brightline-handbook.pdf",
+              2
+            ]
+          ]
+        },
+        {
+          "id": "law-11",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 523.6864000034984,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "uae-labour-law.pdf",
+              10
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "uae-labour-law.pdf",
+              32
+            ],
+            [
+              "brightline-handbook.pdf",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "law-12",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 506.8209999881219,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "uae-labour-law.pdf",
+              32
+            ],
+            [
+              "uae-labour-law.pdf",
+              32
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ]
+          ]
+        },
+        {
+          "id": "law-13",
+          "rank": 3,
+          "recall": 1.0,
+          "ms": 508.2883999857586,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              28
+            ],
+            [
+              "uae-labour-law.pdf",
+              4
+            ],
+            [
+              "uae-labour-law.pdf",
+              6
+            ],
+            [
+              "uae-labour-law.pdf",
+              10
+            ],
+            [
+              "uae-labour-law.pdf",
+              27
+            ]
+          ]
+        },
+        {
+          "id": "law-14",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 710.2053000126034,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              6
+            ],
+            [
+              "uae-labour-law.pdf",
+              6
+            ],
+            [
+              "uae-labour-law.pdf",
+              11
+            ],
+            [
+              "uae-labour-law.pdf",
+              32
+            ],
+            [
+              "uae-labour-law.pdf",
+              11
+            ]
+          ]
+        },
+        {
+          "id": "law-15",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 499.8337000142783,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              31
+            ],
+            [
+              "uae-labour-law.pdf",
+              11
+            ],
+            [
+              "uae-labour-law.pdf",
+              31
+            ],
+            [
+              "uae-labour-law.pdf",
+              11
+            ],
+            [
+              "uae-labour-law.pdf",
+              13
+            ]
+          ]
+        },
+        {
+          "id": "law-16",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 490.38910001399927,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              8
+            ],
+            [
+              "uae-labour-law.pdf",
+              30
+            ],
+            [
+              "uae-labour-law.pdf",
+              30
+            ],
+            [
+              "uae-labour-law.pdf",
+              30
+            ],
+            [
+              "brightline-handbook.pdf",
+              2
+            ]
+          ]
+        },
+        {
+          "id": "law-17",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 628.4564000088722,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              19
+            ],
+            [
+              "uae-labour-law.pdf",
+              8
+            ],
+            [
+              "uae-labour-law.pdf",
+              17
+            ],
+            [
+              "uae-labour-law.pdf",
+              3
+            ],
+            [
+              "brightline-handbook.pdf",
+              2
+            ]
+          ]
+        },
+        {
+          "id": "law-18",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 693.8886000134517,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              7
+            ],
+            [
+              "uae-labour-law.pdf",
+              7
+            ],
+            [
+              "uae-labour-law.pdf",
+              8
+            ],
+            [
+              "uae-labour-law.pdf",
+              9
+            ],
+            [
+              "uae-labour-law.pdf",
+              28
+            ]
+          ]
+        },
+        {
+          "id": "law-19",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 476.63859999738634,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              13
+            ],
+            [
+              "uae-labour-law.pdf",
+              13
+            ],
+            [
+              "uae-labour-law.pdf",
+              3
+            ],
+            [
+              "uae-labour-law.pdf",
+              11
+            ],
+            [
+              "uae-labour-law.pdf",
+              13
+            ]
+          ]
+        },
+        {
+          "id": "law-20",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 532.0539000094868,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              15
+            ],
+            [
+              "uae-labour-law.pdf",
+              10
+            ],
+            [
+              "uae-labour-law.pdf",
+              34
+            ],
+            [
+              "uae-labour-law.pdf",
+              15
+            ],
+            [
+              "uae-labour-law.pdf",
+              5
+            ]
+          ]
+        },
+        {
+          "id": "law-21",
+          "rank": 2,
+          "recall": 1.0,
+          "ms": 496.550899988506,
+          "pages": [
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "uae-labour-law.pdf",
+              32
+            ],
+            [
+              "uae-labour-law.pdf",
+              13
+            ],
+            [
+              "uae-labour-law.pdf",
+              13
+            ],
+            [
+              "uae-labour-law.pdf",
+              25
+            ]
+          ]
+        },
+        {
+          "id": "law-22",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 521.8614999903366,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "uae-labour-law.pdf",
+              32
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "brightline-handbook.pdf",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "law-23",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 496.2838999927044,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              10
+            ],
+            [
+              "uae-labour-law.pdf",
+              18
+            ],
+            [
+              "uae-labour-law.pdf",
+              32
+            ],
+            [
+              "uae-labour-law.pdf",
+              6
+            ],
+            [
+              "uae-labour-law.pdf",
+              16
+            ]
+          ]
+        },
+        {
+          "id": "law-24",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 476.0435000061989,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              19
+            ],
+            [
+              "uae-labour-law.pdf",
+              18
+            ],
+            [
+              "uae-labour-law.pdf",
+              10
+            ],
+            [
+              "uae-labour-law.pdf",
+              16
+            ],
+            [
+              "uae-labour-law.pdf",
+              19
+            ]
+          ]
+        },
+        {
+          "id": "law-25",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 713.6308000190184,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              19
+            ],
+            [
+              "uae-labour-law.pdf",
+              21
+            ],
+            [
+              "uae-labour-law.pdf",
+              21
+            ],
+            [
+              "uae-labour-law.pdf",
+              36
+            ],
+            [
+              "uae-labour-law.pdf",
+              36
+            ]
+          ]
+        },
+        {
+          "id": "hb-01",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 563.8008000096306,
+          "pages": [
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "uae-labour-law.pdf",
+              13
+            ],
+            [
+              "uae-labour-law.pdf",
+              32
+            ],
+            [
+              "uae-labour-law.pdf",
+              32
+            ]
+          ]
+        },
+        {
+          "id": "hb-02",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 469.86830001696944,
+          "pages": [
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "uae-labour-law.pdf",
+              19
+            ],
+            [
+              "uae-labour-law.pdf",
+              17
+            ],
+            [
+              "uae-labour-law.pdf",
+              13
+            ]
+          ]
+        },
+        {
+          "id": "hb-03",
+          "rank": 5,
+          "recall": 1.0,
+          "ms": 735.0264000124298,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              13
+            ],
+            [
+              "uae-labour-law.pdf",
+              17
+            ],
+            [
+              "uae-labour-law.pdf",
+              31
+            ],
+            [
+              "uae-labour-law.pdf",
+              7
+            ],
+            [
+              "brightline-handbook.pdf",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "hb-04",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 637.6719999825582,
+          "pages": [
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "uae-labour-law.pdf",
+              11
+            ],
+            [
+              "uae-labour-law.pdf",
+              11
+            ],
+            [
+              "uae-labour-law.pdf",
+              11
+            ],
+            [
+              "uae-labour-law.pdf",
+              3
+            ]
+          ]
+        },
+        {
+          "id": "hb-05",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 722.0567000040319,
+          "pages": [
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "uae-labour-law.pdf",
+              7
+            ],
+            [
+              "uae-labour-law.pdf",
+              4
+            ],
+            [
+              "uae-labour-law.pdf",
+              11
+            ],
+            [
+              "uae-labour-law.pdf",
+              11
+            ]
+          ]
+        },
+        {
+          "id": "hb-06",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 1280.5411000153981,
+          "pages": [
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ]
+          ]
+        },
+        {
+          "id": "hb-07",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 498.1359000084922,
+          "pages": [
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ]
+          ]
+        },
+        {
+          "id": "hb-08",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 4475.972499989439,
+          "pages": [
+            [
+              "brightline-handbook.pdf",
+              2
+            ],
+            [
+              "uae-labour-law.pdf",
+              5
+            ],
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "uae-labour-law.pdf",
+              8
+            ],
+            [
+              "brightline-handbook.pdf",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "hb-09",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 545.1118999917526,
+          "pages": [
+            [
+              "brightline-handbook.pdf",
+              2
+            ],
+            [
+              "uae-labour-law.pdf",
+              10
+            ],
+            [
+              "uae-labour-law.pdf",
+              21
+            ],
+            [
+              "uae-labour-law.pdf",
+              21
+            ],
+            [
+              "uae-labour-law.pdf",
+              32
+            ]
+          ]
+        },
+        {
+          "id": "hb-10",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 648.6617000191472,
+          "pages": [
+            [
+              "brightline-handbook.pdf",
+              2
+            ],
+            [
+              "uae-labour-law.pdf",
+              17
+            ],
+            [
+              "uae-labour-law.pdf",
+              17
+            ],
+            [
+              "uae-labour-law.pdf",
+              8
+            ],
+            [
+              "uae-labour-law.pdf",
+              3
+            ]
+          ]
+        },
+        {
+          "id": "hb-11",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 526.529800001299,
+          "pages": [
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "uae-labour-law.pdf",
+              17
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ]
+          ]
+        },
+        {
+          "id": "hb-12",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 485.80439999932423,
+          "pages": [
+            [
+              "brightline-handbook.pdf",
+              2
+            ],
+            [
+              "uae-labour-law.pdf",
+              10
+            ],
+            [
+              "uae-labour-law.pdf",
+              17
+            ],
+            [
+              "uae-labour-law.pdf",
+              12
+            ],
+            [
+              "uae-labour-law.pdf",
+              36
+            ]
+          ]
+        },
+        {
+          "id": "cmp-01",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 712.0426000037696,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              13
+            ],
+            [
+              "uae-labour-law.pdf",
+              32
+            ],
+            [
+              "uae-labour-law.pdf",
+              20
+            ],
+            [
+              "uae-labour-law.pdf",
+              13
+            ],
+            [
+              "brightline-handbook.pdf",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "follow-01",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 524.8846000176854,
+          "pages": [
+            [
+              "brightline-handbook.pdf",
+              2
+            ],
+            [
+              "uae-labour-law.pdf",
+              5
+            ],
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "uae-labour-law.pdf",
+              8
+            ],
+            [
+              "brightline-handbook.pdf",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "follow-02",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 548.578699992504,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "uae-labour-law.pdf",
+              32
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ]
+          ]
+        },
+        {
+          "id": "both-01",
+          "rank": 2,
+          "recall": 1.0,
+          "ms": 543.170499993721,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              11
+            ],
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "uae-labour-law.pdf",
+              11
+            ],
+            [
+              "uae-labour-law.pdf",
+              31
+            ],
+            [
+              "uae-labour-law.pdf",
+              11
+            ]
+          ]
+        },
+        {
+          "id": "both-02",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 763.4657000016887,
+          "pages": [
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "uae-labour-law.pdf",
+              17
+            ],
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "uae-labour-law.pdf",
+              11
+            ],
+            [
+              "uae-labour-law.pdf",
+              11
+            ]
+          ]
+        },
+        {
+          "id": "both-03",
+          "rank": 2,
+          "recall": 1.0,
+          "ms": 536.6987000161316,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "uae-labour-law.pdf",
+              32
+            ]
+          ]
+        },
+        {
+          "id": "both-04",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 507.47270000283606,
+          "pages": [
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "uae-labour-law.pdf",
+              32
+            ],
+            [
+              "uae-labour-law.pdf",
+              13
+            ],
+            [
+              "uae-labour-law.pdf",
+              32
+            ]
+          ]
+        },
+        {
+          "id": "both-05",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 547.8140999912284,
+          "pages": [
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "uae-labour-law.pdf",
+              13
+            ],
+            [
+              "uae-labour-law.pdf",
+              32
+            ],
+            [
+              "uae-labour-law.pdf",
+              13
+            ]
+          ]
+        }
+      ],
+      "chunks": 203
+    },
+    {
+      "setup": "Live demo uploads: Workers AI + fast PDF parser",
+      "embedder": "cloudflare",
+      "chunk_tokens": 200,
+      "mode": "hybrid",
+      "rerank": "cloudflare",
+      "questions": 45,
+      "hit_rate": 0.9777777777777777,
+      "mrr": 0.8759259259259259,
+      "file_recall_multi": 1.0,
+      "search_ms_p50": 311.38389999978244,
+      "misses": [
+        "hb-03"
+      ],
+      "per_question": [
+        {
+          "id": "law-01",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 347.22349999356084,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              13
+            ],
+            [
+              "uae-labour-law.pdf",
+              32
+            ],
+            [
+              "uae-labour-law.pdf",
+              13
+            ],
+            [
+              "uae-labour-law.pdf",
+              32
+            ],
+            [
+              "uae-labour-law.pdf",
+              15
+            ]
+          ]
+        },
+        {
+          "id": "law-02",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 288.1162000121549,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              19
+            ],
+            [
+              "uae-labour-law.pdf",
+              36
+            ],
+            [
+              "uae-labour-law.pdf",
+              10
+            ],
+            [
+              "uae-labour-law.pdf",
+              22
+            ],
+            [
+              "uae-labour-law.pdf",
+              36
+            ]
+          ]
+        },
+        {
+          "id": "law-03",
+          "rank": 2,
+          "recall": 1.0,
+          "ms": 612.2390999807976,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              21
+            ],
+            [
+              "uae-labour-law.pdf",
+              8
+            ],
+            [
+              "brightline-handbook.pdf",
+              2
+            ],
+            [
+              "uae-labour-law.pdf",
+              20
+            ],
+            [
+              "uae-labour-law.pdf",
+              21
+            ]
+          ]
+        },
+        {
+          "id": "law-04",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 317.769400018733,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              17
+            ],
+            [
+              "uae-labour-law.pdf",
+              17
+            ],
+            [
+              "uae-labour-law.pdf",
+              15
+            ],
+            [
+              "uae-labour-law.pdf",
+              17
+            ],
+            [
+              "brightline-handbook.pdf",
+              2
+            ]
+          ]
+        },
+        {
+          "id": "law-05",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 277.6129999838304,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              11
+            ],
+            [
+              "uae-labour-law.pdf",
+              11
+            ],
+            [
+              "uae-labour-law.pdf",
+              31
+            ],
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "uae-labour-law.pdf",
+              31
+            ]
+          ]
+        },
+        {
+          "id": "law-06",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 475.3416999883484,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              11
+            ],
+            [
+              "uae-labour-law.pdf",
+              31
+            ],
+            [
+              "uae-labour-law.pdf",
+              11
+            ],
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "uae-labour-law.pdf",
+              31
+            ]
+          ]
+        },
+        {
+          "id": "law-07",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 427.5988999870606,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              11
+            ],
+            [
+              "uae-labour-law.pdf",
+              11
+            ],
+            [
+              "uae-labour-law.pdf",
+              31
+            ],
+            [
+              "uae-labour-law.pdf",
+              11
+            ],
+            [
+              "brightline-handbook.pdf",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "law-08",
+          "rank": 3,
+          "recall": 1.0,
+          "ms": 505.81070000771433,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              31
+            ],
+            [
+              "uae-labour-law.pdf",
+              4
+            ],
+            [
+              "uae-labour-law.pdf",
+              11
+            ],
+            [
+              "uae-labour-law.pdf",
+              32
+            ],
+            [
+              "uae-labour-law.pdf",
+              31
+            ]
+          ]
+        },
+        {
+          "id": "law-09",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 266.52479998301715,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ]
+          ]
+        },
+        {
+          "id": "law-10",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 311.38389999978244,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "uae-labour-law.pdf",
+              30
+            ],
+            [
+              "uae-labour-law.pdf",
+              8
+            ],
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "brightline-handbook.pdf",
+              2
+            ]
+          ]
+        },
+        {
+          "id": "law-11",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 445.8286000008229,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "uae-labour-law.pdf",
+              10
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "brightline-handbook.pdf",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "law-12",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 272.37709998735227,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ]
+          ]
+        },
+        {
+          "id": "law-13",
+          "rank": 2,
+          "recall": 1.0,
+          "ms": 519.8280999902636,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              28
+            ],
+            [
+              "uae-labour-law.pdf",
+              6
+            ],
+            [
+              "uae-labour-law.pdf",
+              10
+            ],
+            [
+              "uae-labour-law.pdf",
+              8
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ]
+          ]
+        },
+        {
+          "id": "law-14",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 482.0764000178315,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              6
+            ],
+            [
+              "uae-labour-law.pdf",
+              11
+            ],
+            [
+              "uae-labour-law.pdf",
+              31
+            ],
+            [
+              "uae-labour-law.pdf",
+              11
+            ],
+            [
+              "uae-labour-law.pdf",
+              32
+            ]
+          ]
+        },
+        {
+          "id": "law-15",
+          "rank": 2,
+          "recall": 1.0,
+          "ms": 484.98860001564026,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              11
+            ],
+            [
+              "uae-labour-law.pdf",
+              31
+            ],
+            [
+              "uae-labour-law.pdf",
+              11
+            ],
+            [
+              "uae-labour-law.pdf",
+              31
+            ],
+            [
+              "uae-labour-law.pdf",
+              31
+            ]
+          ]
+        },
+        {
+          "id": "law-16",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 261.4430999965407,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              8
+            ],
+            [
+              "uae-labour-law.pdf",
+              30
+            ],
+            [
+              "uae-labour-law.pdf",
+              30
+            ],
+            [
+              "uae-labour-law.pdf",
+              8
+            ],
+            [
+              "uae-labour-law.pdf",
+              30
+            ]
+          ]
+        },
+        {
+          "id": "law-17",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 332.3087000171654,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              19
+            ],
+            [
+              "uae-labour-law.pdf",
+              8
+            ],
+            [
+              "uae-labour-law.pdf",
+              30
+            ],
+            [
+              "uae-labour-law.pdf",
+              21
+            ],
+            [
+              "brightline-handbook.pdf",
+              2
+            ]
+          ]
+        },
+        {
+          "id": "law-18",
+          "rank": 3,
+          "recall": 1.0,
+          "ms": 253.60349999391474,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              8
+            ],
+            [
+              "uae-labour-law.pdf",
+              9
+            ],
+            [
+              "uae-labour-law.pdf",
+              7
+            ],
+            [
+              "uae-labour-law.pdf",
+              30
+            ],
+            [
+              "uae-labour-law.pdf",
+              7
+            ]
+          ]
+        },
+        {
+          "id": "law-19",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 282.63200001674704,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              13
+            ],
+            [
+              "uae-labour-law.pdf",
+              3
+            ],
+            [
+              "uae-labour-law.pdf",
+              13
+            ],
+            [
+              "uae-labour-law.pdf",
+              13
+            ],
+            [
+              "uae-labour-law.pdf",
+              13
+            ]
+          ]
+        },
+        {
+          "id": "law-20",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 448.7229000078514,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              15
+            ],
+            [
+              "uae-labour-law.pdf",
+              15
+            ],
+            [
+              "uae-labour-law.pdf",
+              10
+            ],
+            [
+              "uae-labour-law.pdf",
+              34
+            ],
+            [
+              "uae-labour-law.pdf",
+              15
+            ]
+          ]
+        },
+        {
+          "id": "law-21",
+          "rank": 2,
+          "recall": 1.0,
+          "ms": 311.344600020675,
+          "pages": [
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "uae-labour-law.pdf",
+              32
+            ],
+            [
+              "uae-labour-law.pdf",
+              13
+            ],
+            [
+              "uae-labour-law.pdf",
+              13
+            ],
+            [
+              "uae-labour-law.pdf",
+              25
+            ]
+          ]
+        },
+        {
+          "id": "law-22",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 292.3638999927789,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "uae-labour-law.pdf",
+              13
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "uae-labour-law.pdf",
+              32
+            ],
+            [
+              "brightline-handbook.pdf",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "law-23",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 257.2700000018813,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              10
+            ],
+            [
+              "uae-labour-law.pdf",
+              31
+            ],
+            [
+              "uae-labour-law.pdf",
+              33
+            ],
+            [
+              "uae-labour-law.pdf",
+              27
+            ],
+            [
+              "uae-labour-law.pdf",
+              18
+            ]
+          ]
+        },
+        {
+          "id": "law-24",
+          "rank": 2,
+          "recall": 1.0,
+          "ms": 298.14749999786727,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "uae-labour-law.pdf",
+              19
+            ],
+            [
+              "uae-labour-law.pdf",
+              22
+            ],
+            [
+              "uae-labour-law.pdf",
+              16
+            ],
+            [
+              "uae-labour-law.pdf",
+              10
+            ]
+          ]
+        },
+        {
+          "id": "law-25",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 287.50889998627827,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              19
+            ],
+            [
+              "uae-labour-law.pdf",
+              21
+            ],
+            [
+              "uae-labour-law.pdf",
+              21
+            ],
+            [
+              "uae-labour-law.pdf",
+              36
+            ],
+            [
+              "uae-labour-law.pdf",
+              36
+            ]
+          ]
+        },
+        {
+          "id": "hb-01",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 436.456299998099,
+          "pages": [
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "uae-labour-law.pdf",
+              13
+            ],
+            [
+              "uae-labour-law.pdf",
+              32
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ]
+          ]
+        },
+        {
+          "id": "hb-02",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 508.33910002256744,
+          "pages": [
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "uae-labour-law.pdf",
+              17
+            ],
+            [
+              "uae-labour-law.pdf",
+              19
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ]
+          ]
+        },
+        {
+          "id": "hb-03",
+          "rank": null,
+          "recall": 0.0,
+          "ms": 509.75040000048466,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              11
+            ],
+            [
+              "uae-labour-law.pdf",
+              13
+            ],
+            [
+              "uae-labour-law.pdf",
+              11
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "uae-labour-law.pdf",
+              31
+            ]
+          ]
+        },
+        {
+          "id": "hb-04",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 310.13919998076744,
+          "pages": [
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "uae-labour-law.pdf",
+              11
+            ],
+            [
+              "uae-labour-law.pdf",
+              31
+            ],
+            [
+              "uae-labour-law.pdf",
+              11
+            ],
+            [
+              "uae-labour-law.pdf",
+              31
+            ]
+          ]
+        },
+        {
+          "id": "hb-05",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 525.9134000225458,
+          "pages": [
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "uae-labour-law.pdf",
+              31
+            ],
+            [
+              "uae-labour-law.pdf",
+              32
+            ],
+            [
+              "uae-labour-law.pdf",
+              11
+            ],
+            [
+              "uae-labour-law.pdf",
+              31
+            ]
+          ]
+        },
+        {
+          "id": "hb-06",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 309.62539999745786,
+          "pages": [
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "uae-labour-law.pdf",
+              33
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ]
+          ]
+        },
+        {
+          "id": "hb-07",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 265.64409999991767,
+          "pages": [
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ]
+          ]
+        },
+        {
+          "id": "hb-08",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 287.8894000023138,
+          "pages": [
+            [
+              "brightline-handbook.pdf",
+              2
+            ],
+            [
+              "uae-labour-law.pdf",
+              3
+            ],
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "uae-labour-law.pdf",
+              8
+            ],
+            [
+              "brightline-handbook.pdf",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "hb-09",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 313.6001000239048,
+          "pages": [
+            [
+              "brightline-handbook.pdf",
+              2
+            ],
+            [
+              "uae-labour-law.pdf",
+              21
+            ],
+            [
+              "uae-labour-law.pdf",
+              10
+            ],
+            [
+              "uae-labour-law.pdf",
+              12
+            ],
+            [
+              "uae-labour-law.pdf",
+              21
+            ]
+          ]
+        },
+        {
+          "id": "hb-10",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 286.01979999803007,
+          "pages": [
+            [
+              "brightline-handbook.pdf",
+              2
+            ],
+            [
+              "uae-labour-law.pdf",
+              16
+            ],
+            [
+              "uae-labour-law.pdf",
+              30
+            ],
+            [
+              "uae-labour-law.pdf",
+              17
+            ],
+            [
+              "uae-labour-law.pdf",
+              15
+            ]
+          ]
+        },
+        {
+          "id": "hb-11",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 272.08380002412014,
+          "pages": [
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "uae-labour-law.pdf",
+              11
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "uae-labour-law.pdf",
+              17
+            ]
+          ]
+        },
+        {
+          "id": "hb-12",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 280.8736000151839,
+          "pages": [
+            [
+              "brightline-handbook.pdf",
+              2
+            ],
+            [
+              "uae-labour-law.pdf",
+              10
+            ],
+            [
+              "uae-labour-law.pdf",
+              17
+            ],
+            [
+              "uae-labour-law.pdf",
+              12
+            ],
+            [
+              "uae-labour-law.pdf",
+              36
+            ]
+          ]
+        },
+        {
+          "id": "cmp-01",
+          "rank": 4,
+          "recall": 1.0,
+          "ms": 284.90899997996166,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              32
+            ],
+            [
+              "uae-labour-law.pdf",
+              4
+            ],
+            [
+              "uae-labour-law.pdf",
+              20
+            ],
+            [
+              "uae-labour-law.pdf",
+              13
+            ],
+            [
+              "brightline-handbook.pdf",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "follow-01",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 300.2474999811966,
+          "pages": [
+            [
+              "brightline-handbook.pdf",
+              2
+            ],
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "uae-labour-law.pdf",
+              8
+            ],
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "uae-labour-law.pdf",
+              8
+            ]
+          ]
+        },
+        {
+          "id": "follow-02",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 424.76549997809343,
+          "pages": [
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ]
+          ]
+        },
+        {
+          "id": "both-01",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 454.30479999049567,
+          "pages": [
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "uae-labour-law.pdf",
+              11
+            ],
+            [
+              "uae-labour-law.pdf",
+              11
+            ],
+            [
+              "uae-labour-law.pdf",
+              31
+            ],
+            [
+              "uae-labour-law.pdf",
+              11
+            ]
+          ]
+        },
+        {
+          "id": "both-02",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 360.7005000230856,
+          "pages": [
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "uae-labour-law.pdf",
+              17
+            ],
+            [
+              "uae-labour-law.pdf",
+              11
+            ],
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "uae-labour-law.pdf",
+              11
+            ]
+          ]
+        },
+        {
+          "id": "both-03",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 271.4220999914687,
+          "pages": [
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "uae-labour-law.pdf",
+              14
+            ],
+            [
+              "uae-labour-law.pdf",
+              3
+            ]
+          ]
+        },
+        {
+          "id": "both-04",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 431.50649999734014,
+          "pages": [
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "uae-labour-law.pdf",
+              13
+            ],
+            [
+              "uae-labour-law.pdf",
+              32
+            ],
+            [
+              "uae-labour-law.pdf",
+              32
+            ]
+          ]
+        },
+        {
+          "id": "both-05",
+          "rank": 1,
+          "recall": 1.0,
+          "ms": 372.63689999235794,
+          "pages": [
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "brightline-handbook.pdf",
+              1
+            ],
+            [
+              "uae-labour-law.pdf",
+              32
+            ],
+            [
+              "uae-labour-law.pdf",
+              13
+            ],
+            [
+              "uae-labour-law.pdf",
+              31
+            ]
+          ]
+        }
+      ],
+      "chunks": 205
     }
   ]
 }

@@ -13,3 +13,5 @@
 | 200 tokens, hybrid + bge-reranker-base | 203 | 100% | 0.91 | 3899 ms |
 | Gemini embeddings, 200, vector only | 203 | 98% | 0.86 | 1174 ms |
 | Gemini embeddings, 200, hybrid | 203 | 98% | 0.77 | 27 ms |
+| Live demo: Workers AI bge-small + bge-reranker-base | 203 | 100% | 0.91 | 545 ms |
+| Live demo uploads: Workers AI + fast PDF parser | 205 | 98% | 0.88 | 311 ms |

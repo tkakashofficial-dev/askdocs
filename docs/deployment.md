@@ -18,13 +18,16 @@ So the public demo runs a light version of the same code:
 
 - `EMBEDDING_PROVIDER=cloudflare`: the same model, bge-small-en-v1.5, run by Cloudflare
   Workers AI (`pooling: cls`, like FastEmbed). Chunks are still sized with the local tokenizer.
-- `RERANK_PROVIDER=cloudflare`: bge-reranker-base on Workers AI. Measured locally with the same
-  model: hit rate@5 100%, MRR@5 0.91 (the local default, ms-marco-MiniLM: 100%, 0.95).
+- `RERANK_PROVIDER=cloudflare`: bge-reranker-base on Workers AI. Measured on Workers AI with
+  the sample files: hit rate@5 100%, MRR@5 0.91, median search 545 ms including both network
+  calls (the local default, ms-marco-MiniLM: 100%, 0.95). Workers AI's bge-small vectors match
+  FastEmbed's (cosine similarity 0.9998 on a test question).
 - `WARM_MODELS=false`: the image has no model files; the ONNX runtime is never imported.
 - `PDF_LAYOUT=false`: visitor PDFs use pymupdf4llm's plain parser. Measured on the 38-page
   sample law: 58 CPU-seconds with the layout model, 9.7 with the plain parser, and at 0.1 CPU
-  the layout model had not finished the file after 16 minutes. Retrieval barely changes: hit
-  rate@5 100% and MRR@5 0.94 with the plain parser, 100% and 0.95 with the layout model.
+  the layout model had not finished the file after 16 minutes. Retrieval changes a little: with
+  local models, hit rate@5 100% and MRR@5 0.94 (layout model: 100%, 0.95); with Workers AI, 98%
+  and 0.88 (one handbook question missed; layout model: 100%, 0.91).
 - The sample PDFs are processed once on a PC (`backend/scripts/prepare_samples.py`, with the
   layout model and Workers AI embeddings) and stored in Neon, so the free server only copies them
   for each visitor.
