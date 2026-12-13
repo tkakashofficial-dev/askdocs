@@ -98,9 +98,9 @@ export function AppShell() {
   return (
     <div className="relative isolate flex h-dvh">
       <Aurora />
-      {/* While a page is open on a laptop-sized screen, the sidebar steps aside to give it room. */}
+      {/* While a page is open, the sidebar steps aside unless the screen is very wide: the answer keeps the most room. */}
       <aside
-        className={cn("hidden w-[300px] shrink-0 py-3 pl-3 md:block", source && wide && "md:hidden 2xl:block")}
+        className={cn("hidden w-[300px] shrink-0 py-3 pl-3 md:block", source && wide && "md:hidden min-[112.5rem]:block")}
       >
         <div className={cn(glass, "glass-rim relative h-full rounded-2xl")}>{sidebar}</div>
       </aside>
@@ -116,7 +116,7 @@ export function AppShell() {
           >
             <MenuIcon />
           </Button>
-          <div className={cn("md:hidden", source && wide && "md:block 2xl:hidden")}>
+          <div className={cn("md:hidden", source && wide && "md:block min-[112.5rem]:hidden")}>
             <Logo />
           </div>
           <div className="ml-auto flex items-center gap-2">
@@ -150,7 +150,7 @@ export function AppShell() {
       </main>
 
       {wide && viewer && (
-        <section className="w-[44%] max-w-[760px] min-w-[440px] shrink-0 animate-in py-3 pr-3 duration-300 fade-in slide-in-from-right-6">
+        <section className="w-[38%] max-w-[640px] min-w-[440px] shrink-0 animate-in py-3 pr-3 duration-300 fade-in slide-in-from-right-6">
           <div className={cn(glassStrong, "h-full overflow-hidden rounded-2xl")}>{viewer}</div>
         </section>
       )}
